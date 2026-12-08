@@ -1,0 +1,57 @@
+2025-12-09 11:33:02.634 +05:30 [INF] Executed DbCommand (262ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2025-12-09 11:33:02.913 +05:30 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "AuditLogs" (
+            "Id" uuid PRIMARY KEY,
+            "UserId" text NOT NULL,
+            "TableName" text NOT NULL,
+            "Action" text NOT NULL,
+            "KeyValues" jsonb,
+            "OldValues" jsonb,
+            "NewValues" jsonb,
+            "Timestamp" timestamptz NOT NULL DEFAULT NOW()
+        );
+2025-12-09 11:33:03.517 +05:30 [INF] Now listening on: https://localhost:54010
+2025-12-09 11:33:03.522 +05:30 [INF] Now listening on: http://localhost:54011
+2025-12-09 11:33:03.647 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-09 11:33:03.652 +05:30 [INF] Hosting environment: Development
+2025-12-09 11:33:03.655 +05:30 [INF] Content root path: D:\AMAZONQ1\DOTNET\Architecture - Design Pattern\Onion Architecture\UI and API - Onion\onion_onboarding\Api
+2025-12-09 11:33:04.571 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-09 11:33:04.968 +05:30 [INF] HTTP GET / responded 404 in 4.5225 ms
+2025-12-09 11:33:04.990 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 404 null null 435.0858ms
+2025-12-09 11:33:05.008 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:54010/, Response status code: 404
+2025-12-09 11:33:14.981 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_vs/browserLink - null null
+2025-12-09 11:33:14.981 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-09 11:33:15.026 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - 200 16491 application/javascript; charset=utf-8 44.9066ms
+2025-12-09 11:33:15.078 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_vs/browserLink - 200 null text/javascript; charset=UTF-8 97.6124ms
+2025-12-09 11:33:15.236 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - null null
+2025-12-09 11:33:15.277 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 41.8369ms
+2025-12-09 11:33:20.285 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/api/AuditLog - null null
+2025-12-09 11:33:20.334 +05:30 [INF] Executing endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 11:33:20.403 +05:30 [INF] Route matched with {action = "GetAll", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.AuditLogController (Api).
+2025-12-09 11:33:54.819 +05:30 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."Action", a."KeyValues", a."NewValues", a."OldValues", a."TableName", a."Timestamp", a."UserId"
+FROM "AuditLogs" AS a
+ORDER BY a."Timestamp" DESC
+2025-12-09 11:33:55.079 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.AuditLogDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 11:33:55.137 +05:30 [INF] Executed action Api.Controllers.AuditLogController.GetAll (Api) in 34716.9141ms
+2025-12-09 11:33:55.145 +05:30 [INF] Executed endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 11:33:55.153 +05:30 [INF] HTTP GET /api/AuditLog responded 200 in 34825.7776 ms
+2025-12-09 11:33:55.174 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/api/AuditLog - 200 null application/json; charset=utf-8 34890.7558ms

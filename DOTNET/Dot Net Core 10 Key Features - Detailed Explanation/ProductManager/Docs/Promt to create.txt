@@ -1,0 +1,235 @@
+Below is a high-quality, ready-to-use prompt you can paste directly into Amazon Q.
+It is written in a way that Amazon Q understands clearly and produces a full .NET 10 + React + PostgreSQL project with:
+
+✅ Latest .NET 10 APIs & features
+✅ Modern React UI (shadcn / Material UI / Tailwind)
+✅ PostgreSQL running on localhost:5432 (user: postgres / password: root)
+✅ Clean architecture + layered solution
+✅ Step-by-step “spoon-feeding” explanation
+✅ Project folder: D:\AMAZONQ1\DOTNET\Dot Net Core 10 Key Features - Detailed Explanation
+
+Inside this: /API and /React folders
+
+Create sample database table & connection
+
+Modern best practices (Minimal APIs, OpenAPI vNext, CORS, DI, EF Core 10, logging, metrics, versioning, JWT optional)
+
+✅ 📌 FINAL PROMPT FOR AMAZON Q (COPY–PASTE AS IS)
+
+PROMPT START
+
+I want you to generate a complete, production-ready, fully structured application using the latest technologies in .NET 10 backend API, React (latest stable) frontend, and PostgreSQL database.
+Please follow the specifications precisely:
+
+🔷 📂 PROJECT STRUCTURE
+
+Create the solution inside this folder:
+
+D:\AMAZONQ1\DOTNET\Dot Net Core 10 Key Features - Detailed Explanation\
+
+
+Inside it, generate:
+
+/API
+/React
+/Docs
+
+🔷 🟦 BACKEND — .NET 10 API (Latest Features)
+
+Please create a complete .NET 10 Web API demonstrating all latest features:
+
+Include:
+
+Minimal APIs with typed results
+
+New Microsoft OpenAPI (AddOpenApi() and MapOpenApi())
+
+NO deprecated WithOpenApi()
+
+Endpoint filters
+
+Route groups
+
+DI improvements
+
+Logging improvements (.NET 10 source generator logging)
+
+EF Core 10
+
+Built-in HTTPS + CORS
+
+Automatic model validation
+
+Run-time compilation improvements
+
+Performance optimizations
+
+Swagger UI (via Swashbuckle) + Microsoft OpenAPI JSON
+
+Global exception handling middleware
+
+Pagination, filtering, ordering support
+
+Generic repository pattern
+
+Clean Architecture structure:
+
+/API
+
+/Application
+
+/Domain
+
+/Infrastructure
+
+🔷 🗄 DATABASE — PostgreSQL CONNECTION
+
+Use PostgreSQL running locally:
+
+Host: localhost
+Port: 5432
+User: postgres
+Password: root
+Database: amazondemo
+
+Create a table:
+create table products (
+    id serial primary key,
+    name varchar(100),
+    price decimal(10,2),
+    created_at timestamp default now()
+);
+
+Create EF Core model + DbContext
+
+Generate CRUD APIs for:
+
+GET /products
+
+GET /products/{id}
+
+POST /products
+
+PUT /products/{id}
+
+DELETE /products/{id}
+
+🔷 🟥 FRONTEND — REACT (Latest)
+
+Create a modern frontend using React 18+ with:
+
+Vite + React
+
+TypeScript
+
+React Query (TanStack)
+
+Axios
+
+TailwindCSS or Material UI (use whichever is modern)
+
+Component structure with pages & layout
+
+Fully responsive design
+
+Latest React Router patterns
+
+Toast notifications
+
+A modern dashboard UI with sidebar + top bar
+
+CRUD pages for Products (linked to API)
+
+Pages required:
+
+Product List
+
+Add Product
+
+Edit Product
+
+View Product
+
+🔷 📘 DOCUMENTATION & SPOON-FEEDING EXPLANATION
+
+Provide extremely detailed step-by-step explanation like spoon-feeding:
+
+Explain every file created
+
+Explain why each .NET 10 feature is used
+
+Explain every line of code in Program.cs
+
+Explain EF Core configuration
+
+Explain DB connection setup
+
+Explain React structure & components
+
+Explain API calls via React Query
+
+Explain folder structure in depth
+
+Explain Clean Architecture usage
+
+Explain deployment recommendations
+
+Explain performance optimization techniques
+
+🔷 📊 ARCHITECTURE REQUIREMENTS
+
+Build everything with the latest architecture patterns:
+
+Clean architecture
+
+Domain-driven design structure
+
+Repository + Unit of Work (if needed)
+
+DTOs + AutoMapper
+
+FluentValidation or Data Annotations
+
+Separate layer for Infrastructure
+
+Use interfaces for DI
+
+Follow SOLID principles
+
+🔷 📜 OUTPUT FORMAT
+
+Your final output must include:
+
+➤ Full .NET 10 code
+➤ Full React source code
+➤ Database scripts
+➤ Folder-by-folder explanation
+➤ Complete step-by-step tutorial
+➤ Code blocks ready to copy–paste
+➤ No placeholders — real working code
+➤ Best practices enabled
+🔷 💡 GOAL
+
+I want a fully functional starter kit showing both:
+
+✔ Modern .NET 10 backend engineering
+✔ Modern React frontend engineering
+
+With complete explanations for a learner.
+
+You may generate the output in multiple chunks if necessary.
+
+PROMPT END
+
+✅ Done!
+
+If you want, I can also generate:
+
+✅ A complete working zip file structure
+✅ A GitHub-ready README.md
+✅ A system architecture diagram
+✅ API documentation template
+✅ React UI mockups
+✅ A docker-compose file for DB + API + UI
+
+Just tell me “Generate zip structure”, or “Create docker-compose”.

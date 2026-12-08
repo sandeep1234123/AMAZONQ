@@ -1,0 +1,77 @@
+cd "C:\Program Files\RabbitMQ Server\rabbitmq_server-4.2.2\sbin"
+
+✅ STEP 3: Enable Management Plugin
+
+Now run:
+
+rabbitmq-plugins enable rabbitmq_management
+
+✅ STEP 4: Start RabbitMQ Service
+
+rabbitmq-service start
+
+✅ STEP 5: Open RabbitMQ UI
+
+http://localhost:15672
+
+username: guest
+password: guest
+
+
+cmd: 
+where rabbitmqctl
+
+C:\Program Files\RabbitMQ Server\rabbitmq_server-3.13.1\sbin\rabbitmqctl.bat
+
+🔎 Final Verification
+
+netstat -ano | findstr 5672
+netstat -ano | findstr 15672
+
+✔ Both ports open → RabbitMQ is ready
+✔ Your Saga .NET 8 services will connect successfully
+
+--Stop the RabbitMQ
+
+rabbitmq-service stop
+
+
+✅ Method 2: Using Windows Services (GUI)
+
+Press Win + R
+
+Type:
+
+services.msc
+
+
+Find RabbitMQ
+
+Right-click → Stop
+
+✔ Service stopped.
+
+✅ Method 3: Verify RabbitMQ Is Stopped
+
+Run:
+
+netstat -ano | findstr 5672
+
+
+If no output, RabbitMQ is stopped.
+
+Also check:
+
+netstat -ano | findstr 15672
+
+⚠️ If Stop Command Fails
+❌ Error: service not responding
+
+Run:
+
+rabbitmqctl shutdown
+
+
+If still running:
+
+taskkill /F /IM erl.exe

@@ -1,0 +1,25 @@
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /logs/*.log
+    - /logs/errors/*.log
+  fields:
+    application: ProductApp
+    environment: ${ENVIRONMENT:development}
+  fields_under_root: true
+  multiline.pattern: '^\['
+  multiline.negate: true
+  multiline.match: after
+  exclude_lines: ['^DBG', '^TRACE']
+
+output.elasticsearch:
+  hosts: ["${ELASTICSEARCH_HOSTS:elasticsearch:9200}"]
+  index: "productapp-filebeat-%{+yyyy.MM.dd}"
+  template.name: "productapp-filebeat"
+  template.pattern: "productapp-filebeat-*"
+
+setup.kibana:
+  host: "${KIBANA_HOST:kibana:5601}"
+
+logging.level: info

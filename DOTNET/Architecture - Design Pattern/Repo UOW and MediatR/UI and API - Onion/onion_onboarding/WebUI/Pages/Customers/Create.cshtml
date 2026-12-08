@@ -1,0 +1,27 @@
+﻿@page
+@model CreateModel
+@{
+    ViewData["Title"] = "Create Customer";
+}
+<h2>Create Customer</h2>
+
+<form method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Input.ConsumerName" class="form-label"></label>
+        <input asp-for="Input.ConsumerName" class="form-control" />
+        <span asp-validation-for="Input.ConsumerName" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Input.MobileNumber" class="form-label"></label>
+        <input asp-for="Input.MobileNumber" class="form-control" />
+        <span asp-validation-for="Input.MobileNumber" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Create</button>
+        <a class="btn btn-secondary" asp-page="./Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

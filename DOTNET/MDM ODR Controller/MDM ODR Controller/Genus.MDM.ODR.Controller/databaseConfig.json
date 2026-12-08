@@ -1,0 +1,8 @@
+{
+  "DatabaseConfig": {
+    "MDMConnection": "Host=10.15.9.19;Port=5432;Database=mdm_app_db;Username=postgres; Password=Capital@123;Command Timeout=0;TrustServerCertificate=True;Pooling=false;",
+    "AssetConnection": "Host=10.15.9.19;Port=5432;Database=assetmanagement;Username=postgres;Password=Capital@123;Command Timeout=0;TrustServerCertificate=True;Pooling=false;",
+    "SPMConnection": "Host=10.15.9.19;Port=5432;Database=smartppem;Username=postgres;Password=Capital@123;Command Timeout=0;TrustServerCertificate=True;Pooling=false;",
+    "ConsumerManagementConnection": "Host=10.15.9.19;Port=5432;Database=ConsumerManagement;Username=postgres;Password=Capital@123;Command Timeout=0;TrustServerCertificate=True;Pooling=false;"
+  }
+}

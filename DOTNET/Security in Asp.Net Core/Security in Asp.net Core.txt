@@ -1,0 +1,228 @@
+🔐 1. Transport & Network Security
+
+Enforce HTTPS using UseHttpsRedirection() and UseHsts() (prod only)
+
+Disable HTTP/2 cleartext (h2c) unless explicitly required
+
+Use TLS 1.2+ only (configure Kestrel)
+
+Apply IP allow/deny lists for admin or internal APIs
+
+Use reverse proxy hardening (X-Forwarded-* headers via ForwardedHeadersOptions)
+
+🧾 2. Authentication & Identity
+
+Use JWT / OAuth2 / OpenID Connect (Auth0, Azure AD, Keycloak, Cognito)
+
+Validate JWT strictly: issuer, audience, expiry, signing key
+
+Rotate signing keys (support kid)
+
+Use short-lived access tokens + refresh tokens
+
+Protect minimal APIs using .RequireAuthorization()
+
+Avoid custom crypto – rely on ASP.NET Data Protection APIs
+
+🛂 3. Authorization (Critical)
+
+Prefer policy-based authorization over roles
+
+Use claim-based access control (tenantId, scope, permission)
+
+Centralize authorization logic (Authorization Handlers)
+
+Never hardcode role or user IDs
+
+Secure background jobs & consumers (MassTransit, Hangfire)
+
+🧪 4. Input Validation & API Hardening
+
+Validate all incoming models (FluentValidation / DataAnnotations)
+
+Use DTOs everywhere (never expose EF entities)
+
+Protect against over-posting
+
+Enforce request size limits
+
+Validate route & query parameters
+
+Sanitize user input (especially logs & exports)
+
+🌐 5. CORS & Browser Security
+
+Restrict CORS to trusted origins only
+
+Never use AllowAnyOrigin in production
+
+Disallow credentials unless required
+
+Lock HTTP methods per endpoint
+
+🧠 6. Error Handling & Observability
+
+Use global exception middleware
+
+Suppress stack traces in production
+
+Return RFC 7807 ProblemDetails
+
+Enable structured logging
+
+Do NOT log:
+
+Tokens
+
+Passwords
+
+Secrets
+
+PII
+
+🚦 7. Rate Limiting & Abuse Protection (NEW in .NET 7+)
+
+Use built-in Rate Limiting middleware
+
+Apply per-IP / per-user limits
+
+Throttle login & OTP endpoints
+
+Protect file uploads & exports
+
+Enable circuit breakers for downstream calls
+
+🍪 8. Cookies, Sessions & CSRF
+
+Set cookies with:
+
+HttpOnly
+
+Secure
+
+SameSite=Strict/Lax
+
+Enable Anti-forgery tokens for cookie-based auth
+
+Avoid cookies for APIs (prefer tokens)
+
+Expire sessions aggressively
+
+📦 9. Dependency & Supply Chain Security
+
+Regularly update NuGet packages
+
+Enable Dependabot / GitLab dependency scanning
+
+Block vulnerable package versions
+
+Scan Docker images
+
+Use SBOMs (Software Bill of Materials)
+
+🧱 10. HTTP Security Headers
+
+Enable security headers:
+
+HSTS
+
+X-Content-Type-Options
+
+X-Frame-Options
+
+Referrer-Policy
+
+Use Content-Security-Policy (CSP) for UIs
+
+Disable server headers
+
+🔑 11. Secrets & Configuration
+
+Never store secrets in appsettings.json
+
+Use Secret Managers / Vaults
+
+Azure Key Vault
+
+AWS Secrets Manager
+
+HashiCorp Vault
+
+Use environment-based configuration
+
+Rotate credentials periodically
+
+🧹 12. Code & API Surface Hygiene
+
+Remove unused endpoints & controllers
+
+Disable unused features & middleware
+
+Secure OpenAPI / Swagger with auth
+
+Hide internal endpoints from Swagger
+
+Avoid reflection-heavy dynamic code
+
+🧪 13. Database & Data Security
+
+Use parameterized queries only
+
+Apply least-privilege DB roles
+
+Encrypt sensitive columns
+
+Enable audit logging
+
+Mask sensitive data in responses
+
+🔄 14. Background Processing & Messaging
+
+Secure message brokers (RabbitMQ, Kafka)
+
+Authenticate producers & consumers
+
+Validate message schemas
+
+Idempotency for retries
+
+Dead-letter queues monitoring
+
+🛡️ 15. Platform & Runtime Hardening
+
+Run as non-root (Docker/K8s)
+
+Use container resource limits
+
+Disable unnecessary ports
+
+Enable health checks (secure them)
+
+Apply OS & runtime patches regularly
+
+🔐 16. Password & User Security (If Applicable)
+
+Use ASP.NET Identity
+
+Strong password policies
+
+Hash with PBKDF2 / bcrypt / Argon2
+
+Account lockout on failures
+
+Enable MFA where possible
+
+✅ Summary (Modern ASP.NET Core Security)
+
+Security is not a feature — it’s a system.
+ASP.NET Core (.NET 8+) gives you built-in tools for rate limiting, auth, headers, data protection, and middleware security — but only if you use them deliberately.
+
+If you want, I can:
+
+Map this checklist to .NET 8 code snippets
+
+Create a secure API starter template
+
+Convert this into a security audit checklist
+
+Tailor it for Microservices / Saga / RabbitMQ / Kubernetes

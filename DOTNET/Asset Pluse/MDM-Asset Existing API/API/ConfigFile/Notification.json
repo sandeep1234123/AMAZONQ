@@ -1,0 +1,34 @@
+{
+  "Notification": [
+    {
+      "NotificationType": "Meter",
+      "title": "MeterCreate",
+      "description": "JSP123456 Meter Created",
+      "isread": true
+    },
+    {
+      "NotificationType": "Meter",
+      "title": "MeterUpdate",
+      "description": "JSP123456 Meter Updated",
+      "isread": false
+    },
+    {
+      "NotificationType": "Project",
+      "title": "AddProject",
+      "description": "SmartMeter Project Added",
+      "isread": true
+    },
+    {
+      "NotificationType": "Vendor",
+      "title": "Add Vendor",
+      "description": "JVVNL Vendor Added",
+      "isread": true
+    },
+    {
+      "NotificationType": "Vendor",
+      "title": "Update Vendor",
+      "description": "AVVNL Vendor Updated",
+      "isread": true
+    }
+  ]
+}

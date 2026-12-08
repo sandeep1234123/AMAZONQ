@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <UserSecretsId>dotnet-WS_ImportWorker-BDE503DC-61D2-4181-B7E4-2F47A4012180</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <ProjectReference Include="..\Genus.IoT.DataPersistence\Genus.IoT.DataPersistence.csproj" />
+    <ProjectReference Include="..\Genus.IoT.Essentials.Web\Genus.IoT.Essentials.Web.csproj" />
+    <ProjectReference Include="..\Genus.IoT.Essentials\Genus.IoT.Essentials.csproj" />
+  </ItemGroup>
+</Project>

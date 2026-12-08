@@ -1,0 +1,44 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="AdapterServiceLayer\**" />
+    <Compile Remove="MyProvider\Data\Meter\**" />
+    <EmbeddedResource Remove="AdapterServiceLayer\**" />
+    <EmbeddedResource Remove="MyProvider\Data\Meter\**" />
+    <None Remove="AdapterServiceLayer\**" />
+    <None Remove="MyProvider\Data\Meter\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Interface\IAssetsService.cs" />
+    <Compile Remove="Interface\IAssetsSettingService.cs" />
+    <Compile Remove="MyProvider\AssetsService.cs" />
+    <Compile Remove="MyProvider\AssetsSettingService.cs" />
+    <Compile Remove="WorkFlowMapping\ModemAllocationWorkFlow.cs" />
+    <Compile Remove="WorkFlowMapping\ModemInstallationWorkFlow.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="EPPlus" Version="6.1.1" />
+    <PackageReference Include="Quartz" Version="3.18.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+	 
+	  <ProjectReference Include="..\Genus.IoT.DataPersistence\Genus.IoT.DataPersistence.csproj" />
+	  <ProjectReference Include="..\Genus.IoT.Essentials.Web\Genus.IoT.Essentials.Web.csproj" />
+	  <ProjectReference Include="..\Genus.IoT.Essentials\Genus.IoT.Essentials.csproj" />
+	  <ProjectReference Include="..\Providers\Providers.csproj" />
+	  <ProjectReference Include="..\WS_NotificationService\WS_NotificationService.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Script\Rajasthan\" />
+  </ItemGroup>
+
+</Project>

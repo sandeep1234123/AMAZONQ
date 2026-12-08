@@ -1,0 +1,51 @@
+2025-12-08 17:34:09.844 +05:30 [INF] Executed DbCommand (175ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2025-12-08 17:34:09.990 +05:30 [INF] Executed DbCommand (21ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "AuditLogs" (
+            "Id" uuid PRIMARY KEY,
+            "UserId" text NOT NULL,
+            "TableName" text NOT NULL,
+            "Action" text NOT NULL,
+            "KeyValues" jsonb,
+            "OldValues" jsonb,
+            "NewValues" jsonb,
+            "Timestamp" timestamptz NOT NULL DEFAULT NOW()
+        );
+2025-12-08 17:34:10.459 +05:30 [INF] Now listening on: https://localhost:54010
+2025-12-08 17:34:10.464 +05:30 [INF] Now listening on: http://localhost:54011
+2025-12-08 17:34:10.537 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-08 17:34:10.540 +05:30 [INF] Hosting environment: Development
+2025-12-08 17:34:10.543 +05:30 [INF] Content root path: D:\AMAZONQ1\DOTNET\Architecture - Design Pattern\Onion Architecture\UI and API - Onion\onion_onboarding\Api
+2025-12-08 17:34:11.732 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 17:34:12.087 +05:30 [INF] HTTP GET / responded 404 in 4.7025 ms
+2025-12-08 17:34:12.104 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 404 null null 400.1105ms
+2025-12-08 17:34:12.113 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:54010/, Response status code: 404
+2025-12-08 17:34:16.146 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_vs/browserLink - null null
+2025-12-08 17:34:16.146 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-08 17:34:16.196 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - 200 16491 application/javascript; charset=utf-8 50.7991ms
+2025-12-08 17:34:16.263 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_vs/browserLink - 200 null text/javascript; charset=UTF-8 117.6275ms
+2025-12-08 17:34:16.366 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - null null
+2025-12-08 17:34:16.408 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 42.9123ms
+2025-12-08 17:34:19.181 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-08 17:34:19.182 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_vs/browserLink - null null
+2025-12-08 17:34:19.193 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - 200 16491 application/javascript; charset=utf-8 13.4753ms
+2025-12-08 17:34:19.221 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_vs/browserLink - 200 null text/javascript; charset=UTF-8 39.019ms
+2025-12-08 17:34:19.282 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - null null
+2025-12-08 17:34:19.299 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 17.584ms

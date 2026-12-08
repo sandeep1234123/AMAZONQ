@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../AssetPulse.Application/AssetPulse.Application.csproj" />
+  <Project Path="../AssetPulse.Domain/AssetPulse.Domain.csproj" />
+  <Project Path="../AssetPulse.Infrastructure/AssetPulse.Infrastructure.csproj" />
+  <Project Path="../AssetPulse.SharedKernel/AssetPulse.SharedKernel.csproj" />
+  <Project Path="AssetPulse.API.csproj" />
+</Solution>

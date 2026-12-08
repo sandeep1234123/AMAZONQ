@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "UnitOfWorkApi": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:56385;http://localhost:56386"
+    }
+  }
+}

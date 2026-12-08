@@ -1,0 +1,398 @@
+{
+  "assetMgmtItems": [
+    {
+      "uiSref": "app.AssetMgmt.Vendors",
+      "isDisableClass": false,
+      "pageNameConstant": "Vendors",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 1,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+
+    {
+      "uiSref": "app.AssetMgmt.Meters",
+      "isDisableClass": false,
+      "pageNameConstant": "Meters",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 2,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.Modems",
+      "isDisableClass": false,
+      "pageNameConstant": "Modems",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 3,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.Projects",
+      "isDisableClass": false,
+      "pageNameConstant": "Project",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 4,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.MeterInstallations",
+      "isDisableClass": false,
+      "pageNameConstant": "Meter Installation",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 5,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": false,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.DTMeterInstallations",
+      "isDisableClass": false,
+      "pageNameConstant": "DT Meter Installation",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 6,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": false,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.HTCTMeterInstallations",
+      "isDisableClass": false,
+      "pageNameConstant": "HTCT Meter Installation",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 7,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": false,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.LTCTMeterInstallations",
+      "isDisableClass": false,
+      "pageNameConstant": "LTCT Meter Installation",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 8,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": false,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.FeederMeterInstallations",
+      "isDisableClass": false,
+      "pageNameConstant": "Feeder Meter Installation",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 9,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": false,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.ModemInstallations",
+      "isDisableClass": false,
+      "pageNameConstant": "Modem Installation",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 10,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.MoveOut",
+      "isDisableClass": false,
+      "pageNameConstant": "Meter Move Out",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 11,
+      "CanView": true,
+      "CanAdd": false,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.MeterReplacement",
+      "isDisableClass": false,
+      "pageNameConstant": "Meter Replacement",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 12,
+      "CanView": true,
+      "CanAdd": false,
+      "CanEdit": true,
+      "CanDelete": false
+    },
+    {
+      "uiSref": "app.AssetMgmt.BulkImport",
+      "isDisableClass": false,
+      "pageNameConstant": "Bulk Import",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 13,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.MeterProvisioning",
+      "isDisableClass": false,
+      "pageNameConstant": "Meter Provisoning",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 14,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.BulkImportLogList",
+      "isDisableClass": false,
+      "pageNameConstant": "Bulk Import Log List",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 15,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.MeterNSCList",
+      "isDisableClass": false,
+      "pageNameConstant": "Meter Nsc List",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 16,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.Utilities",
+      "isDisableClass": false,
+      "pageNameConstant": "Utility",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 17,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.AllMenu",
+      "isDisableClass": false,
+      "pageNameConstant": "AllMenu",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 18,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.Roles",
+      "isDisableClass": false,
+      "pageNameConstant": "Roles",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 19,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.Menus",
+      "isDisableClass": false,
+      "pageNameConstant": "Menus",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 20,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.UtilityMenu",
+      "isDisableClass": false,
+      "pageNameConstant": "UtilityMenu",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 21,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.RoleMenuPermission",
+      "isDisableClass": false,
+      "pageNameConstant": "RoleMenuPermission",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 22,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.ConsumerMobileUpdate",
+      "isDisableClass": false,
+      "pageNameConstant": "ConsumerMobileUpdate",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 23,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.MeterMCOList",
+      "isDisableClass": false,
+      "pageNameConstant": "MCO",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 24,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.ReportSection",
+      "isDisableClass": false,
+      "pageNameConstant": "reportSectionTitle",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 25,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.BillingReport",
+      "isDisableClass": false,
+      "pageNameConstant": "Billing Report",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 26,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.Dashboard",
+      "isDisableClass": false,
+      "pageNameConstant": "Dashboard",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 27,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.PanelListForInitialMasterRJ",
+      "isDisableClass": false,
+      "pageNameConstant": "Comsumer Details Update",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 28,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+
+      "uiSref": "app.AssetMgmt.NscDashboard",
+      "isDisableClass": false,
+      "pageNameConstant": "NSC Dashboard",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 26,
+      "CanView": true,
+      "CanAdd": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.SapRequest",
+      "isDisableClass": false,
+      "pageNameConstant": "SAP Request",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 26,
+      "CanView": true,
+      "CanAdd": false,
+
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.FailedNSCList",
+      "isDisableClass": false,
+      "pageNameConstant": "Failed NSC",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 27,
+      "CanView": true,
+      "CanAdd": false,
+
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.MonitoringDashboard",
+      "isDisableClass": false,
+      "pageNameConstant": "NSC Workflow Monitoring",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 27,
+      "CanView": true,
+      "CanAdd": false,
+
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.McoResync",
+      "isDisableClass": false,
+      "pageNameConstant": "Mco Resync List",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 28,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.CircleSummaryReport",
+      "isDisableClass": false,
+      "pageNameConstant": "Circle Summary Report",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 28,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    },
+    {
+      "uiSref": "app.AssetMgmt.JioDashboard",
+      "isDisableClass": false,
+      "pageNameConstant": "Jio Dashboard",
+      "groupName": "AssetMgmt",
+      "ngGroupOrderNumber": 28,
+      "CanView": true,
+      "CanAdd": true,
+      "CanEdit": true,
+      "CanDelete": true
+    }
+
+
+
+  ],
+  "version": "2.08.20.0942",
+  "landingPage": "app.AssetMgmt.Dashboard",
+  "projectType": "CSPDCL"
+}

@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:5051
+@token = replace-with-a-valid-bearer-token
+
+### Download the summary and missing-consumer list as Excel
+GET {{baseUrl}}/api/reports/consumer-exception/export/excel
+Authorization: Bearer {{token}}
+
+### Download the missing-consumer list as CSV
+GET {{baseUrl}}/api/reports/consumer-exception/export/csv
+Authorization: Bearer {{token}}

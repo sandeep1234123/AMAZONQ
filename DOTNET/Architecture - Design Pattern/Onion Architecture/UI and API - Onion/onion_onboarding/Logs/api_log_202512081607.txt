@@ -1,0 +1,27 @@
+2025-12-08 16:07:29.247 +05:30 [INF] Request starting HTTP/2 PUT https://localhost:54010/api/Customers/76aa19e1-bb1c-48fd-b077-ea7125366b85 - application/json 58
+2025-12-08 16:07:29.275 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.Update (Api)'
+2025-12-08 16:07:29.289 +05:30 [INF] Route matched with {action = "Update", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.Guid, Application.DTOs.UpdateCustomerDto) on controller Api.Controllers.CustomersController (Api).
+2025-12-08 16:07:29.423 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-12-08 16:07:29.469 +05:30 [INF] Executed action Api.Controllers.CustomersController.Update (Api) in 174.073ms
+2025-12-08 16:07:29.476 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Update (Api)'
+2025-12-08 16:07:29.482 +05:30 [INF] HTTP PUT /api/Customers/76aa19e1-bb1c-48fd-b077-ea7125366b85 responded 400 in 206.9726 ms
+2025-12-08 16:07:29.489 +05:30 [INF] Request finished HTTP/2 PUT https://localhost:54010/api/Customers/76aa19e1-bb1c-48fd-b077-ea7125366b85 - 400 null application/problem+json; charset=utf-8 246.201ms
+2025-12-08 16:07:53.111 +05:30 [INF] Request starting HTTP/2 PUT https://localhost:54010/api/Customers/76aa19e1-bb1c-48fd-b077-ea7125366b85 - application/json 64
+2025-12-08 16:07:53.125 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.Update (Api)'
+2025-12-08 16:07:53.127 +05:30 [INF] Route matched with {action = "Update", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.Guid, Application.DTOs.UpdateCustomerDto) on controller Api.Controllers.CustomersController (Api).
+2025-12-08 16:07:55.074 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+WHERE c."Id" = @__id_0
+LIMIT 1
+2025-12-08 16:07:57.209 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?', @p1='?'], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Customers" SET "ConsumerName" = @p0, "MobileNumber" = @p1
+WHERE "Id" = @p2;
+2025-12-08 16:07:57.282 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = Object), @p3='?' (DbType = Object), @p4='?' (DbType = Object), @p5='?', @p6='?' (DbType = DateTime), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "KeyValues", "NewValues", "OldValues", "TableName", "Timestamp", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2025-12-08 16:07:57.289 +05:30 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-12-08 16:07:57.291 +05:30 [INF] Executed action Api.Controllers.CustomersController.Update (Api) in 4160.2185ms
+2025-12-08 16:07:57.293 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Update (Api)'
+2025-12-08 16:07:57.295 +05:30 [INF] HTTP PUT /api/Customers/76aa19e1-bb1c-48fd-b077-ea7125366b85 responded 204 in 4170.3070 ms
+2025-12-08 16:07:57.299 +05:30 [INF] Request finished HTTP/2 PUT https://localhost:54010/api/Customers/76aa19e1-bb1c-48fd-b077-ea7125366b85 - 204 null null 4188.4124ms

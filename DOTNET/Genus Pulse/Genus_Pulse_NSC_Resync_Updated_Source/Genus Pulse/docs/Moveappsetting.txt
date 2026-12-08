@@ -1,0 +1,98 @@
+{
+  "ConnectionStrings": {
+    //DVVNL Prod
+    //"DefaultConnection": "Server=10.15.9.19;Port=5432;Database=assetmanagement;User ID=postgres;Password=Capital@123;"
+    //"ConsumerConnection": "Server=10.15.9.19;Port=5432;Database=ConsumerManagement;User ID=postgres;Password=Capital@123;"
+    //"MDMSConnection": "Server=10.15.9.19;Port=5432;Database=mdm_app_db;User ID=postgres;Password=Capital@123;"
+
+    //TN-32 Prod
+    //"DefaultConnection": "Server=10.32.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.32.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;",
+    //"MDMSConnection": "Server=10.32.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;",
+
+    //TN-33 Prod
+    //"DefaultConnection": "Server=10.33.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.33.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;",
+    //"MDMSConnection": "Server=10.33.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;",
+
+    //TN-34 Prod
+    "DefaultConnection": "Server=10.34.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    "ConsumerConnection": "Server=10.34.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;",
+    "MDMSConnection": "Server=10.34.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;"
+
+    //TN-58 Prod
+    //"DefaultConnection": "Server=10.58.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.58.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;",
+    //"MDMSConnection": "Server=10.58.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;",
+
+    //TN-59 Prod
+    //"DefaultConnection": "Server=10.59.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.59.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;",
+    //"MDMSConnection": "Server=10.59.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;",
+
+    //TN-60 Prod
+    //"DefaultConnection": "Server=10.60.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.60.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;",
+    //"MDMSConnection": "Server=10.60.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;",
+
+    //TN-95 Prod
+    //"DefaultConnection": "Server=10.95.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.95.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;"
+    //"MDMSConnection": "Server=10.95.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;"
+
+
+    //TN-96 Prod
+    //"DefaultConnection": "Server=10.96.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.96.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;"
+    //"MDMSConnection": "Server=10.96.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;"
+
+    //TN-97 Prod
+    //"DefaultConnection": "Server=10.97.12.23;Port=6655;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.97.12.23;Port=6655;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;"
+    //"MDMSConnection": "Server=10.97.12.23;Port=6655;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;"
+
+    //JPDCL Prod
+    //"DefaultConnection": "Server=172.60.6.5;Port=5432;Database=assetmanagement;User ID=appadmin;Password=Admin@2024;",
+    //"ConsumerConnection": "Server=172.60.6.5;Port=5432;Port=5432;Database=ConsumerManagement;User ID=appadmin;Password=Admin@2024;",
+    //"MDMSConnection": "Server=172.60.6.5;Port=5432;Database=mdm_app_db;User ID=appadmin;Password=Admin@2024;"
+
+    //JPDCL-DR Prod 
+    //"DefaultConnection": "Server=172.60.7.5;Port=5432;Database=assetmanagement;User ID=appadmin;Password=Admin@2024;",
+    //"ConsumerConnection": "Server=172.60.7.5;Port=5432;Port=5432;Database=ConsumerManagement;User ID=appadmin;Password=Admin@2024;",
+    //"MDMSConnection": "Server=172.60.7.5;Port=5432;Database=mdm_app_db;User ID=appadmin;Password=Admin@2024;"
+
+    //UPCL PROD
+    //"DefaultConnection": "Server=172.40.10.5;Port=5432;User Id=postgres;Password=FVSEWgfhLNU26kl;Database=assetmanagement",
+    //"ConsumerConnection": "Server=172.40.10.5;Port=5432;Database=ConsumerManagement;User ID=postgres;Password=FVSEWgfhLNU26kl;",
+    //"MDMSConnection": "Server=192.168.19.196;Port=6432;Database=mdm_app_db;User ID=postgres;Password=db@71146-igs;",
+
+    // KESCO PRod
+    //"DefaultConnection": "Server=10.69.130.19;Port=5433;Database=assetmanagement;User ID=postgres;Password=Capital@123;",
+    //"ConsumerConnection": "Server=10.69.130.19;Port=5433;Database=ConsumerManagement;User ID=postgres;Password=Capital@123;",
+    //"MDMSConnection": "Server=10.69.130.19;Port=5433;Database=mdm_app_db;User ID=postgres;Password=Capital@123;",
+
+    // PROD PKG1
+    //"DefaultConnection": "Server=10.92.12.212;Port=6657;Database=assetmanagement;User ID=appadmin;Password=Admin@#2024;",
+    //"ConsumerConnection": "Server=10.92.12.212;Port=6657;Database=ConsumerManagement;User ID=appadmin;Password=Admin@#2024;",
+    //"MDMSConnection": "Server=10.92.12.212;Port=6657;Database=mdm_app_db;User ID=appadmin;Password=Admin@#2024;",
+
+    //PuVVNL PROD
+    //"DefaultConnection": "Server=10.69.2.4;Port=5432;Database=assetmanagement;User ID=postgres;Password=Capital@123;",
+    //"ConsumerConnection": "Server=10.69.2.4;Port=5432;Database=ConsumerManagement;User ID=postgres;Password=Capital@123;",
+    //"MDMSConnection": "Server=10.69.2.4;Port=5432;Database=mdm_app_db;User ID=postgres;Password=Capital@123;",
+
+
+  },
+  "Jwt": {
+    "Key": "AssetPulse_SuperSecret_Enterprise_Key_2024!@#$%^&*",
+    "Issuer": "GenusPulse",
+    "Audience": "GenusPulse-Client"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}

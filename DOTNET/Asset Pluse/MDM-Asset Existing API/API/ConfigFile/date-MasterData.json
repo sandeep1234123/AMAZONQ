@@ -1,0 +1,18 @@
+{
+  "userDisplayName": "Arun Gupta",
+  "userProfileImage": "/api/identityManagement/users/adsagvsuqsgqu?profilePicture=true",
+  "lastLogin": "12/08/2020 00:00:00",
+  "dataLookBackDate": "2022-02-01T00:00:00+05:30",
+  "allowDebugging": true,
+  "cultureInfo": {
+    "cultureName": "en-IN2",
+    "dateTimeFormats": {
+      "longDatePattern": "dddd, MMMM dd, yyyy",
+      "longTimePattern": "HH:mm:ss",
+      "shortDatePattern": "dd/MM/yyyy",
+      "shortTimePattern": "HH:mm",
+      "yearMonthPattern": "MMM-yy",
+      "fullDateTimePattern": "dd/MM/yyyy HH:mm:ss"
+    }
+  }
+}

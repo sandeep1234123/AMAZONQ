@@ -1,0 +1,165 @@
+You are a senior enterprise software architect and full-stack engineer.
+
+I want you to create a COMPLETE, MODERN, and FUTURE-READY implementation of
+SAGA Architecture using .NET Core 8 (Web API) and React UI.
+
+This project is for LEARNING and ENTERPRISE ARCHITECTURE understanding,
+so everything must be explained clearly and implemented using best practices.
+
+--------------------------------------------------
+TECH STACK
+--------------------------------------------------
+Backend:
+- .NET Core 8 (Web API)
+- C#
+- MassTransit
+- RabbitMQ (already installed and running)
+- Entity Framework Core
+- PostgreSQL
+
+Frontend:
+- React (Modern, functional components)
+- Role-based UI
+- JWT Authentication
+
+Database:
+- PostgreSQL
+  Host     : localhost
+  Port     : 5432
+  Database : SagaDemoDb
+  Username : postgres
+  Password : root
+
+--------------------------------------------------
+PROJECT LOCATION
+--------------------------------------------------
+Create the solution inside the following path:
+
+D:\AMAZONQ1\DOTNET\Architecture - Design Pattern\Saga Architecture
+
+--------------------------------------------------
+ARCHITECTURE REQUIREMENTS
+--------------------------------------------------
+1. Implement full SAGA Architecture using Orchestration pattern
+2. Use MassTransit State Machine Saga
+3. Communication via RabbitMQ events
+4. Each microservice must be independently deployable
+5. Saga state must be persisted in PostgreSQL
+6. Include compensation logic for failures
+
+--------------------------------------------------
+MICROSERVICES TO CREATE
+--------------------------------------------------
+1. Order Service
+   - Create Order
+   - Start Saga
+   - Track order status
+
+2. Inventory Service
+   - Reserve inventory
+   - Release inventory (compensation)
+
+3. Payment Service
+   - Process payment
+   - Refund payment (compensation)
+
+4. Auth Service
+   - JWT Authentication
+   - Roles: Admin, User
+
+--------------------------------------------------
+SAGA STATE MACHINE
+--------------------------------------------------
+Implement full saga lifecycle with these states:
+
+- Submitted
+- InventoryReserved
+- PaymentProcessed
+- Completed
+
+Failure States:
+- InventoryFailed
+- PaymentFailed
+- Compensating
+- Cancelled
+
+Include:
+- CorrelationId
+- Retry policies
+- Timeouts
+- Compensation events
+
+--------------------------------------------------
+DATABASE REQUIREMENTS
+--------------------------------------------------
+1. Auto-create database using EF Core
+2. Saga state table
+3. Order table
+4. Inventory table
+5. Payment table
+6. Indexes for performance
+7. Provide EF Core migrations
+
+--------------------------------------------------
+REACT UI REQUIREMENTS
+--------------------------------------------------
+1. Login / Register
+2. Role-based access
+3. Create Order screen
+4. Saga status tracking screen
+5. Admin dashboard
+   - Orders
+   - Saga state visualization
+6. Error and retry visualization
+
+--------------------------------------------------
+MONITORING & DEBUGGING
+--------------------------------------------------
+1. Explain how to:
+   - Monitor RabbitMQ queues
+   - Detect stuck saga states
+   - Debug failed messages
+2. Provide SQL queries for:
+   - Saga health
+   - Long-running sagas
+   - Failure analysis
+
+--------------------------------------------------
+SECURITY & BEST PRACTICES
+--------------------------------------------------
+1. JWT authentication
+2. Secure RabbitMQ user usage
+3. Idempotent consumers
+4. Retry & timeout handling
+5. Dead-letter queue explanation
+
+--------------------------------------------------
+DOCUMENTATION REQUIREMENTS
+--------------------------------------------------
+For EACH part provide:
+- Architecture explanation
+- Code explanation
+- Flow diagrams (textual)
+- Real-world failure scenarios
+- Why this design choice was made
+
+--------------------------------------------------
+OUTPUT EXPECTATIONS
+--------------------------------------------------
+1. Folder structure
+2. Complete .NET 8 API code
+3. Complete React UI code
+4. PostgreSQL schema
+5. Saga state machine code
+6. Step-by-step setup guide
+7. Learning-oriented explanation
+
+DO NOT USE DOCKER.
+
+Focus on:
+- Clean architecture
+- Domain-driven design concepts
+- Real-world enterprise readiness
+- Learning clarity
+
+This project should represent how modern distributed systems are built using SAGA.

@@ -1,0 +1,46 @@
+2025-12-09 12:22:01.211 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/auditlog - null null
+2025-12-09 12:22:01.228 +05:30 [INF] Executing endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 12:22:01.232 +05:30 [INF] Route matched with {action = "GetAll", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.AuditLogController (Api).
+2025-12-09 12:22:01.238 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."Action", a."KeyValues", a."NewValues", a."OldValues", a."TableName", a."Timestamp", a."UserId"
+FROM "AuditLogs" AS a
+ORDER BY a."Timestamp" DESC
+2025-12-09 12:22:01.249 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.AuditLogDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 12:22:01.254 +05:30 [INF] Executed action Api.Controllers.AuditLogController.GetAll (Api) in 17.8564ms
+2025-12-09 12:22:01.262 +05:30 [INF] Executed endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 12:22:01.265 +05:30 [INF] HTTP GET /api/auditlog responded 200 in 36.3519 ms
+2025-12-09 12:22:01.269 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/auditlog - 200 null application/json; charset=utf-8 58.2072ms
+2025-12-09 12:22:03.921 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/customers - null null
+2025-12-09 12:22:03.937 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 12:22:03.942 +05:30 [INF] Route matched with {action = "GetAll", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.CustomersController (Api).
+2025-12-09 12:22:03.953 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+2025-12-09 12:22:03.967 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.CustomerDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 12:22:03.971 +05:30 [INF] Executed action Api.Controllers.CustomersController.GetAll (Api) in 21.1516ms
+2025-12-09 12:22:03.978 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 12:22:03.983 +05:30 [INF] HTTP GET /api/customers responded 200 in 46.0445 ms
+2025-12-09 12:22:03.992 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/customers - 200 null application/json; charset=utf-8 71.439ms
+2025-12-09 12:22:06.153 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/auditlog - null null
+2025-12-09 12:22:06.162 +05:30 [INF] Executing endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 12:22:06.164 +05:30 [INF] Route matched with {action = "GetAll", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.AuditLogController (Api).
+2025-12-09 12:22:06.170 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."Action", a."KeyValues", a."NewValues", a."OldValues", a."TableName", a."Timestamp", a."UserId"
+FROM "AuditLogs" AS a
+ORDER BY a."Timestamp" DESC
+2025-12-09 12:22:06.178 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.AuditLogDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 12:22:06.181 +05:30 [INF] Executed action Api.Controllers.AuditLogController.GetAll (Api) in 13.2131ms
+2025-12-09 12:22:06.185 +05:30 [INF] Executed endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 12:22:06.187 +05:30 [INF] HTTP GET /api/auditlog responded 200 in 24.8089 ms
+2025-12-09 12:22:06.195 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/auditlog - 200 null application/json; charset=utf-8 41.9764ms
+2025-12-09 12:22:06.228 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/customers - null null
+2025-12-09 12:22:06.235 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 12:22:06.237 +05:30 [INF] Route matched with {action = "GetAll", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.CustomersController (Api).
+2025-12-09 12:22:06.244 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+2025-12-09 12:22:06.249 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.CustomerDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 12:22:06.252 +05:30 [INF] Executed action Api.Controllers.CustomersController.GetAll (Api) in 10.7431ms
+2025-12-09 12:22:06.254 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 12:22:06.260 +05:30 [INF] HTTP GET /api/customers responded 200 in 25.8346 ms
+2025-12-09 12:22:06.264 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/customers - 200 null application/json; charset=utf-8 36.2229ms

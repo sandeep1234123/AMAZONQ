@@ -1,0 +1,48 @@
+2025-12-08 13:06:25.808 +05:30 [INF] Application started, creating Logs table if not exists
+2025-12-08 13:06:42.357 +05:30 [INF] Executed DbCommand (96ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2025-12-08 13:06:42.410 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "AuditLogs" (
+            "Id" uuid PRIMARY KEY,
+            "UserId" text NOT NULL,
+            "TableName" text NOT NULL,
+            "Action" text NOT NULL,
+            "KeyValues" jsonb,
+            "OldValues" jsonb,
+            "NewValues" jsonb,
+            "Timestamp" timestamptz NOT NULL DEFAULT NOW()
+        );
+2025-12-08 13:06:42.423 +05:30 [INF] Application started. Checking/creating Logs table...
+2025-12-08 13:06:42.975 +05:30 [INF] Now listening on: https://localhost:54010
+2025-12-08 13:06:42.982 +05:30 [INF] Now listening on: http://localhost:54011
+2025-12-08 13:06:43.414 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-08 13:06:43.418 +05:30 [INF] Hosting environment: Development
+2025-12-08 13:06:43.421 +05:30 [INF] Content root path: D:\AMAZONQ1\DOTNET\Architecture - Design Pattern\Onion Architecture\onion_onboarding_sample\Api
+2025-12-08 13:06:43.858 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 13:06:44.147 +05:30 [INF] Executing endpoint 'HTTP: GET /'
+2025-12-08 13:06:44.167 +05:30 [INF] Executed endpoint 'HTTP: GET /'
+2025-12-08 13:06:44.178 +05:30 [INF] HTTP GET / responded 200 in 34.2223 ms
+2025-12-08 13:06:44.200 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 200 null text/plain; charset=utf-8 355.9499ms
+2025-12-08 13:06:46.893 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-08 13:06:46.894 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_vs/browserLink - null null
+2025-12-08 13:06:46.936 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - 200 16491 application/javascript; charset=utf-8 40.7248ms
+2025-12-08 13:06:46.988 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_vs/browserLink - 200 null text/javascript; charset=UTF-8 94.525ms
+2025-12-08 13:06:47.112 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - null null
+2025-12-08 13:06:47.161 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 50.7541ms

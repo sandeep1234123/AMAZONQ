@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply antialiased bg-slate-50 text-gray-900;
+  }
+}
+
+@layer components {
+  /* ── Cards ── */
+  .card        { @apply bg-white rounded-2xl shadow-sm border border-gray-100/80; }
+  .card-p      { @apply bg-white rounded-2xl shadow-sm border border-gray-100/80 p-5; }
+  .card-glass  { @apply bg-white/70 backdrop-blur-xl rounded-2xl border border-white/60 shadow-lg; }
+
+  /* ── Buttons ── */
+  .btn         { @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed select-none; }
+  .btn-primary { @apply btn text-white shadow-sm active:scale-95; }
+  .btn-secondary { @apply btn bg-gray-100 text-gray-700 hover:bg-gray-200 active:scale-95; }
+  .btn-danger  { @apply btn bg-red-500 text-white hover:bg-red-600 active:scale-95; }
+  .btn-ghost   { @apply btn bg-transparent text-gray-600 hover:bg-gray-100 active:scale-95; }
+  .btn-icon    { @apply p-2 rounded-xl transition-all duration-150 hover:scale-105 active:scale-95; }
+
+  /* ── Inputs ── */
+  .input  { @apply w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:border-transparent transition-all placeholder-gray-400 shadow-sm; }
+  .label  { @apply block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5; }
+
+  /* ── Badges ── */
+  .badge         { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold; }
+  .badge-success { @apply badge bg-emerald-100 text-emerald-800; }
+  .badge-danger  { @apply badge bg-red-100 text-red-700; }
+  .badge-warning { @apply badge bg-amber-100 text-amber-700; }
+  .badge-info    { @apply badge bg-blue-100 text-blue-700; }
+  .badge-gray    { @apply badge bg-gray-100 text-gray-600; }
+  .badge-live    { @apply badge bg-emerald-500 text-white animate-pulse; }
+
+  /* ── Tables ── */
+  .table-wrap  { @apply overflow-x-auto rounded-2xl; }
+  .table       { @apply w-full text-sm; }
+  .table thead { @apply bg-gray-50/80 border-b border-gray-100; }
+  .table th    { @apply px-4 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide whitespace-nowrap; }
+  .table td    { @apply px-4 py-3.5 text-gray-700 whitespace-nowrap; }
+  .table tbody tr { @apply border-b border-gray-50 hover:bg-gray-50/60 transition-colors duration-100; }
+
+  /* ── Sidebar ── */
+  .sidebar-link          { @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 cursor-pointer; }
+  .sidebar-link-active   { @apply bg-white/15 text-white shadow-sm; }
+  .sidebar-link-inactive { @apply text-white/60 hover:bg-white/10 hover:text-white; }
+
+  /* ── Page layout ── */
+  .page-header   { @apply flex items-center justify-between mb-6; }
+  .page-title    { @apply text-2xl font-bold text-gray-800 tracking-tight; }
+  .page-subtitle { @apply text-sm text-gray-500 mt-0.5; }
+
+  /* ── Modals ── */
+  .modal-overlay { @apply fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4; }
+  .modal-box     { @apply bg-white rounded-2xl shadow-2xl w-full max-w-lg; }
+  .modal-header  { @apply flex items-center justify-between px-6 py-4 border-b border-gray-100; }
+  .modal-body    { @apply p-6 space-y-4; }
+  .modal-footer  { @apply flex gap-3 px-6 pb-6; }
+
+  /* ── Misc ── */
+  .empty-state   { @apply flex flex-col items-center justify-center py-16 text-gray-400; }
+  .loading-state { @apply flex items-center justify-center py-16 text-gray-400; }
+  .pagination    { @apply flex items-center justify-between px-4 py-3 border-t border-gray-100; }
+
+  /* ── KPI stat card ── */
+  .kpi-card { @apply relative overflow-hidden rounded-2xl p-5 text-white shadow-lg; }
+  .kpi-card-inner { @apply relative z-10; }
+  .kpi-card-bg { @apply absolute inset-0 opacity-20; }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* ── Sidebar scroll ── */
+.sidebar-nav { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.15) transparent; }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.4s ease both; }
+.animate-fade-in    { animation: fadeIn 0.3s ease both; }
+.animate-scale-in   { animation: scaleIn 0.25s ease both; }
+.animate-count-up   { animation: countUp 0.5s ease both; }
+
+/* Stagger children */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(7) { animation-delay: 360ms; }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* MI Console dark scrollbar */
+.mi-scroll::-webkit-scrollbar-thumb { background: #232E38; }
+.mi-scroll::-webkit-scrollbar-track { background: #0D1319; }
+
+/* Theme picker swatch */
+.theme-swatch {
+  @apply w-7 h-7 rounded-full cursor-pointer border-2 border-transparent transition-all duration-150 hover:scale-110;
+}
+.theme-swatch-active { @apply border-white scale-110 ring-2 ring-offset-1; }

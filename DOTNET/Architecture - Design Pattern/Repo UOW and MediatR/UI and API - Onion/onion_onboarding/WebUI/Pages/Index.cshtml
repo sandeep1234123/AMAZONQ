@@ -1,0 +1,133 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb bg-light p-2 rounded">
+        <li class="breadcrumb-item"><a asp-page="/Index">Home</a></li>
+        <li class="breadcrumb-item active">Dashboard</li>
+    </ol>
+</nav>
+
+<h2 class="mb-4">System Dashboard</h2>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Total Audit Logs</h5>
+                <h2>@Model.TotalAuditLogs</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Total Customers</h5>
+                <h2>@Model.TotalCustomers</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Last 24H Audit Logs</h5>
+                <h2>@Model.Last24HoursLogs</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Unique Tables Audited</h5>
+                <h2>@Model.UniqueTables</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Graphs Section -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header">Audit Log Activity (Create / Update / Delete)</div>
+            <div class="card-body">
+                <canvas id="auditActionChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header">Customer Growth (Last 7 Days)</div>
+            <div class="card-body">
+                <canvas id="customerTrendChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header">Audit Logs by Table</div>
+            <div class="card-body">
+                <canvas id="tableDistributionChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        const auditData = @Html.Raw(Model.AuditActionJson);
+        const customerTrend = @Html.Raw(Model.CustomerTrendJson);
+        const tableData = @Html.Raw(Model.TableDistributionJson);
+
+        // 1️⃣ Audit Action Chart
+        new Chart(document.getElementById('auditActionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['CREATE', 'UPDATE', 'DELETE'],
+                datasets: [{
+                    label: 'Count',
+                    data: auditData,
+                    backgroundColor: ['#28a745', '#ffc107', '#dc3545']
+                }]
+            }
+        });
+
+        // 2️⃣ Customer Trend (last 7 days)
+        new Chart(document.getElementById('customerTrendChart'), {
+            type: 'line',
+            data: {
+                labels: customerTrend.labels,
+                datasets: [{
+                    label: 'New Customers',
+                    data: customerTrend.values,
+                    borderWidth: 3,
+                    borderColor: '#0d6efd',
+                    fill: false
+                }]
+            }
+        });
+
+        // 3️⃣ Table Distribution Pie Chart
+        new Chart(document.getElementById('tableDistributionChart'), {
+            type: 'pie',
+            data: {
+                labels: tableData.labels,
+                datasets: [{
+                    data: tableData.values,
+                    backgroundColor: ['#0d6efd', '#20c997', '#ffc107', '#dc3545']
+                }]
+            }
+        });
+    </script>
+}

@@ -1,0 +1,34 @@
+{
+ "NotificationPreference": [
+    {
+      "NotificationType": "User",
+      "IsEmail": true,
+      "IsText": true,
+      "IsApp": true
+    },
+    {
+      "NotificationType": "Meter",
+      "IsEmail": true,
+      "IsText": true,
+      "IsApp": false
+    },
+    {
+      "NotificationType": "Project",
+      "IsEmail": true,
+      "IsText": true,
+      "IsApp": false
+    },
+    {
+      "NotificationType": "Vendor",
+      "IsEmail": true,
+      "IsText": true,
+      "IsApp": false
+    },
+    {
+      "NotificationType": "Vendor",
+      "IsEmail": true,
+      "IsText": true,
+      "IsApp": false
+    }
+  ]
+}

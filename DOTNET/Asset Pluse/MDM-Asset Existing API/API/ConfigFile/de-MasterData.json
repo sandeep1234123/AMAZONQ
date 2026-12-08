@@ -1,0 +1,1349 @@
+{
+  "ProjectType": [
+    {
+      "code": "Supply Only",
+      "defaultValue": "Supply Only/1"
+    },
+    {
+      "code": "Turn Key",
+      "defaultValue": "Turn Key/1"
+    }
+  ],
+  "VendorType": [
+    {
+      "code": "Meter Supplier",
+      "defaultValue": "Meter Supplier/1"
+    },
+    {
+      "code": "Meter Installer",
+      "defaultValue": "Meter Installer/1"
+    }
+  ],
+  "MeterPhase": [
+    {
+      "code": "1 Phase",
+      "defaultValue": "1 Phase/1"
+    },
+    {
+      "code": "3 Phase",
+      "defaultValue": "3 Phase/1"
+    }
+  ],
+  "MeterWire": [
+    {
+      "code": "2 Wire",
+      "defaultValue": "2 Wire/1"
+    },
+    {
+      "code": "3 Wire",
+      "defaultValue": "3 Wire/1"
+    },
+    {
+      "code": "4 Wire",
+      "defaultValue": "4 Wire/1"
+    }
+  ],
+  "MeterClass": [
+    {
+      "code": "0.2 S",
+      "defaultValue": "0.2 S/1"
+    },
+    {
+      "code": "0.5 S",
+      "defaultValue": "0.5 S/1"
+    },
+    {
+      "code": "1",
+      "defaultValue": "1/1"
+    },
+    {
+      "code": "2",
+      "defaultValue": "2/1"
+    }
+  ],
+  "MeterPaymentMode": [
+    {
+      "code": "Prepaid",
+      "defaultValue": "Prepaid/1"
+    },
+    {
+      "code": "Postpaid",
+      "defaultValue": "Postpaid/1"
+    }
+  ],
+  "MeterMeteringMode": [
+    {
+      "code": "Forwarded",
+      "defaultValue": "Forwarded/1"
+    },
+    {
+      "code": "Net",
+      "defaultValue": "Net/1"
+    }
+  ],
+  "MeterCTType": [
+    {
+      "code": "WC",
+      "defaultValue": "WC/1"
+    },
+    {
+      "code": "LT CT",
+      "defaultValue": "LT CT/1"
+    },
+    {
+      "code": "HT CT",
+      "defaultValue": "HT CT/1"
+    }
+  ],
+  "MeterVoltageRating": [
+    {
+      "code": "63.5",
+      "defaultValue": "63.5 V/1"
+    },
+    {
+      "code": "110",
+      "defaultValue": "110 V/1"
+    },
+    {
+      "code": "120",
+      "defaultValue": "120 V/1"
+    },
+    {
+      "code": "220",
+      "defaultValue": "220 V/1"
+    },
+    {
+      "code": "230",
+      "defaultValue": "230 V/1"
+    },
+    {
+      "code": "240",
+      "defaultValue": "240 V/1"
+    }
+  ],
+  "MeterCommunicationMode": [
+    {
+      "code": "GPRS-4G",
+      "defaultValue": "GPRS-4G/1"
+    },
+    {
+      "code": "RF",
+      "defaultValue": "RF/1"
+    },
+    {
+      "code": "NBIoT",
+      "defaultValue": "NB-IoT/1"
+    }
+  ],
+  "MeterCTRatio": [
+    {
+      "code": "20_5",
+      "defaultValue": "20/5/1"
+    },
+    {
+      "code": "40_5",
+      "defaultValue": "40/5/1"
+    },
+    {
+      "code": "80_5",
+      "defaultValue": "80/5/1"
+    },
+    {
+      "code": "200_5",
+      "defaultValue": "200/5/1"
+    },
+    {
+      "code": "400_5",
+      "defaultValue": "400/5/1"
+    }
+  ],
+  "MeterConstant": [
+    {
+      "code": "533.333",
+      "defaultValue": "533.333/1"
+    },
+    {
+      "code": "1200",
+      "defaultValue": "1200/1"
+    },
+    {
+      "code": "3200",
+      "defaultValue": "3200/1"
+    },
+    {
+      "code": "12000",
+      "defaultValue": "12000/1"
+    }
+  ],
+  "MeterRating": [
+    {
+      "code": "10",
+      "defaultValue": "10/1"
+    },
+    {
+      "code": "20",
+      "defaultValue": "20/1"
+    },
+    {
+      "code": "30",
+      "defaultValue": "30/1"
+    },
+    {
+      "code": "40",
+      "defaultValue": "40/1"
+    },
+    {
+      "code": "50",
+      "defaultValue": "50/1"
+    },
+    {
+      "code": "60",
+      "defaultValue": "60/1"
+    }
+  ],
+  "MeterProductionYear": [
+    {
+      "code": "2023",
+      "defaultValue": "2023/1"
+    },
+    {
+      "code": "2022",
+      "defaultValue": "2022/1"
+    },
+    {
+      "code": "2021",
+      "defaultValue": "2021/1"
+    },
+    {
+      "code": "2020",
+      "defaultValue": "2020/1"
+    },
+    {
+      "code": "2019",
+      "defaultValue": "2019/1"
+    },
+    {
+      "code": "2018",
+      "defaultValue": "2018/1"
+    },
+    {
+      "code": "2017",
+      "defaultValue": "2017/1"
+    },
+    {
+      "code": "2016",
+      "defaultValue": "2016/1"
+    },
+    {
+      "code": "2015",
+      "defaultValue": "2015/1"
+    }
+  ],
+  "MeterProductionMonth": [
+    {
+      "code": "1",
+      "defaultValue": "January"
+    },
+    {
+      "code": "2",
+      "defaultValue": "February"
+    },
+    {
+      "code": "3",
+      "defaultValue": "March"
+    },
+    {
+      "code": "4",
+      "defaultValue": "April"
+    },
+    {
+      "code": "5",
+      "defaultValue": "May"
+    },
+    {
+      "code": "6",
+      "defaultValue": "June"
+    },
+    {
+      "code": "7",
+      "defaultValue": "July"
+    },
+    {
+      "code": "08",
+      "defaultValue": "August"
+    },
+    {
+      "code": "9",
+      "defaultValue": "September"
+    },
+    {
+      "code": "10",
+      "defaultValue": "October"
+    },
+    {
+      "code": "11",
+      "defaultValue": "November "
+    },
+    {
+      "code": "12",
+      "defaultValue": "December"
+    }
+  ],
+  "MeterStatus": [
+    {
+      "code": "Dispatched",
+      "defaultValue": "Dispatched/1"
+    },
+    {
+      "code": "ReplacedDueToError",
+      "defaultValue": "Replaced Due To Error/1"
+    },
+    {
+      "code": "ProblemInNewMeter",
+      "defaultValue": "Problem In Meter/1"
+    },
+    {
+      "code": "FieldDeployed",
+      "defaultValue": "Field Deployed/1"
+    },
+    {
+      "code": "Communicating",
+      "defaultValue": "Communicating/1"
+    },
+    {
+      "code": "RemovedFromService",
+      "defaultValue": "Removed from Service/1"
+    },
+    {
+      "code": "Inventory",
+      "defaultValue": "Inventory/1"
+    },
+    {
+      "code": "Scrapped",
+      "defaultValue": "Scrapped/1"
+    }
+  ],
+  "ServerMeterStatus": [
+    {
+      "code": "Inventory",
+      "defaultValue": "Inventory/1"
+    },
+    {
+      "code": "Dispatched",
+      "defaultValue": "Dispatched/1"
+    },
+    {
+      "code": "ReadyToInstall",
+      "defaultValue": "Ready To Install/1"
+    },
+    {
+      "code": "ReplacedDueToError",
+      "defaultValue": "Replaced Due To Error/1"
+    },
+    {
+      "code": "ProblemInNewMeter",
+      "defaultValue": "Problem In Meter/1"
+    },
+    {
+      "code": "FieldDeployed",
+      "defaultValue": "Field Deployed/1"
+    },
+    {
+      "code": "Communicating",
+      "defaultValue": "Communicating/1"
+    },
+    {
+      "code": "RemovedFromService",
+      "defaultValue": "Removed from Service/1"
+    },
+    {
+      "code": "BacktoInventory",
+      "defaultValue": "Back to Inventory/1"
+    },
+    {
+      "code": "Scrapped",
+      "defaultValue": "Scrapped/1"
+    },
+    {
+      "code": "Installed",
+      "defaultValue": "Installed/1"
+    },
+    {
+      "code": "Dispatched",
+      "defaultValue": "Dispatched/1"
+    },
+    {
+      "code": "MoveOut",
+      "defaultValue": "MoveOut/1"
+    },
+    {
+      "code": "Replaced",
+      "defaultValue": "Replaced/1"
+    },
+    {
+      "code": "SentBackToSupplier",
+      "defaultValue": "Sent Back To Supplier/1"
+    }
+  ],
+  "InstallationType": [
+    {
+      "code": "Commercial",
+      "defaultValue": "Commercial/1"
+    },
+    {
+      "code": "Residential",
+      "defaultValue": "Residential/1"
+    },
+    {
+      "code": "Industrial",
+      "defaultValue": "Industrial/1"
+    },
+    {
+      "code": "Agricultural",
+      "defaultValue": "Agricultural/1"
+    },
+    {
+      "code": "Distribution Transformer",
+      "defaultValue": "Distribution Transformer/1"
+    },
+    {
+      "code": "Feeder",
+      "defaultValue": "Feeder/1"
+    }
+  ],
+  "TariffCategory": [
+    {
+      "code": "Specific Tariffs",
+      "defaultValue": "Specific Tariffs/1"
+    },
+    {
+      "code": "Ad Valorem Tariffs",
+      "defaultValue": "Ad Valorem Tariffs/1"
+    },
+    {
+      "code": "Compound Tariffs",
+      "defaultValue": "Compound Tariffs/1"
+    }
+  ],
+
+  "ReasonForChange": [
+    {
+      "code": "Meter Burnt",
+      "defaultValue": "Meter Burnt/1"
+    },
+    {
+      "code": "Old System Electric",
+      "defaultValue": "Old System Electric/1"
+    },
+    {
+      "code": "Faulty Electric",
+      "defaultValue": "Faulty Electric/1"
+    }
+  ],
+  "ReasonForMoveOut": [
+    {
+      "code": "Meter Burnt",
+      "defaultValue": "Meter Burnt/1"
+    },
+    {
+      "code": "Old System Electric",
+      "defaultValue": "Old System Electric/1"
+    },
+    {
+      "code": "Faulty Electric",
+      "defaultValue": "Faulty Electric/1"
+    }
+  ],
+
+  "1PhaseWCNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "1PhaseWCOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "1PhaseWCMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "1PhaseWCNewMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "rssi",
+      "defaultValue": "RSSI/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "1PhaseWCOldMeterImages": [
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "1PhaseWCMoveoutMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "1PhaseWCNewMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal1",
+      "defaultValue": "Terminal 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "1PhaseWCOldMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "1PhaseWCMoveoutMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseWCNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "3PhaseWCOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "3PhaseWCMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "3PhaseWCNewMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "rssi",
+      "defaultValue": "RSSI/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    }
+  ],
+  "3PhaseWCOldMeterImages": [
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "3PhaseWCMoveoutMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "3PhaseWCNewMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseWCOldMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseWCMoveoutMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseLTCTNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVA",
+      "defaultValue": "kVA/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    }
+  ],
+  "3PhaseLTCTOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVA",
+      "defaultValue": "kVA/1"
+    },
+    {
+      "code": "readingkVAHistory",
+      "defaultValue": "kVA History/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    }
+  ],
+  "3PhaseLTCTMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVA",
+      "defaultValue": "kVA/1"
+    },
+    {
+      "code": "readingkVAHistory",
+      "defaultValue": "kVA History/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    }
+  ],
+  "3PhaseLTCTNewMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "rssi",
+      "defaultValue": "RSSI/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    },
+    {
+      "code": "errorIfAny",
+      "defaultValue": "Error if Any/1"
+    }
+  ],
+  "3PhaseLTCTOldMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "3PhaseLTCTMoveoutMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "3PhaseLTCTNewMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseLTCTOldMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseLTCTMoveoutMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseHTCTNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVA",
+      "defaultValue": "kVA/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    }
+  ],
+  "3PhaseHTCTOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVA",
+      "defaultValue": "kVA/1"
+    },
+    {
+      "code": "readingkVAHistory",
+      "defaultValue": "kVA History/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    }
+  ],
+  "3PhaseHTCTMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVA",
+      "defaultValue": "kVA/1"
+    },
+    {
+      "code": "readingkVAHistory",
+      "defaultValue": "kVA History/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    }
+  ],
+  "3PhaseHTCTNewMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "rssi",
+      "defaultValue": "RSSI/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArh",
+      "defaultValue": "kVArh/1"
+    },
+    {
+      "code": "errorIfAny",
+      "defaultValue": "Error if Any/1"
+    }
+  ],
+  "3PhaseHTCTOldMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "3PhaseHTCTMoveoutMeterImages": [
+    {
+      "code": "premise",
+      "defaultValue": "Premise Photo/1"
+    },
+    {
+      "code": "serailNo",
+      "defaultValue": "Serial Number/1"
+    },
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh/1"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh/1"
+    },
+    {
+      "code": "readingkVArhLag",
+      "defaultValue": "kVArh Lag/1"
+    },
+    {
+      "code": "readingkVArhLead",
+      "defaultValue": "kVArh Lead/1"
+    },
+    {
+      "code": "boxSeal1",
+      "defaultValue": "Box Seal 1/1"
+    },
+    {
+      "code": "boxSeal2",
+      "defaultValue": "Box Seal 2/1"
+    }
+  ],
+  "3PhaseHTCTNewMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseHTCTOldMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "3PhaseHTCTMoveoutMeterSeal": [
+    {
+      "code": "meterBox1",
+      "defaultValue": "Meter Box 1/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "meterBox2",
+      "defaultValue": "Meter Box 2/1",
+      "sealType": "Utility"
+    },
+    {
+      "code": "terminal2",
+      "defaultValue": "Terminal 2/1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "terminal3",
+      "defaultValue": "Terminal 3/1",
+      "sealType": "Manufacturer"
+    }
+  ],
+  "RefreshApplicationTime": [
+    {
+      "code": "5seconds",
+      "defaultValue": "5 seconds"
+    },
+    {
+      "code": "10seconds",
+      "defaultValue": "10 seconds"
+    },
+    {
+      "code": "30seconds",
+      "defaultValue": "30 seconds"
+    },
+    {
+      "code": "1minute",
+      "defaultValue": "1 minute"
+    },
+    {
+      "code": "5minute",
+      "defaultValue": "5 minute"
+    },
+    {
+      "code": "1hour",
+      "defaultValue": "1 hour"
+    },
+    {
+      "code": "Never",
+      "defaultValue": "Never"
+    }
+  ]
+}

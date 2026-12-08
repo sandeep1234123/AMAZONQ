@@ -1,0 +1,2035 @@
+{
+  "ProjectType": [
+    {
+      "code": "Supply Only",
+      "defaultValue": "Supply Only"
+    },
+    {
+      "code": "Turn Key",
+      "defaultValue": "Turn Key"
+    }
+  ],
+  "VendorType": [
+    {
+      "code": "Meter Supplier",
+      "defaultValue": "Meter Supplier"
+    },
+    {
+      "code": "Meter Installer",
+      "defaultValue": "Meter Installer"
+    }
+  ],
+  "MeterPhase": [
+    {
+      "code": "1 Phase",
+      "defaultValue": "1 Phase"
+    },
+    {
+      "code": "3 Phase",
+      "defaultValue": "3 Phase"
+    }
+  ],
+  "MeterWire": [
+    {
+      "code": "2 Wire",
+      "defaultValue": "2 Wire"
+    },
+    {
+      "code": "4 Wire",
+      "defaultValue": "4 Wire"
+    }
+  ],
+  "MeterClass": [
+    {
+      "code": "0.2 S",
+      "defaultValue": "0.2 S"
+    },
+    {
+      "code": "0.5 S",
+      "defaultValue": "0.5 S"
+    },
+    {
+      "code": "1 S",
+      "defaultValue": "1 S"
+    },
+    {
+      "code": "2 S",
+      "defaultValue": "2 S"
+    }
+  ],
+  "MeterPaymentMode": [
+    {
+      "code": "Prepaid",
+      "defaultValue": "Prepaid"
+    },
+    {
+      "code": "Postpaid",
+      "defaultValue": "Postpaid"
+    }
+  ],
+  "MeterMeteringMode": [
+    {
+      "code": "Normal",
+      "defaultValue": "Normal"
+    },
+    {
+      "code": "Net",
+      "defaultValue": "Net Meter"
+    },
+    {
+      "code": "Forward",
+      "defaultValue": "Forward"
+    },
+    {
+      "code": "forwarded",
+      "defaultValue": "forwarded"
+    }
+  ],
+  "MeterCTType": [
+    {
+      "code": "WC",
+      "defaultValue": "WC"
+    },
+    {
+      "code": "LTCT",
+      "defaultValue": "LT CT"
+    },
+    {
+      "code": "HTCT",
+      "defaultValue": "HT CT"
+    }
+  ],
+  "MeterVoltageRating": [
+    {
+      "code": "11",
+      "defaultValue": "11 KV"
+    },
+    {
+      "code": "33",
+      "defaultValue": "33 KV"
+    },
+    {
+      "code": "240",
+      "defaultValue": "240 V"
+    },
+    {
+      "code": "415",
+      "defaultValue": "415 V"
+    }
+  ],
+  "MeterCommunicationMode": [
+    {
+      "code": "RF",
+      "defaultValue": "RF"
+    },
+    {
+      "code": "Cellular",
+      "defaultValue": "Cellular"
+    }
+  ],
+  "MeterCTRatio": [
+    {
+      "code": "20_5",
+      "defaultValue": "20/5"
+    },
+    {
+      "code": "40_5",
+      "defaultValue": "40/5"
+    },
+    {
+      "code": "80_5",
+      "defaultValue": "80/5"
+    },
+    {
+      "code": "200_5",
+      "defaultValue": "200/5"
+    },
+    {
+      "code": "400_5",
+      "defaultValue": "400/5"
+    }
+  ],
+  "MeterConstant": [
+    {
+      "code": "1200",
+      "defaultValue": "1200 Imp/kWh"
+    },
+    {
+      "code": "3200",
+      "defaultValue": "3200 Imp/kWh"
+    }
+  ],
+  "MeterRating": [
+    {
+      "code": "10",
+      "defaultValue": "10"
+    },
+    {
+      "code": "20",
+      "defaultValue": "20"
+    },
+    {
+      "code": "30",
+      "defaultValue": "30"
+    },
+    {
+      "code": "40",
+      "defaultValue": "40"
+    },
+    {
+      "code": "50",
+      "defaultValue": "50"
+    },
+    {
+      "code": "60",
+      "defaultValue": "60"
+    }
+  ],
+  "MeterProductionYear": [
+    {
+      "code": "2023",
+      "defaultValue": "2023"
+    },
+    {
+      "code": "2022",
+      "defaultValue": "2022"
+    },
+    {
+      "code": "2021",
+      "defaultValue": "2021"
+    },
+    {
+      "code": "2020",
+      "defaultValue": "2020"
+    },
+    {
+      "code": "2019",
+      "defaultValue": "2019"
+    },
+    {
+      "code": "2018",
+      "defaultValue": "2018"
+    },
+    {
+      "code": "2017",
+      "defaultValue": "2017"
+    },
+    {
+      "code": "2016",
+      "defaultValue": "2016"
+    },
+    {
+      "code": "2015",
+      "defaultValue": "2015"
+    }
+  ],
+  "MeterProductionMonth": [
+    {
+      "code": "1",
+      "defaultValue": "January"
+    },
+    {
+      "code": "2",
+      "defaultValue": "February"
+    },
+    {
+      "code": "3",
+      "defaultValue": "March"
+    },
+    {
+      "code": "4",
+      "defaultValue": "April"
+    },
+    {
+      "code": "5",
+      "defaultValue": "May"
+    },
+    {
+      "code": "6",
+      "defaultValue": "June"
+    },
+    {
+      "code": "7",
+      "defaultValue": "July"
+    },
+    {
+      "code": "08",
+      "defaultValue": "August"
+    },
+    {
+      "code": "9",
+      "defaultValue": "September"
+    },
+    {
+      "code": "10",
+      "defaultValue": "October"
+    },
+    {
+      "code": "11",
+      "defaultValue": "November "
+    },
+    {
+      "code": "12",
+      "defaultValue": "December"
+    }
+  ],
+  "MeterStatus": [
+    {
+      "code": "Dispatched",
+      "defaultValue": "Dispatched"
+    },
+    {
+      "code": "ReplacedDueToError",
+      "defaultValue": "Replaced Due To Error"
+    },
+    {
+      "code": "ProblemInNewMeter",
+      "defaultValue": "Problem In Meter"
+    },
+    {
+      "code": "FieldDeployed",
+      "defaultValue": "Field Deployed"
+    },
+    {
+      "code": "Communicating",
+      "defaultValue": "Communicating"
+    },
+    {
+      "code": "RemovedFromService",
+      "defaultValue": "Removed from Service"
+    },
+    {
+      "code": "BacktoInventory",
+      "defaultValue": "Back to Inventory"
+    },
+    {
+      "code": "Scrapped",
+      "defaultValue": "Scrapped"
+    }
+  ],
+  "ModemSeals": [
+    {
+      "code": "modemSeal1",
+      "defaultValue": "modemseal1",
+      "sealType": "Manufacturer"
+    },
+    {
+      "code": "modemSeal2",
+      "defaultValue": "modemseal2",
+      "sealType": "Utility"
+    },
+    {
+      "code": "modemHologram2",
+      "defaultValue": "modemhologram2",
+      "sealType": "Utility"
+    }
+  ],
+  "NotificationType": [
+    {
+      "code": "Work",
+      "defaultValue": "Work"
+    },
+    {
+      "code": "Meter",
+      "defaultValue": "Meter"
+    },
+    {
+      "code": "User",
+      "defaultValue": "User"
+    },
+    {
+      "code": "Project",
+      "defaultValue": "Project"
+    },
+    {
+      "code": "Vendor",
+      "defaultValue": "Vendor"
+    }
+  ],
+  "ServerMeterStatus": [
+    {
+      "code": "Inventory",
+      "defaultValue": "Inventory"
+    },
+    {
+      "code": "Dispatched",
+      "defaultValue": "Dispatched"
+    },
+    {
+      "code": "ReadyToInstall",
+      "defaultValue": "Ready To Install"
+    },
+    {
+      "code": "ReplacedDueToError",
+      "defaultValue": "Replaced Due To Error"
+    },
+    {
+      "code": "ProblemInNewMeter",
+      "defaultValue": "Problem In Meter"
+    },
+    {
+      "code": "FieldDeployed",
+      "defaultValue": "Field Deployed"
+    },
+    {
+      "code": "Communicating",
+      "defaultValue": "Communicating"
+    },
+    {
+      "code": "RemovedFromService",
+      "defaultValue": "Removed from Service"
+    },
+    {
+      "code": "BacktoInventory",
+      "defaultValue": "Back to Inventory"
+    },
+    {
+      "code": "Scrapped",
+      "defaultValue": "Scrapped"
+    },
+    {
+      "code": "Installed",
+      "defaultValue": "Installed"
+    },
+    {
+      "code": "Dispatched",
+      "defaultValue": "Dispatched"
+    },
+    {
+      "code": "MoveOut",
+      "defaultValue": "MoveOut"
+    },
+    {
+      "code": "Replaced",
+      "defaultValue": "Replaced"
+    },
+    {
+      "code": "SentBackToSupplier",
+      "defaultValue": "Sent Back To Supplier"
+    }
+  ],
+  "DashboardLongevityConfiguration": [
+    {
+      "code": "10",
+      "defaultValue": "< 10 Days"
+    },
+    {
+      "code": "20",
+      "defaultValue": "< 20 Days"
+    },
+    {
+      "code": "30",
+      "defaultValue": "< 30 Days"
+    },
+    {
+      "code": "50",
+      "defaultValue": "< 50 Days"
+    },
+    {
+      "code": "100",
+      "defaultValue": "< 100 Days"
+    }
+  ],
+  "InstallationType": [
+    {
+      "code": "WC Meter",
+      "defaultValue": "WC Meter"
+    },
+    {
+      "code": "LTCT Meter",
+      "defaultValue": "LTCT Meter"
+    },
+    {
+      "code": "DT Meter",
+      "defaultValue": "DT Meter"
+    },
+    {
+      "code": "HTCT Meter",
+      "defaultValue": "HTCT Meter"
+    },
+    {
+      "code": "Feeder Meter",
+      "defaultValue": "Feeder Meter"
+    },
+    {
+      "code": "Modem",
+      "defaultValue": "Modem"
+    }
+  ],
+  "WCMeter": [
+    {
+      "code": "Residential",
+      "defaultValue": "Residential"
+    },
+    {
+      "code": "Apartment",
+      "defaultValue": "Apartment"
+    },
+    {
+      "code": "Commercial",
+      "defaultValue": "Commercial"
+    },
+    {
+      "code": "Industrial",
+      "defaultValue": "Industrial"
+    },
+    {
+      "code": "Hospital",
+      "defaultValue": "Hospital"
+    },
+    {
+      "code": "School",
+      "defaultValue": "School"
+    },
+    {
+      "code": "Institute",
+      "defaultValue": "Institute"
+    },
+    {
+      "code": "Factory",
+      "defaultValue": "Factory"
+    },
+    {
+      "code": "Worship Place",
+      "defaultValue": "Worship Place"
+    },
+    {
+      "code": "Police Station",
+      "defaultValue": "Police Station"
+    },
+    {
+      "code": "Petrol Pump",
+      "defaultValue": "Petrol Pump"
+    },
+    {
+      "code": "Bank",
+      "defaultValue": "Bank"
+    },
+    {
+      "code": "ATM",
+      "defaultValue": "ATM"
+    },
+    {
+      "code": "Govt. Office",
+      "defaultValue": "Govt. Office"
+    },
+    {
+      "code": "Mall",
+      "defaultValue": "Mall"
+    },
+    {
+      "code": "Agriculture",
+      "defaultValue": "Agriculture"
+    },
+    {
+      "code": "Others",
+      "defaultValue": "Others"
+    }
+  ],
+  "LTCTMeter": [
+    {
+      "code": "Commercial",
+      "defaultValue": "Commercial"
+    },
+    {
+      "code": "Industrial",
+      "defaultValue": "Industrial"
+    },
+    {
+      "code": "Bank",
+      "defaultValue": "Bank"
+    },
+    {
+      "code": "Worship Place",
+      "defaultValue": "Worship Place"
+    },
+    {
+      "code": "Mall",
+      "defaultValue": "Mall"
+    },
+    {
+      "code": "School",
+      "defaultValue": "School"
+    },
+    {
+      "code": "Institute",
+      "defaultValue": "Institute"
+    },
+    {
+      "code": "Hospital",
+      "defaultValue": "Hospital"
+    },
+    {
+      "code": "Govt. Office",
+      "defaultValue": "Govt. Office"
+    },
+    {
+      "code": "Police Station",
+      "defaultValue": "Police Station"
+    },
+    {
+      "code": "Tower",
+      "defaultValue": "Tower"
+    },
+    {
+      "code": "PHE",
+      "defaultValue": "PHE"
+    },
+    {
+      "code": "Tea Estate",
+      "defaultValue": "Tea Estate"
+    },
+    {
+      "code": "Others",
+      "defaultValue": "Others"
+    }
+  ],
+  "DTMeter": [
+    {
+      "code": "Personal",
+      "defaultValue": "Personal"
+    },
+    {
+      "code": "Public",
+      "defaultValue": "Public"
+    },
+    {
+      "code": "Commercial",
+      "defaultValue": "Commercial"
+    },
+    {
+      "code": "Industrial",
+      "defaultValue": "Industrial"
+    },
+    {
+      "code": "Agriculture",
+      "defaultValue": "Agriculture"
+    },
+    {
+      "code": "Others",
+      "defaultValue": "Others"
+    }
+  ],
+  "HTCTMeter": [
+    {
+      "code": "Commercial",
+      "defaultValue": "Commercial"
+    },
+    {
+      "code": "Industrial",
+      "defaultValue": "Industrial"
+    },
+    {
+      "code": "Bank",
+      "defaultValue": "Bank"
+    },
+    {
+      "code": "Worship Place",
+      "defaultValue": "Worship Place"
+    },
+    {
+      "code": "Mall",
+      "defaultValue": "Mall"
+    },
+    {
+      "code": "School",
+      "defaultValue": "School"
+    },
+    {
+      "code": "Institute",
+      "defaultValue": "Institute"
+    },
+    {
+      "code": "Hospital",
+      "defaultValue": "Hospital"
+    },
+    {
+      "code": "Govt. Office",
+      "defaultValue": "Govt. Office"
+    },
+    {
+      "code": "Police Station",
+      "defaultValue": "Police Station"
+    },
+    {
+      "code": "PHE",
+      "defaultValue": "PHE"
+    },
+    {
+      "code": "Tea Estate",
+      "defaultValue": "Tea Estate"
+    },
+    {
+      "code": "Others",
+      "defaultValue": "Others"
+    }
+  ],
+  "TariffCategory": [
+    {
+      "code": "Specific Tariffs",
+      "defaultValue": "Specific Tariffs"
+    },
+    {
+      "code": "Ad Valorem Tariffs",
+      "defaultValue": "Ad Valorem Tariffs"
+    },
+    {
+      "code": "Compound Tariffs",
+      "defaultValue": "Compound Tariffs"
+    }
+  ],
+  "ReasonForChange": [
+    {
+      "code": "Meter Burnt",
+      "defaultValue": "Meter Burnt"
+    },
+    {
+      "code": "Old System Electric",
+      "defaultValue": "Old System Electric"
+    },
+    {
+      "code": "Faulty Electric",
+      "defaultValue": "Faulty Electric"
+    },
+    {
+      "code": "Static To Smart",
+      "defaultValue": "Static To Smart"
+    },
+	{
+      "code": "ChangeToSmartMeter",
+      "defaultValue": "Change To SmartMeter"
+    },
+    {
+      "code": "MBRN",
+      "defaultValue": "Meter Burnt"
+    },
+    {
+      "code": "MDOT",
+      "defaultValue": "Meter Display out"
+    },
+    {
+      "code": "MHOL",
+      "defaultValue": "Meter Hole"
+    },
+    {
+      "code": "MTBR",
+      "defaultValue": "Meter Terminal Burnt"
+    },
+    {
+      "code": "THEFT",
+      "defaultValue": "Theft Suspected / Confirmed"
+    },
+    {
+      "code": "MTMP",
+      "defaultValue": "Meter Tamper"
+    },
+    {
+      "code": "LDCG",
+      "defaultValue": "Meter Replacement due to Load Change"
+    },
+    {
+      "code": "NCOM",
+      "defaultValue": "Not Communicating After Installation"
+    },
+    {
+      "code": "TCRQ",
+      "defaultValue": "Tariff Category Reclassification"
+    },
+    {
+      "code": "MTDM",
+      "defaultValue": "Physical Damage"
+    },
+    {
+      "code": "RPLN",
+      "defaultValue": "Repetitive Billing Anomalies"
+    },
+    {
+      "code": "MERR",
+      "defaultValue": "Meter Error / Calibration Fault (RTC Drift)"
+    },
+    {
+      "code": "COMF",
+      "defaultValue": "Communication Failure"
+    },
+    {
+      "code": "MTFR",
+      "defaultValue": "Meter Firmware Upgrade Required"
+    },
+    {
+      "code": "QACF",
+      "defaultValue": "Quality Check Failed"
+    }
+  ],
+  "ReasonForMoveOut": [
+    {
+      "code": "Meter Burnt",
+      "defaultValue": "Meter Burnt"
+    },
+    {
+      "code": "Old System Electric",
+      "defaultValue": "Old System Electric"
+    },
+    {
+      "code": "Faulty Electric",
+      "defaultValue": "Faulty Electric"
+    }
+  ],
+  "1PhaseWCMeterNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "1PhaseWCMeterOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "1PhaseWCMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "1PhaseWCMeterNewMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "newMeterRSSIPhoto",
+      "defaultValue": "RSSI"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "1PhaseWCMeterOldMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "1PhaseWCMeterMoveoutMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "1PhaseWCMeterNewMeterSeal": [
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyRHS",
+      "defaultValue": "Body RHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyLHS",
+      "defaultValue": "Body LHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box1",
+      "defaultValue": "Box 1"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box2",
+      "defaultValue": "Box 2"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Nic1",
+      "defaultValue": "Nic"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Terminal1",
+      "defaultValue": "Terminal"
+    }
+  ],
+  "1PhaseWCMeterOldMeterSeal": [],
+  "1PhaseWCMoveoutMeterSeal": [],
+  "3PhaseWCMeterNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseWCMeterOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseWCMeterMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseWCMeterNewMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "newMeterRSSIPhoto",
+      "defaultValue": "RSSI"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseWCMeterOldMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseWCMeterMoveoutMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseWCMeterNewMeterSeal": [
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyRHS",
+      "defaultValue": "Body RHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyLHS",
+      "defaultValue": "Body LHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box1",
+      "defaultValue": "Box 1"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box2",
+      "defaultValue": "Box 2"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Nic1",
+      "defaultValue": "Nic"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Terminal1",
+      "defaultValue": "Terminal"
+    }
+  ],
+  "3PhaseWCMeterOldMeterSeal": [],
+  "3PhaseWCMoveoutMeterSeal": [],
+  "3PhaseDTMeterNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseDTMeterOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseDTMeterNewMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "newMeterRSSIPhoto",
+      "defaultValue": "RSSI"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseDTMeterOldMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseDTMeterNewMeterSeal": [
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyRHS",
+      "defaultValue": "Body RHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyLHS",
+      "defaultValue": "Body LHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Nic1",
+      "defaultValue": "Nic"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Terminal1",
+      "defaultValue": "Terminal"
+    }
+  ],
+  "3PhaseFeederMeterNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseFeederMeterOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseFeederMeterNewMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "newMeterRSSIPhoto",
+      "defaultValue": "RSSI"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseFeederMeterOldMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseFeederMeterNewMeterSeal": [
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyRHS",
+      "defaultValue": "Body RHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyLHS",
+      "defaultValue": "Body LHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Nic1",
+      "defaultValue": "Nic"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Terminal1",
+      "defaultValue": "Terminal"
+    }
+  ],
+  "3PhaseLTCTMeterNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseLTCTMeterOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseLTCTMeterMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseLTCTMeterNewMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "newMeterRSSIPhoto",
+      "defaultValue": "RSSI"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseLTCTMeterOldMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseLTCTMeterMoveoutMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseLTCTMeterNewMeterSeal": [
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyRHS",
+      "defaultValue": "Body RHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyLHS",
+      "defaultValue": "Body LHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box1",
+      "defaultValue": "Box 1"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box2",
+      "defaultValue": "Box 2"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Nic1",
+      "defaultValue": "Nic"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Terminal1",
+      "defaultValue": "Terminal"
+    }
+  ],
+  "3PhaseLTCTMeterOldMeterSeal": [],
+  "3PhaseLTCTMeterMoveoutMeterSeal": [],
+  "3PhaseHTCTMeterNewMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseHTCTMeterOldMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseHTCTMeterMoveoutMeterReading": [
+    {
+      "code": "readingkWh",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkW",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAh",
+      "defaultValue": "kVA"
+    },
+    {
+      "code": "readingkWhE",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhE",
+      "defaultValue": "kVAh Export"
+    }
+  ],
+  "3PhaseHTCTMeterNewMeterImages": [
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "newMeterRSSIPhoto",
+      "defaultValue": "RSSI"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseHTCTMeterOldMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseHTCTMeterMoveoutMeterImages": [
+    {
+      "code": "billPhoto",
+      "defaultValue": "Bill"
+    },
+    {
+      "code": "oldMeterConditionPhoto",
+      "defaultValue": "Meter Condition"
+    },
+    {
+      "code": "meterPremisePhoto",
+      "defaultValue": "Premise"
+    },
+    {
+      "code": "meterSerialNumber",
+      "defaultValue": "Serial Number"
+    },
+    {
+      "code": "readingkWhPhoto",
+      "defaultValue": "kWh"
+    },
+    {
+      "code": "readingkVAhPhoto",
+      "defaultValue": "kVAh"
+    },
+    {
+      "code": "readingkWhEPhoto",
+      "defaultValue": "kWh Export"
+    },
+    {
+      "code": "readingkVAhEPhoto",
+      "defaultValue": "kVAh Export"
+    },
+    {
+      "code": "readingkWPhoto",
+      "defaultValue": "kW"
+    },
+    {
+      "code": "readingkVAPhoto",
+      "defaultValue": "kVA"
+    }
+  ],
+  "3PhaseHTCTMeterNewMeterSeal": [
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyRHS",
+      "defaultValue": "Body RHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "BodyLHS",
+      "defaultValue": "Body LHS"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box1",
+      "defaultValue": "Box 1"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Box2",
+      "defaultValue": "Box 2"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Nic1",
+      "defaultValue": "Nic"
+    },
+    {
+      "sealType": "Manufacturer",
+      "code": "Terminal1",
+      "defaultValue": "Terminal"
+    }
+  ],
+  "3PhaseHTCTMeterOldMeterSeal": [],
+  "3PhaseHTCTMeterMoveoutMeterSeal": [],
+  "RefreshApplicationTime": [
+    {
+      "code": "5seconds",
+      "defaultValue": "5 seconds"
+    },
+    {
+      "code": "10seconds",
+      "defaultValue": "10 seconds"
+    },
+    {
+      "code": "30seconds",
+      "defaultValue": "30 seconds"
+    },
+    {
+      "code": "1minute",
+      "defaultValue": "1 minute"
+    },
+    {
+      "code": "5minute",
+      "defaultValue": "5 minute"
+    },
+    {
+      "code": "1hour",
+      "defaultValue": "1 hour"
+    },
+    {
+      "code": "Never",
+      "defaultValue": "Never"
+    }
+  ]
+}

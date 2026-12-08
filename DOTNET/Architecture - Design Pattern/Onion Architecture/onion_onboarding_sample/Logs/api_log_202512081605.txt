@@ -1,0 +1,11 @@
+2025-12-08 16:05:02.565 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM "Customers"
+WHERE "Id" = @p0;
+2025-12-08 16:05:02.752 +05:30 [INF] Executed DbCommand (41ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = Object), @p3='?' (DbType = Object), @p4='?' (DbType = Object), @p5='?', @p6='?' (DbType = DateTime), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "KeyValues", "NewValues", "OldValues", "TableName", "Timestamp", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2025-12-08 16:05:02.767 +05:30 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-12-08 16:05:02.769 +05:30 [INF] Executed action Api.Controllers.CustomersController.Delete (Api) in 11080.5222ms
+2025-12-08 16:05:02.772 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Delete (Api)'
+2025-12-08 16:05:02.773 +05:30 [INF] HTTP DELETE /api/Customers/b679b504-97c3-40d8-801c-d4c5effc8fa3 responded 204 in 11121.8919 ms
+2025-12-08 16:05:02.777 +05:30 [INF] Request finished HTTP/2 DELETE https://localhost:54010/api/Customers/b679b504-97c3-40d8-801c-d4c5effc8fa3 - 204 null null 11167.0545ms

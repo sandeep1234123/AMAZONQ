@@ -1,0 +1,102 @@
+2025-12-09 10:19:19.411 +05:30 [INF] Request starting HTTP/1.1 PUT https://localhost:54010/api/customers/9c238e4a-ce99-4247-ba49-fb694359b191 - application/json; charset=utf-8 null
+2025-12-09 10:19:19.426 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.Update (Api)'
+2025-12-09 10:19:19.429 +05:30 [INF] Route matched with {action = "Update", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Update(System.Guid, Application.DTOs.UpdateCustomerDto) on controller Api.Controllers.CustomersController (Api).
+2025-12-09 10:19:19.738 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+WHERE c."Id" = @__id_0
+LIMIT 1
+2025-12-09 10:19:19.766 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?', @p1='?'], CommandType='"Text"', CommandTimeout='30']
+UPDATE "Customers" SET "ConsumerName" = @p0, "MobileNumber" = @p1
+WHERE "Id" = @p2;
+2025-12-09 10:19:19.814 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = Object), @p3='?' (DbType = Object), @p4='?' (DbType = Object), @p5='?', @p6='?' (DbType = DateTime), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "KeyValues", "NewValues", "OldValues", "TableName", "Timestamp", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2025-12-09 10:19:19.823 +05:30 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-12-09 10:19:19.825 +05:30 [INF] Executed action Api.Controllers.CustomersController.Update (Api) in 393.3463ms
+2025-12-09 10:19:19.829 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Update (Api)'
+2025-12-09 10:19:19.831 +05:30 [INF] HTTP PUT /api/customers/9c238e4a-ce99-4247-ba49-fb694359b191 responded 204 in 405.1380 ms
+2025-12-09 10:19:19.837 +05:30 [INF] Request finished HTTP/1.1 PUT https://localhost:54010/api/customers/9c238e4a-ce99-4247-ba49-fb694359b191 - 204 null null 426.6499ms
+2025-12-09 10:19:19.863 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/customers - null null
+2025-12-09 10:19:19.871 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 10:19:19.874 +05:30 [INF] Route matched with {action = "GetAll", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.CustomersController (Api).
+2025-12-09 10:19:20.077 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+2025-12-09 10:19:20.095 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.CustomerDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 10:19:20.101 +05:30 [INF] Executed action Api.Controllers.CustomersController.GetAll (Api) in 220.8349ms
+2025-12-09 10:19:20.105 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 10:19:20.110 +05:30 [INF] HTTP GET /api/customers responded 200 in 239.3874 ms
+2025-12-09 10:19:20.124 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/customers - 200 null application/json; charset=utf-8 261.7483ms
+2025-12-09 10:19:24.280 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/customers/b38765b7-8082-4be8-a026-c58d76fecb95 - null null
+2025-12-09 10:19:24.295 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.GetById (Api)'
+2025-12-09 10:19:24.298 +05:30 [INF] Route matched with {action = "GetById", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetById(System.Guid) on controller Api.Controllers.CustomersController (Api).
+2025-12-09 10:19:24.668 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+WHERE c."Id" = @__id_0
+LIMIT 1
+2025-12-09 10:19:24.682 +05:30 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.CustomerDto'.
+2025-12-09 10:19:24.685 +05:30 [INF] Executed action Api.Controllers.CustomersController.GetById (Api) in 381.9813ms
+2025-12-09 10:19:24.691 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.GetById (Api)'
+2025-12-09 10:19:24.694 +05:30 [INF] HTTP GET /api/customers/b38765b7-8082-4be8-a026-c58d76fecb95 responded 200 in 398.8029 ms
+2025-12-09 10:19:24.701 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/customers/b38765b7-8082-4be8-a026-c58d76fecb95 - 200 null application/json; charset=utf-8 420.675ms
+2025-12-09 10:19:26.192 +05:30 [INF] Request starting HTTP/1.1 DELETE https://localhost:54010/api/customers/b38765b7-8082-4be8-a026-c58d76fecb95 - null null
+2025-12-09 10:19:26.205 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.Delete (Api)'
+2025-12-09 10:19:26.220 +05:30 [INF] Route matched with {action = "Delete", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Delete(System.Guid) on controller Api.Controllers.CustomersController (Api).
+2025-12-09 10:19:26.591 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+WHERE c."Id" = @__id_0
+LIMIT 1
+2025-12-09 10:19:26.630 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+WHERE c."Id" = @__id_0
+LIMIT 1
+2025-12-09 10:19:26.652 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+DELETE FROM "Customers"
+WHERE "Id" = @p0;
+2025-12-09 10:19:26.702 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = Object), @p3='?' (DbType = Object), @p4='?' (DbType = Object), @p5='?', @p6='?' (DbType = DateTime), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "KeyValues", "NewValues", "OldValues", "TableName", "Timestamp", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2025-12-09 10:19:26.707 +05:30 [INF] Executing StatusCodeResult, setting HTTP status code 204
+2025-12-09 10:19:26.709 +05:30 [INF] Executed action Api.Controllers.CustomersController.Delete (Api) in 482.4007ms
+2025-12-09 10:19:26.711 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Delete (Api)'
+2025-12-09 10:19:26.714 +05:30 [INF] HTTP DELETE /api/customers/b38765b7-8082-4be8-a026-c58d76fecb95 responded 204 in 508.3400 ms
+2025-12-09 10:19:26.721 +05:30 [INF] Request finished HTTP/1.1 DELETE https://localhost:54010/api/customers/b38765b7-8082-4be8-a026-c58d76fecb95 - 204 null null 528.1707ms
+2025-12-09 10:19:26.753 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/customers - null null
+2025-12-09 10:19:26.766 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 10:19:26.770 +05:30 [INF] Route matched with {action = "GetAll", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.CustomersController (Api).
+2025-12-09 10:19:26.989 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+2025-12-09 10:19:27.006 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.CustomerDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 10:19:27.009 +05:30 [INF] Executed action Api.Controllers.CustomersController.GetAll (Api) in 234.8819ms
+2025-12-09 10:19:27.012 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 10:19:27.016 +05:30 [INF] HTTP GET /api/customers responded 200 in 250.5256 ms
+2025-12-09 10:19:27.023 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/customers - 200 null application/json; charset=utf-8 269.537ms
+2025-12-09 10:19:31.470 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/auditlog - null null
+2025-12-09 10:19:31.477 +05:30 [INF] Executing endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 10:19:31.484 +05:30 [INF] Route matched with {action = "GetAll", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.AuditLogController (Api).
+2025-12-09 10:19:31.726 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."Action", a."KeyValues", a."NewValues", a."OldValues", a."TableName", a."Timestamp", a."UserId"
+FROM "AuditLogs" AS a
+ORDER BY a."Timestamp" DESC
+2025-12-09 10:19:31.762 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.AuditLogDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 10:19:31.771 +05:30 [INF] Executed action Api.Controllers.AuditLogController.GetAll (Api) in 280.4111ms
+2025-12-09 10:19:31.777 +05:30 [INF] Executed endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 10:19:31.784 +05:30 [INF] HTTP GET /api/auditlog responded 200 in 306.4836 ms
+2025-12-09 10:19:31.791 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/auditlog - 200 null application/json; charset=utf-8 321.4801ms
+2025-12-09 10:19:40.150 +05:30 [INF] Request starting HTTP/1.1 GET https://localhost:54010/api/auditlog - null null
+2025-12-09 10:19:40.167 +05:30 [INF] Executing endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 10:19:40.170 +05:30 [INF] Route matched with {action = "GetAll", controller = "AuditLog"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.AuditLogController (Api).
+2025-12-09 10:19:40.476 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT a."Id", a."Action", a."KeyValues", a."NewValues", a."OldValues", a."TableName", a."Timestamp", a."UserId"
+FROM "AuditLogs" AS a
+ORDER BY a."Timestamp" DESC
+2025-12-09 10:19:40.520 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.AuditLogDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 10:19:40.526 +05:30 [INF] Executed action Api.Controllers.AuditLogController.GetAll (Api) in 350.562ms
+2025-12-09 10:19:40.534 +05:30 [INF] Executed endpoint 'Api.Controllers.AuditLogController.GetAll (Api)'
+2025-12-09 10:19:40.540 +05:30 [INF] HTTP GET /api/auditlog responded 200 in 373.0310 ms
+2025-12-09 10:19:40.548 +05:30 [INF] Request finished HTTP/1.1 GET https://localhost:54010/api/auditlog - 200 null application/json; charset=utf-8 398.1092ms

@@ -1,0 +1,68 @@
+<?xml version='1.1' encoding='UTF-8'?>
+<project>
+  <description>Build and Deploy .NET 10 Product Application</description>
+  <keepDependencies>false</keepDependencies>
+  <properties>
+    <hudson.model.ParametersDefinitionProperty>
+      <parameterDefinitions>
+        <hudson.model.StringParameterDefinition>
+          <name>API_VERSION</name>
+          <description>API Version Number</description>
+          <defaultValue>1.0.2</defaultValue>
+          <trim>true</trim>
+        </hudson.model.StringParameterDefinition>
+        <hudson.model.ChoiceParameterDefinition>
+          <name>BUILD_CONFIGURATION</name>
+          <description>Build Configuration</description>
+          <choices class="java.util.Arrays$ArrayList">
+            <a class="string-array">
+              <string>Release</string>
+              <string>Debug</string>
+            </a>
+          </choices>
+        </hudson.model.ChoiceParameterDefinition>
+      </parameterDefinitions>
+    </hudson.model.ParametersDefinitionProperty>
+  </properties>
+  <scm class="hudson.scm.NullSCM"/>
+  <canRoam>true</canRoam>
+  <disabled>false</disabled>
+  <blockBuildWhenDownstreamBuilding>false</blockBuildWhenDownstreamBuilding>
+  <blockBuildWhenUpstreamBuilding>false</blockBuildWhenUpstreamBuilding>
+  <triggers/>
+  <concurrentBuild>false</concurrentBuild>
+  <builders>
+    <hudson.tasks.BatchFile>
+      <command>
+@echo off
+SET PROJECT_PATH=D:\AMAZONQ1\DOTNET\Dot Net Core 10 Key Features - Detailed Explanation\DotNet10ProductApp
+SET PUBLISH_PATH=%PROJECT_PATH%\Publish\API %API_VERSION%
+
+echo Building .NET 10 Application Version %API_VERSION%...
+
+cd "%PROJECT_PATH%\API"
+dotnet clean ProductApp.sln --configuration %BUILD_CONFIGURATION%
+dotnet restore ProductApp.sln
+dotnet build ProductApp.sln --configuration %BUILD_CONFIGURATION% --no-restore
+dotnet publish ProductApp.API.csproj -c %BUILD_CONFIGURATION% -o "%PUBLISH_PATH%" --no-build
+
+echo API_VERSION=%API_VERSION% > "%PUBLISH_PATH%\version.txt"
+echo BUILD_NUMBER=%BUILD_NUMBER% >> "%PUBLISH_PATH%\version.txt"
+echo BUILD_DATE=%date% %time% >> "%PUBLISH_PATH%\version.txt"
+
+echo Build completed successfully!
+      </command>
+    </hudson.tasks.BatchFile>
+  </builders>
+  <publishers>
+    <hudson.tasks.ArtifactArchiver>
+      <artifacts>Publish/API ${API_VERSION}/**/*</artifacts>
+      <allowEmptyArchive>false</allowEmptyArchive>
+      <onlyIfSuccessful>true</onlyIfSuccessful>
+      <fingerprint>true</fingerprint>
+      <defaultExcludes>true</defaultExcludes>
+      <caseSensitive>true</caseSensitive>
+    </hudson.tasks.ArtifactArchiver>
+  </publishers>
+  <buildWrappers/>
+</project>

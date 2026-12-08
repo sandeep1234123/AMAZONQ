@@ -1,0 +1,50 @@
+2025-12-08 14:59:09.397 +05:30 [INF] Executed DbCommand (111ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2025-12-08 14:59:09.452 +05:30 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "AuditLogs" (
+            "Id" uuid PRIMARY KEY,
+            "UserId" text NOT NULL,
+            "TableName" text NOT NULL,
+            "Action" text NOT NULL,
+            "KeyValues" jsonb,
+            "OldValues" jsonb,
+            "NewValues" jsonb,
+            "Timestamp" timestamptz NOT NULL DEFAULT NOW()
+        );
+2025-12-08 14:59:09.475 +05:30 [INF] Application started. Checking/creating Logs table...
+2025-12-08 14:59:10.131 +05:30 [INF] Now listening on: https://localhost:54010
+2025-12-08 14:59:10.138 +05:30 [INF] Now listening on: http://localhost:54011
+2025-12-08 14:59:10.389 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-08 14:59:10.393 +05:30 [INF] Hosting environment: Development
+2025-12-08 14:59:10.397 +05:30 [INF] Content root path: D:\AMAZONQ1\DOTNET\Architecture - Design Pattern\Onion Architecture\onion_onboarding_sample\Api
+2025-12-08 14:59:11.030 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 14:59:11.381 +05:30 [INF] Executing endpoint 'HTTP: GET /'
+2025-12-08 14:59:11.394 +05:30 [INF] Executed endpoint 'HTTP: GET /'
+2025-12-08 14:59:11.404 +05:30 [INF] HTTP GET / responded 200 in 28.1563 ms
+2025-12-08 14:59:11.427 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 200 null text/plain; charset=utf-8 416.4557ms
+2025-12-08 14:59:11.596 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/favicon.ico - null null
+2025-12-08 14:59:11.623 +05:30 [INF] HTTP GET /favicon.ico responded 404 in 0.3548 ms
+2025-12-08 14:59:11.635 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/favicon.ico - 404 0 null 39.4017ms
+2025-12-08 14:59:11.658 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:54010/favicon.ico, Response status code: 404
+2025-12-08 14:59:59.126 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 14:59:59.210 +05:30 [INF] Executing endpoint 'HTTP: GET /'
+2025-12-08 14:59:59.221 +05:30 [INF] Executed endpoint 'HTTP: GET /'
+2025-12-08 14:59:59.226 +05:30 [INF] HTTP GET / responded 200 in 16.7826 ms
+2025-12-08 14:59:59.242 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 200 null text/plain; charset=utf-8 116.9636ms

@@ -1,0 +1,58 @@
+@page
+@model WebUI.Pages.AuditLogs.IndexModel
+@{
+    ViewData["Title"] = "Audit Logs";
+}
+
+<h2>Audit Logs</h2>
+
+<form method="post" asp-page-handler="Filter" class="row g-3 mb-3">
+    <div class="col-md-2">
+        <input asp-for="TableName" class="form-control" placeholder="Table name" />
+    </div>
+    <div class="col-md-2">
+        <input asp-for="ActionType" class="form-control" placeholder="Action (CREATE/UPDATE/DELETE)" />
+    </div>
+    <div class="col-md-2">
+        <input asp-for="UserId" class="form-control" placeholder="UserId" />
+    </div>
+    <div class="col-md-2">
+        <input asp-for="FromDate" class="form-control" type="datetime-local" />
+    </div>
+    <div class="col-md-2">
+        <input asp-for="ToDate" class="form-control" type="datetime-local" />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary" type="submit">Filter</button>
+        <a class="btn btn-secondary" asp-page="/AuditLogs/Index">Reset</a>
+    </div>
+</form>
+
+<table class="table table-sm table-bordered">
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>Table</th>
+            <th>Action</th>
+            <th>User</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var l in Model.Logs)
+        {
+            <tr>
+                <td>@l.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td>@l.TableName</td>
+                <td>@l.Action</td>
+                <td>@l.UserId</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#d-@l.Id">View</button>
+                    <div class="collapse mt-2" id="d-@l.Id">
+                        <pre style="white-space:pre-wrap">@Newtonsoft.Json.JsonConvert.SerializeObject(l, Newtonsoft.Json.Formatting.Indented)</pre>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

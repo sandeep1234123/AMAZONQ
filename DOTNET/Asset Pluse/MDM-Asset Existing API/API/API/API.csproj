@@ -1,0 +1,52 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>disable</Nullable>
+		<Title>Genus.IoT.AssetMgmtFramework</Title>
+		<Copyright>Genus</Copyright>
+		<AssemblyVersion>1.0.83</AssemblyVersion>
+		<FileVersion>1.0.83</FileVersion>
+		<Company>$(Authors) RDTeam</Company>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<PlatformTarget>AnyCPU</PlatformTarget>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Controllers\AssetsController.cs" />
+		<Compile Remove="Controllers\MeterInstallationIntegrationController_bak.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="appsettings.zip" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="BouncyCastle.Cryptography" Version="2.6.2" />
+		<PackageReference Include="ClosedXML" Version="0.105.0" />
+		<PackageReference Include="itext7" Version="9.5.0" />
+		<PackageReference Include="itext7.bouncy-castle-adapter" Version="9.5.0" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="7.0.15" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.18" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="NLog.Database" Version="6.0.3" />
+		<PackageReference Include="NLog.Web.AspNetCore" Version="6.1.2" />
+		<PackageReference Include="Quartz" Version="3.18.1" />
+		<PackageReference Include="Quartz.Extensions.Hosting" Version="3.18.1" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+		<PackageReference Include="System.Text.Json" Version="10.0.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\BusinessIntelligence\BusinessIntelligence.csproj" />
+		<ProjectReference Include="..\Genus.IoT.DataPersistence\Genus.IoT.DataPersistence.csproj" />
+		<ProjectReference Include="..\Genus.IoT.Essentials.Web\Genus.IoT.Essentials.Web.csproj" />
+		<ProjectReference Include="..\Genus.IoT.Essentials\Genus.IoT.Essentials.csproj" />
+		<ProjectReference Include="..\Providers\Providers.csproj" />
+		<ProjectReference Include="..\WS_NotificationService\WS_NotificationService.csproj" />
+
+	</ItemGroup>
+
+</Project>

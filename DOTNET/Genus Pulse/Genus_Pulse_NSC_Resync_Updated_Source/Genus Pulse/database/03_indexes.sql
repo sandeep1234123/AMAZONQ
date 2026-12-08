@@ -1,0 +1,70 @@
+-- Genus Pulse indexes (standalone, intentionally outside an explicit transaction).
+-- Run after database/01_schema_and_functions.sql.
+-- PostgreSQL does not allow CREATE INDEX CONCURRENTLY inside a transaction block.
+-- When executing this file, do not wrap it in BEGIN/COMMIT or a migration transaction.
+
+CREATE INDEX IF NOT EXISTS idx_mi_meter_no
+    ON assetpulse.meter_installation (meter_no);
+
+CREATE INDEX IF NOT EXISTS idx_mi_consumer_no
+    ON assetpulse.meter_installation (consumer_no);
+
+CREATE INDEX IF NOT EXISTS idx_mi_lifecycle
+    ON assetpulse.meter_installation (lifecycle_stage);
+
+CREATE INDEX IF NOT EXISTS idx_mi_sync_status
+    ON assetpulse.meter_installation (overall_sync_status);
+
+CREATE INDEX IF NOT EXISTS idx_mi_installed_on
+    ON assetpulse.meter_installation (installed_on);
+
+CREATE INDEX IF NOT EXISTS idx_cl_mi_id
+    ON assetpulse.communication_log (meter_installation_id);
+
+CREATE INDEX IF NOT EXISTS idx_cl_status
+    ON assetpulse.communication_log (status);
+
+CREATE INDEX IF NOT EXISTS idx_rl_mi_id
+    ON assetpulse.retry_log (meter_installation_id);
+
+CREATE INDEX IF NOT EXISTS ix_nsc_wfm_resync_audit_applicationid_requested_on
+    ON assetpulse.nsc_wfm_resync_audit (applicationid, requested_on DESC);
+
+CREATE INDEX IF NOT EXISTS ix_nsc_ubs_audit_request
+    ON assetpulse.nsc_ubs_repush_audit (request_id);
+
+CREATE INDEX IF NOT EXISTS ix_nsc_ubs_audit_meter
+    ON assetpulse.nsc_ubs_repush_audit (mtrno, requested_on DESC);
+
+CREATE INDEX IF NOT EXISTS ix_nsc_ubs_audit_consumer
+    ON assetpulse.nsc_ubs_repush_audit (consumno, requested_on DESC);
+
+CREATE INDEX IF NOT EXISTS ix_meter_inventory_audit_request
+    ON assetpulse.meter_inventory_audit (request_id);
+
+CREATE INDEX IF NOT EXISTS ix_meter_inventory_audit_meter
+    ON assetpulse.meter_inventory_audit (meter_no, requested_on DESC);
+
+CREATE INDEX IF NOT EXISTS ix_audit_missing_data_cp_consumer_occurred
+    ON assetpulse.audit_missing_data_CP (consumer_number, occurred_on DESC);
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_meterinstallation_report_consumer_install_type
+    ON public.meterinstallation ((LOWER(BTRIM(consumno::text))), (instltype::text))
+    WHERE consumno IS NOT NULL
+      AND BTRIM(consumno::text) <> '';
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_meterinstallation_consumer_meter_normalized
+    ON public.meterinstallation
+       ((LOWER(BTRIM(consumno::text))), (LOWER(BTRIM(mtrno::text))))
+    WHERE consumno IS NOT NULL
+      AND BTRIM(consumno::text) <> ''
+      AND mtrno IS NOT NULL
+      AND BTRIM(mtrno::text) <> '';
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_initialmastersyncrj_consumer_meter_normalized
+    ON public.initialmastersyncrj
+       ((LOWER(BTRIM(kno::text))), (LOWER(BTRIM(meterno::text))));
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_initialmastersync_consumer_meter_normalized
+    ON public.initialmastersync
+       ((LOWER(BTRIM(accountid::text))), (LOWER(BTRIM(metersrno::text))));

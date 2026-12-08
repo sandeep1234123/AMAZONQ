@@ -1,0 +1,46 @@
+{
+  "VerticalDashboard": [
+    {
+      "Module": "Meters",
+      "Event": "ActiveMeters",
+      "Value": "82",
+      
+    },
+    {
+      "Module": "Meters",
+      "Event": "InstallMeters",
+      "Value": "92",
+      
+    },
+    {
+      "Module": "Meters",
+      "Event": "ScarppedMeters",
+      "Value": "85",
+      
+    },
+    {
+      "Module": "Communicated",
+      "Event": "Communicated",
+      "Value": "85",
+      
+    },
+    {
+      "Module": "InstallMeters",
+      "Event": "Dispatched",
+      "Value": "85",
+      
+    },
+    {
+      "Module": "Prepaid/PostPaid",
+      "Event": "Prepaid/PostPaid",
+      "Value": "85",
+      "defaultValue": "Prepaid"
+    },
+    {
+      "Module": "Online/Offlne",
+      "Event": "Prepaid/PostPaid",
+      "Value": "85",
+      
+    }
+  ]
+}

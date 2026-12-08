@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--<PackageReference Include="Genus.IoT.AssetMgmtFramework" Version="1.0.9" />-->
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    
+    <ProjectReference Include="..\Genus.IoT.DataPersistence\Genus.IoT.DataPersistence.csproj" />
+    <ProjectReference Include="..\Genus.IoT.Essentials.Web\Genus.IoT.Essentials.Web.csproj" />
+    <ProjectReference Include="..\Genus.IoT.Essentials\Genus.IoT.Essentials.csproj" />
+  </ItemGroup>
+
+</Project>

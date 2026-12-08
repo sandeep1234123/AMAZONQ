@@ -1,0 +1,64 @@
+2025-12-08 15:10:23.674 +05:30 [INF] Executed DbCommand (209ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2025-12-08 15:10:23.886 +05:30 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "AuditLogs" (
+            "Id" uuid PRIMARY KEY,
+            "UserId" text NOT NULL,
+            "TableName" text NOT NULL,
+            "Action" text NOT NULL,
+            "KeyValues" jsonb,
+            "OldValues" jsonb,
+            "NewValues" jsonb,
+            "Timestamp" timestamptz NOT NULL DEFAULT NOW()
+        );
+2025-12-08 15:10:24.442 +05:30 [INF] Now listening on: https://localhost:54010
+2025-12-08 15:10:24.445 +05:30 [INF] Now listening on: http://localhost:54011
+2025-12-08 15:10:24.762 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-08 15:10:24.766 +05:30 [INF] Hosting environment: Development
+2025-12-08 15:10:24.768 +05:30 [INF] Content root path: D:\AMAZONQ1\DOTNET\Architecture - Design Pattern\Onion Architecture\onion_onboarding_sample\Api
+2025-12-08 15:10:25.174 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 15:10:25.451 +05:30 [INF] HTTP GET / responded 404 in 3.1854 ms
+2025-12-08 15:10:25.465 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 404 null null 310.2047ms
+2025-12-08 15:10:25.476 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:54010/, Response status code: 404
+2025-12-08 15:10:31.605 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-08 15:10:31.607 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_vs/browserLink - null null
+2025-12-08 15:10:31.639 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - 200 16491 application/javascript; charset=utf-8 34.5209ms
+2025-12-08 15:10:31.732 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_vs/browserLink - 200 null text/javascript; charset=UTF-8 125.3306ms
+2025-12-08 15:10:31.946 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - null null
+2025-12-08 15:10:31.978 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 32.6014ms
+2025-12-08 15:10:35.746 +05:30 [INF] Request starting HTTP/2 POST https://localhost:54010/api/Customers - application/json 58
+2025-12-08 15:10:35.773 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.Create (Api)'
+2025-12-08 15:10:35.825 +05:30 [INF] Route matched with {action = "Create", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Application.DTOs.CreateCustomerDto) on controller Api.Controllers.CustomersController (Api).
+2025-12-08 15:10:35.990 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-12-08 15:10:36.046 +05:30 [INF] Executed action Api.Controllers.CustomersController.Create (Api) in 210.105ms
+2025-12-08 15:10:36.053 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Create (Api)'
+2025-12-08 15:10:36.056 +05:30 [INF] HTTP POST /api/Customers responded 400 in 289.4234 ms
+2025-12-08 15:10:36.060 +05:30 [INF] Request finished HTTP/2 POST https://localhost:54010/api/Customers - 400 null application/problem+json; charset=utf-8 314.4909ms
+2025-12-08 15:10:43.362 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/api/Customers - null null
+2025-12-08 15:10:43.387 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-08 15:10:43.405 +05:30 [INF] Route matched with {action = "GetAll", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.CustomersController (Api).
+2025-12-08 15:10:47.588 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+2025-12-08 15:10:47.689 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.CustomerDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-08 15:10:47.707 +05:30 [INF] Executed action Api.Controllers.CustomersController.GetAll (Api) in 4295.069ms
+2025-12-08 15:10:47.714 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-08 15:10:47.719 +05:30 [INF] HTTP GET /api/Customers responded 200 in 4331.6301 ms
+2025-12-08 15:10:47.735 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/api/Customers - 200 null application/json; charset=utf-8 4373.9105ms

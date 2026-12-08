@@ -1,0 +1,14 @@
+{
+  "MdasBridgeApiConfig": {
+    "ServerUrl": "http://10.15.9.29:5008",
+    "RFServerUrl": "http://10.15.9.29:5555",
+
+    "CallBackUrlForMDAS": "http://10.15.9.30:5002/api/v1/CallBack/UpdateJobStatus?jobid=",
+    "CallBackUrlForMDASInspect": "http://10.15.9.30:5002/api/v1/CallBack/InspectJobStatus?jobid=",
+    "Authentication": {
+      "IsRequired": true,
+      "UserName": "admin",
+      "Password": "admin_123"
+    }
+  }
+}

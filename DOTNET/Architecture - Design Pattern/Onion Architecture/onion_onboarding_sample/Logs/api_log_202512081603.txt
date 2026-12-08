@@ -1,0 +1,49 @@
+2025-12-08 16:03:47.232 +05:30 [INF] Executed DbCommand (194ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE WHEN COUNT(*) = 0 THEN FALSE ELSE TRUE END
+FROM pg_class AS cls
+JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+WHERE
+        cls.relkind IN ('r', 'v', 'm', 'f', 'p') AND
+        ns.nspname NOT IN ('pg_catalog', 'information_schema') AND
+        -- Exclude tables which are members of PG extensions
+        NOT EXISTS (
+            SELECT 1 FROM pg_depend WHERE
+                classid=(
+                    SELECT cls.oid
+                    FROM pg_class AS cls
+                             JOIN pg_namespace AS ns ON ns.oid = cls.relnamespace
+                    WHERE relname='pg_class' AND ns.nspname='pg_catalog'
+                ) AND
+                objid=cls.oid AND
+                deptype IN ('e', 'x')
+        )
+2025-12-08 16:03:47.506 +05:30 [INF] Executed DbCommand (36ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE IF NOT EXISTS "AuditLogs" (
+            "Id" uuid PRIMARY KEY,
+            "UserId" text NOT NULL,
+            "TableName" text NOT NULL,
+            "Action" text NOT NULL,
+            "KeyValues" jsonb,
+            "OldValues" jsonb,
+            "NewValues" jsonb,
+            "Timestamp" timestamptz NOT NULL DEFAULT NOW()
+        );
+2025-12-08 16:03:48.240 +05:30 [INF] Now listening on: https://localhost:54010
+2025-12-08 16:03:48.243 +05:30 [INF] Now listening on: http://localhost:54011
+2025-12-08 16:03:48.377 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-08 16:03:48.379 +05:30 [INF] Hosting environment: Development
+2025-12-08 16:03:48.381 +05:30 [INF] Content root path: D:\AMAZONQ1\DOTNET\Architecture - Design Pattern\Onion Architecture\onion_onboarding_sample\Api
+2025-12-08 16:03:49.542 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 16:03:49.830 +05:30 [INF] HTTP GET / responded 404 in 5.8832 ms
+2025-12-08 16:03:49.855 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 404 null null 327.2841ms
+2025-12-08 16:03:49.868 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:54010/, Response status code: 404
+2025-12-08 16:03:52.234 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 16:03:52.272 +05:30 [INF] HTTP GET / responded 404 in 0.9142 ms
+2025-12-08 16:03:52.281 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 404 null null 48.0714ms
+2025-12-08 16:03:52.292 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:54010/, Response status code: 404
+2025-12-08 16:03:59.038 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-08 16:03:59.039 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_vs/browserLink - null null
+2025-12-08 16:03:59.093 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - 200 16491 application/javascript; charset=utf-8 55.7207ms
+2025-12-08 16:03:59.157 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_vs/browserLink - 200 null text/javascript; charset=UTF-8 118.5994ms
+2025-12-08 16:03:59.289 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - null null
+2025-12-08 16:03:59.320 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 31.7565ms

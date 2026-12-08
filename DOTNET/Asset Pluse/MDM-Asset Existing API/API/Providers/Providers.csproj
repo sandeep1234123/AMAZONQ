@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Repository\AssetsRepository.cs" />
+    <Compile Remove="Repository\AssetsSettingRepository.cs" />
+    <Compile Remove="Repository\Interfaces\IAssetsRepository.cs" />
+    <Compile Remove="Repository\Interfaces\IAssetsSettingRepository.cs" />
+    <Compile Remove="Repository\Interfaces\IMeterFilesRepository.cs" />
+    <Compile Remove="Repository\Interfaces\IMeterSealsRepository.cs" />
+    <Compile Remove="Repository\Interfaces\IProjectMeterTypesRepository.cs" />
+    <Compile Remove="Repository\Interfaces\IProjectVendorsRepository.cs" />
+    <Compile Remove="Repository\MeterFilesRepository.cs" />
+    <Compile Remove="Repository\MeterSealsRepository.cs" />
+    <Compile Remove="Repository\ProjectMeterTypesRepository.cs" />
+    <Compile Remove="Repository\ProjectVendorsRepository.cs" />
+    <Compile Remove="Utility\IFileService.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Repository\InitialMasterRepository1.bak" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <PackageReference Include="AutoMapper" Version="9.0.0" />
+	  <PackageReference Include="ClosedXML" Version="0.105.0" />
+	  <PackageReference Include="Dapper" Version="2.1.72" />
+	  <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.18" />
+	  <PackageReference Include="System.Data.SqlClient" Version="4.9.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Genus.IoT.DataPersistence\Genus.IoT.DataPersistence.csproj" />
+    <ProjectReference Include="..\Genus.IoT.Essentials.Web\Genus.IoT.Essentials.Web.csproj" />
+    <ProjectReference Include="..\Genus.IoT.Essentials\Genus.IoT.Essentials.csproj" />
+  </ItemGroup>
+
+</Project>

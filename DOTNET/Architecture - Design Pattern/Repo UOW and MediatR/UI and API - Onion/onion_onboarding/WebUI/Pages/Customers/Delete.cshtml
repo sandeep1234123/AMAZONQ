@@ -1,0 +1,18 @@
+﻿@page "{id:guid}"
+@model DeleteModel
+@{
+    ViewData["Title"] = "Delete Customer";
+}
+<h2>Delete Customer</h2>
+
+@if (Model.Customer != null)
+{
+    <div class="alert alert-warning">
+        Are you sure you want to delete <strong>@Model.Customer.ConsumerName</strong>?
+    </div>
+
+    <form method="post">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a class="btn btn-secondary" asp-page="./Index">Cancel</a>
+    </form>
+}

@@ -1,0 +1,153 @@
+﻿{
+  "TenantIdentifier": "1",
+  "TenantName": "Default",
+  "OrgConfig": {
+    "Features": {
+      "Preference": {
+        "Name": "Preference",
+        "IsEnabled": false,
+        "Attributes": {
+          "Prepayment_MinRechargeAmount": 500,
+          "Prepayment_MaxArrearPercentage": 50,
+          "Prepayment_MaxDaysToPredictFor": 30,
+          "Prepayment_DaysAverageForPrediction": 7,
+          "Control_LoadProfileLookBackPeriodInDays": 7,
+          "Control_DailyEnergyLookBackPeriodInDays": 7,
+          "Control_MaxDisconnectionAllowedInBatch": 100
+        }
+      },
+      "CultureInfo": {
+        "Name": "CultureInfo",
+        "IsEnabled": false,
+        "Attributes": {
+          "CultureName": "en-IN2",
+          "LongDatePattern": "dddd, MMMM dd, yyyy",
+          "LongTimePattern": "HH:mm:ss",
+          "ShortDatePattern": "dd/MM/yyyy",
+          "ShortTimePattern": "HH:mm",
+          "YearMonthPattern": "MMM-yy",
+          "FullDateTimePattern": "dd/MM/yyyy HH:mm:ss"
+        }
+      },
+      "UICustomization": {
+        "Name": "UICustomization",
+        "IsEnabled": false,
+        "Attributes": {
+          "NonCommunicationReportDays": [
+            10,
+            3,
+            5,
+            7
+          ]
+        }
+      }
+    }
+  },
+  "SysConfig": {
+    "Features": {
+      "DataSLA": {
+        "Name": "DataSLA",
+        "IsEnabled": false,
+        "Attributes": {
+          "DailyEnergyDataAvailability": 86400,
+          "DailyEnergyProcessingTime": 2000,
+          "DailyEnergyMaxRequestSizeInDays": 4,
+          "LoadSurveyDataAvailability": 28800,
+          "LoadSurveyProcessingTime": 6000,
+          "LoadProfileMaxRequestSizeInHours": 24,
+          "BillingDataAvailability": 432000,
+          "SystemStartDate": "01/12/2021",
+          "DataRetentionPeriodInDays": 90,
+          "OnlineCriteriaInMins": 20,
+          "MeterRtcDriftThresholdInSeconds": 300
+        }
+      },
+      "Estimation": {
+        "Name": "Estimation",
+        "IsEnabled": false,
+        "Attributes": {
+          "WaitTimeBeforeEstimateInMins": 340,
+          "DataSetLength": 4,
+          "BatchSize": 1000,
+          "MinActualDataSetRequiredPercent": 50
+        }
+      },
+      "Prepayment": {
+        "Name": "Prepayment",
+        "IsEnabled": false,
+        "Attributes": {
+          "SupportDual": true,
+          "PredictDisconnectDate": true,
+          "IsLedgerProcessingEnabled": true,
+          "LedgerProcessingBatchSize": 50,
+          "LedgerProcessingBatchGapInSeconds": 120,
+          "LedgerProcessingLockDurationInSeconds": 130,
+          "SetSlabRate": true,
+          "SetTotalBalanceAtRecharge": true,
+          "SetLowBalanceAlert": true
+        }
+      },
+      "UILicence": {
+        "Name": "UILicence",
+        "IsEnabled": false,
+        "Attributes": {
+          "DcuShowConnectionLog": true,
+          "DcuShowDiagnostic": true,
+          "PrepaymentShowPrediction": true,
+          "ShowNonAvailabilityHyperLink": false
+        }
+      },
+      "Login": {
+        "Name": "Login",
+        "IsEnabled": false,
+        "Attributes": {
+          "AttemptCount": 3,
+          "AttemptCountPeriodInMin": 30,
+          "MaxLockPeriodInMin": 1440,
+          "ClearLockAtDayEnd": true
+
+        }
+      },
+      "Commands": {
+        "Name": "Commands",
+        "IsEnabled": false,
+        "Attributes": {
+          "Commands": [
+            {
+              "JobName": " ABCD",
+              "MdmsTaskName": "EFGH",
+              "Priority": 10,
+              "AllowedAttemptCount": 15,
+              "ValidityPeriod": {
+                "Days": 0,
+                "Hours": 10,
+                "Minutes": 5,
+                "Seconds": 10
+              }
+            },
+            {
+              "JobName": " ABCD1",
+              "MdmsTaskName": "EFGH1",
+              "Priority": 101,
+              "AllowedAttemptCount": 151,
+              "ValidityPeriod": {
+                "Days": 10,
+                "Hours": 101,
+                "Minutes": 15,
+                "Seconds": 110
+              }
+            }
+          ]
+        }
+      },
+      "Misc": {
+        "Name": "Misc",
+        "IsEnabled": true,
+        "Attributes": {
+          "DefaultMeterState": "Inventory",
+          "DefaultMeterRemark": "Meter created"
+        }
+      }
+    }
+  }
+}

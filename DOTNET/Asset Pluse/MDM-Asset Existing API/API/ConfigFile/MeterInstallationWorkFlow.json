@@ -1,0 +1,22 @@
+{
+  "Installation": {
+    "ApplicableStatuses": [ "ReadyToInstall", "Inventory", "BacktoInventory" ],
+    "DefaultStatus": "Installed"
+  },
+  "Replacement": {
+    "ApplicableStatuses": [ "Installed" ],
+    "DefaultStatus": "Replaced",
+    "Mapped": {
+      "Meter Burnt": "Scrapped"
+    }
+  },
+  "MoveOut": {
+    "ApplicableStatuses": [ "Installed" ],
+    "DefaultStatus": "MoveOut",
+    "Mapped": {
+      "Meter Burnt": "Scrapped",
+      "Old System Electric": "MoveOut",
+      "Faulty Electric": "ProblemInNewMeter"
+    }
+  }
+}

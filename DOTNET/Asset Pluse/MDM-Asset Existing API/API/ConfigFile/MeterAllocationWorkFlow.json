@@ -1,0 +1,18 @@
+{
+  "Meter Installer": [
+    {
+      "currentStatus": "Inventory",
+      "finalStatus": "ReadyToInstall"
+    }
+  ],
+  "Meter Supplier": [
+    {
+      "currentStatus": "ProblemInNewMeter",
+      "finalStatus": "SentBackToSupplier"
+    },
+    {
+      "currentStatus": "ReplacedDueToError",
+      "finalStatus": "SentBackToSupplier"
+    }
+  ]
+}

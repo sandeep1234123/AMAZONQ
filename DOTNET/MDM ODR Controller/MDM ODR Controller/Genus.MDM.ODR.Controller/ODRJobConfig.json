@@ -1,0 +1,13 @@
+{
+  "ODRJobConfig": {
+    "IsConnectJobActive": true,
+    "ConnectJobCronExpression": "0 */1 * ? * *",
+
+    "IsDisconnectJobActive": true,
+    "DisconnectJobCronExpression": "0 */2 * ? * *",
+
+    "BatchSize": 2001,
+    "RetryBatchSize": 501,
+    "MaxRetryAttempts": 4
+  }
+}

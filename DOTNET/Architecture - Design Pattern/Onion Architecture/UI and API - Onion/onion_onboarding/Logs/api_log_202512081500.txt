@@ -1,0 +1,49 @@
+2025-12-08 15:00:02.586 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/ - null null
+2025-12-08 15:00:02.609 +05:30 [INF] Executing endpoint 'HTTP: GET /'
+2025-12-08 15:00:02.616 +05:30 [INF] Executed endpoint 'HTTP: GET /'
+2025-12-08 15:00:02.621 +05:30 [INF] HTTP GET / responded 200 in 12.0242 ms
+2025-12-08 15:00:02.631 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/ - 200 null text/plain; charset=utf-8 44.987ms
+2025-12-08 15:00:08.639 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger - null null
+2025-12-08 15:00:08.663 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger - 301 null null 23.9739ms
+2025-12-08 15:00:08.676 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/index.html - null null
+2025-12-08 15:00:08.845 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/index.html - 200 null text/html;charset=utf-8 169.1032ms
+2025-12-08 15:00:08.862 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/swagger-ui.css - null null
+2025-12-08 15:00:08.875 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/index.css - null null
+2025-12-08 15:00:08.892 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/swagger-ui-bundle.js - null null
+2025-12-08 15:00:08.903 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-08 15:00:08.892 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/swagger-ui-standalone-preset.js - null null
+2025-12-08 15:00:08.906 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/index.js - null null
+2025-12-08 15:00:08.959 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/index.css - 200 152 text/css 85.1788ms
+2025-12-08 15:00:09.066 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_framework/aspnetcore-browser-refresh.js - 200 16491 application/javascript; charset=utf-8 163.0758ms
+2025-12-08 15:00:08.921 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/_vs/browserLink - null null
+2025-12-08 15:00:09.032 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/swagger-ui.css - 200 23649 text/css 171.2968ms
+2025-12-08 15:00:09.090 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/swagger-ui-standalone-preset.js - 200 77354 text/javascript 199.9521ms
+2025-12-08 15:00:09.099 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/swagger-ui-bundle.js - 200 424834 text/javascript 208.6623ms
+2025-12-08 15:00:09.102 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/index.js - 200 null application/javascript;charset=utf-8 197.4275ms
+2025-12-08 15:00:09.221 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/_vs/browserLink - 200 null text/javascript; charset=UTF-8 300.8427ms
+2025-12-08 15:00:09.341 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - null null
+2025-12-08 15:00:09.364 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/swagger/favicon-32x32.png - null null
+2025-12-08 15:00:09.388 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 48.2986ms
+2025-12-08 15:00:09.395 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/swagger/favicon-32x32.png - 200 628 image/png 31.8019ms
+2025-12-08 15:00:14.557 +05:30 [INF] Request starting HTTP/2 POST https://localhost:54010/api/Customers - application/json 58
+2025-12-08 15:00:14.605 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.Create (Api)'
+2025-12-08 15:00:14.658 +05:30 [INF] Route matched with {action = "Create", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Application.DTOs.CreateCustomerDto) on controller Api.Controllers.CustomersController (Api).
+2025-12-08 15:00:14.852 +05:30 [INF] Executing BadRequestObjectResult, writing value of type 'Microsoft.AspNetCore.Mvc.ValidationProblemDetails'.
+2025-12-08 15:00:14.911 +05:30 [INF] Executed action Api.Controllers.CustomersController.Create (Api) in 236.3349ms
+2025-12-08 15:00:14.920 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Create (Api)'
+2025-12-08 15:00:14.925 +05:30 [INF] HTTP POST /api/Customers responded 400 in 320.0551 ms
+2025-12-08 15:00:14.935 +05:30 [INF] Request finished HTTP/2 POST https://localhost:54010/api/Customers - 400 null application/problem+json; charset=utf-8 377.8114ms
+2025-12-08 15:00:39.699 +05:30 [INF] Request starting HTTP/2 POST https://localhost:54010/api/Customers - application/json 62
+2025-12-08 15:00:39.725 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.Create (Api)'
+2025-12-08 15:00:39.730 +05:30 [INF] Route matched with {action = "Create", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Create(Application.DTOs.CreateCustomerDto) on controller Api.Controllers.CustomersController (Api).
+2025-12-08 15:00:45.000 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "Customers" ("Id", "ConsumerName", "MobileNumber")
+VALUES (@p0, @p1, @p2);
+2025-12-08 15:00:45.107 +05:30 [INF] Executed DbCommand (23ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?' (DbType = Object), @p3='?' (DbType = Object), @p4='?' (DbType = Object), @p5='?', @p6='?' (DbType = DateTime), @p7='?'], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO "AuditLogs" ("Id", "Action", "KeyValues", "NewValues", "OldValues", "TableName", "Timestamp", "UserId")
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+2025-12-08 15:00:45.128 +05:30 [INF] Executing CreatedAtActionResult, writing value of type '<>f__AnonymousType0`1[[System.Guid, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2025-12-08 15:00:45.171 +05:30 [INF] Executed action Api.Controllers.CustomersController.Create (Api) in 5429.1488ms
+2025-12-08 15:00:45.181 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.Create (Api)'
+2025-12-08 15:00:45.187 +05:30 [INF] HTTP POST /api/Customers responded 201 in 5462.6956 ms
+2025-12-08 15:00:45.201 +05:30 [INF] Request finished HTTP/2 POST https://localhost:54010/api/Customers - 201 null application/json; charset=utf-8 5502.9727ms

@@ -1,0 +1,11 @@
+2025-12-09 11:59:37.290 +05:30 [INF] Request starting HTTP/2 GET https://localhost:54010/api/Customers - null null
+2025-12-09 11:59:37.312 +05:30 [INF] Executing endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 11:59:37.320 +05:30 [INF] Route matched with {action = "GetAll", controller = "Customers"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetAll() on controller Api.Controllers.CustomersController (Api).
+2025-12-09 11:59:37.597 +05:30 [INF] Executed DbCommand (22ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT c."Id", c."ConsumerName", c."MobileNumber"
+FROM "Customers" AS c
+2025-12-09 11:59:37.609 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[Application.DTOs.CustomerDto, Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-09 11:59:37.620 +05:30 [INF] Executed action Api.Controllers.CustomersController.GetAll (Api) in 292.922ms
+2025-12-09 11:59:37.627 +05:30 [INF] Executed endpoint 'Api.Controllers.CustomersController.GetAll (Api)'
+2025-12-09 11:59:37.636 +05:30 [INF] HTTP GET /api/Customers responded 200 in 325.5754 ms
+2025-12-09 11:59:37.647 +05:30 [INF] Request finished HTTP/2 GET https://localhost:54010/api/Customers - 200 null application/json; charset=utf-8 358.3594ms

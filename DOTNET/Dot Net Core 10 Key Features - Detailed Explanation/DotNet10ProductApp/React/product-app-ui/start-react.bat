@@ -1,0 +1,3 @@
+@echo off
+echo Starting React App in Chrome...
+npm start

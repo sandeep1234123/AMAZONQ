@@ -1,0 +1,53 @@
+[
+  {
+    "ModuleName": "Vendor",
+    "Actions": [
+      {
+        "ActionName": "AddVendor",
+        "EnableNotification": true
+      },
+      {
+        "ActionName": "UpdateVendor",
+        "EnableNotification": true
+      },
+      {
+        "ActionName": "DeleteVendor",
+        "EnableNotification": true
+      }
+    ]
+  },
+  {
+    "ModuleName": "Project",
+    "Actions": [
+      {
+        "ActionName": "AddProject",
+        "EnableNotification": true
+      },
+      {
+        "ActionName": "UpdateProject",
+        "EnableNotification": false
+      },
+      {
+        "ActionName": "DeleteProject",
+        "EnableNotification": true
+      }
+    ]
+  },
+  {
+    "ModuleName": "Meter",
+    "Actions": [
+      {
+        "ActionName": "AddMeter",
+        "EnableNotification": true
+      },
+      {
+        "ActionName": "UpdateMeter",
+        "EnableNotification": false
+      },
+      {
+        "ActionName": "DeleteMeter",
+        "EnableNotification": false
+      }
+    ]
+  }
+]

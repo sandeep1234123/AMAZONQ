@@ -1,0 +1,36 @@
+{
+  "MessageBrokerConfig": {
+    "QueueType": "RabbitMQ", // or "SQS"
+    "Discom": "UPPCL",
+    "IsProducer": false,
+    "IsConsumer": false,
+    "RabbitMq": {
+      "HostName": "10.15.9.29",
+      "Port": 5672,
+      "UserName": "triceptor",
+      "Password": "Triceptor@123"
+    },
+    "AmazonSqs": {
+      "QueueUrl": ""
+    }
+  }
+}
+
+
+//{
+//  "MessageBrokerConfig": {
+//    "QueueType": "RabbitMQ", // or "SQS"
+//	"Discom":"CSPDCL",
+//    "IsProducer": true,
+//    "IsConsumer": true,
+//    "RabbitMq": {
+//      "HostName": "192.168.19.194",
+//      "Port": 5672,
+//      "UserName": "master_user",
+//      "Password": "Spectrum@321"
+//    },
+//    "AmazonSqs": {
+//      "QueueUrl": ""
+//    }
+//  }
+//}

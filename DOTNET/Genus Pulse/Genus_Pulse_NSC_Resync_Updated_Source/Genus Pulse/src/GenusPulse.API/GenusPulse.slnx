@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../GenusPulse.Application/GenusPulse.Application.csproj" />
+  <Project Path="../GenusPulse.Domain/GenusPulse.Domain.csproj" />
+  <Project Path="../GenusPulse.Infrastructure/GenusPulse.Infrastructure.csproj" />
+  <Project Path="../GenusPulse.SharedKernel/GenusPulse.SharedKernel.csproj" />
+  <Project Path="GenusPulse.API.csproj" />
+</Solution>
