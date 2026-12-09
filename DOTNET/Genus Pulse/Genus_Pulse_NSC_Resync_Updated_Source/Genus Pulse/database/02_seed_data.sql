@@ -16,6 +16,7 @@ VALUES
     ('dashboard:read', 'dashboard', 'Read', 'View dashboard'),
     ('metertracker:read', 'metertracker', 'Read', 'View meter number tracker'),
     ('metertracker:export', 'metertracker', 'Export', 'Export meter tracker data'),
+    ('metertracker:execute', 'metertracker', 'Execute', 'Retry meter installation synchronization'),
     ('consumersearch:read', 'metertracker', 'Consumer Search', 'Search consumers in tracker'),
     ('users:read', 'users', 'Read', 'View users'),
     ('users:create', 'users', 'Create', 'Create users'),
@@ -31,7 +32,9 @@ VALUES
     ('meterinventory:execute', 'meterinventory', 'Execute', 'Change selected meter status to Inventory'),
     ('reports:read', 'reports', 'Read', 'View consumer exception reports'),
     ('reports:sync', 'reports', 'Execute', 'Push missing consumers to Consumer Portal'),
-    ('reports:schedule', 'reports', 'Schedule', 'Configure automatic consumer sync jobs')
+    ('reports:schedule', 'reports', 'Schedule', 'Configure automatic consumer sync jobs'),
+    ('audit:read', 'audit', 'Read', 'View audit events'),
+    ('logs:read', 'logs', 'Read', 'View centralized system logs')
 ON CONFLICT (key) DO UPDATE
 SET menu_key = EXCLUDED.menu_key,
     label = EXCLUDED.label,
@@ -47,7 +50,9 @@ ON CONFLICT (role_id, permission_id) DO NOTHING;
 INSERT INTO assetpulse.role_permissions (role_id, permission_id)
 SELECT r.id, p.id
 FROM assetpulse.roles r
-JOIN assetpulse.permissions p ON p.key LIKE '%:read'
+JOIN assetpulse.permissions p
+  ON p.key LIKE '%:read'
+ AND p.key NOT IN ('audit:read', 'logs:read')
 WHERE r.role_name = 'Viewer'
 ON CONFLICT (role_id, permission_id) DO NOTHING;
 

@@ -22,7 +22,7 @@ them.
 | Domain / contracts | GenusPulse.Domain, GenusPulse.SharedKernel | Domain concepts, response models and exceptions |
 | Infrastructure | Dapper, Npgsql, ClosedXML | PostgreSQL persistence and XLSX generation |
 | Database | PostgreSQL | Application-owned `assetpulse` objects and existing source data in `public` |
-| Operations | Serilog, Swagger / OpenAPI | API logging and endpoint documentation |
+| Operations | Serilog, OpenTelemetry OTLP, Swagger / OpenAPI | Structured API logs, optional traces/metrics export, and endpoint documentation |
 
 ## 3. Logical architecture
 
@@ -65,7 +65,7 @@ independently deployed microservices system.
 | Application handlers | Normalize inputs, apply request-level rules, coordinate repository operations, return DTOs |
 | Domain / SharedKernel | Shared domain models, exceptions, and API response contracts |
 | Infrastructure repositories | Parameterized SQL, stored-procedure calls, transaction boundaries, and audit writes |
-| `DatabaseInitializer` | Initialize the local application database and development bootstrap data |
+| DBA/deployment scripts | Provision `assetpulse` schema, roles, permissions, and initial administrator before enabling a profile |
 | PostgreSQL | Store application-owned data and access the pre-existing source tables/views |
 
 ## 5. Main business flows

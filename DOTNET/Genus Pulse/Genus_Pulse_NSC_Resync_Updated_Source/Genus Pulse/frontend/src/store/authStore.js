@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import axios from 'axios'
+import { createCorrelationId } from '../api/correlationId'
 
 export const useAuthStore = create(
   persist(
@@ -15,7 +16,10 @@ export const useAuthStore = create(
 
       login: async (username, password, profile) => {
         const { data } = await axios.post('/api/auth/login', { username, password }, {
-          headers: { 'X-Database-Profile': profile.id }
+          headers: {
+            'X-Database-Profile': profile.id,
+            'X-Correlation-ID': createCorrelationId()
+          }
         })
         const { token, fullName, role, mustChangePassword, permissions } = data.data
         set({

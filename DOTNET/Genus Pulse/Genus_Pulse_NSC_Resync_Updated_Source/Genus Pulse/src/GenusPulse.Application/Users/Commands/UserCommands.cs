@@ -1,4 +1,5 @@
 using GenusPulse.Application.Common.Interfaces;
+using GenusPulse.Application.Auth;
 using GenusPulse.Domain.Users;
 using GenusPulse.SharedKernel.Exceptions;
 using MediatR;
@@ -23,7 +24,7 @@ public class CreateUserCommandHandler(IUserRepository userRepo, IRoleRepository 
         var user = new User
         {
             Username           = request.Username,
-            PasswordHash       = request.Password,
+            PasswordHash       = CredentialPasswordHasher.Hash(request.Password),
             FullName           = request.FullName,
             Email              = request.Email,
             Mobile             = request.Mobile,

@@ -16,6 +16,7 @@ public class MeterInstallationController(IMediator mediator) : ControllerBase
 {
     /// <summary>GET /api/v1/mi/records — search with all filters + pagination</summary>
     [HttpGet("records")]
+    [Authorize(Policy = "metertracker:read")]
     public async Task<IActionResult> Search([FromQuery] MiSearchRequest request)
     {
         var result = await mediator.Send(new SearchMiQuery(request));
@@ -37,6 +38,7 @@ public class MeterInstallationController(IMediator mediator) : ControllerBase
 
     /// <summary>GET /api/v1/mi/records/{id} — full detail for drawer</summary>
     [HttpGet("records/{id}")]
+    [Authorize(Policy = "metertracker:read")]
     public async Task<IActionResult> GetDetail(string id)
     {
         var result = await mediator.Send(new GetMiDetailQuery(id));
@@ -45,6 +47,7 @@ public class MeterInstallationController(IMediator mediator) : ControllerBase
 
     /// <summary>GET /api/v1/mi/records/{id}/sync-status — 4×5 sync matrix</summary>
     [HttpGet("records/{id}/sync-status")]
+    [Authorize(Policy = "metertracker:read")]
     public async Task<IActionResult> GetSyncMatrix(string id)
     {
         var result = await mediator.Send(new GetSyncMatrixQuery(id));
@@ -53,6 +56,7 @@ public class MeterInstallationController(IMediator mediator) : ControllerBase
 
     /// <summary>POST /api/v1/mi/records/{id}/sync-status/retry — retry one cell</summary>
     [HttpPost("records/{id}/sync-status/retry")]
+    [Authorize(Policy = "metertracker:execute")]
     public async Task<IActionResult> Retry(string id, [FromBody] RetryRequestEnvelope body)
     {
         var username = User.FindFirst(ClaimTypes.Name)?.Value ?? "system";
@@ -66,6 +70,7 @@ public class MeterInstallationController(IMediator mediator) : ControllerBase
 
     /// <summary>GET /api/v1/mi/records/{id}/payload — request + response payloads</summary>
     [HttpGet("records/{id}/payload")]
+    [Authorize(Policy = "metertracker:read")]
     public async Task<IActionResult> GetPayload(string id)
     {
         var result = await mediator.Send(new GetPayloadQuery(id));
@@ -74,6 +79,7 @@ public class MeterInstallationController(IMediator mediator) : ControllerBase
 
     /// <summary>GET /api/v1/mi/dashboard — lifecycle + sync KPI counts</summary>
     [HttpGet("dashboard")]
+    [Authorize(Policy = "metertracker:read")]
     public async Task<IActionResult> GetDashboard()
     {
         var result = await mediator.Send(new GetMiDashboardQuery());
@@ -82,6 +88,7 @@ public class MeterInstallationController(IMediator mediator) : ControllerBase
 
     /// <summary>GET /api/v1/mi/hierarchy?level=zone&parentValue= — cascading hierarchy nodes</summary>
     [HttpGet("hierarchy")]
+    [Authorize(Policy = "metertracker:read")]
     public async Task<IActionResult> GetHierarchy([FromQuery] string level, [FromQuery] string? parentValue)
     {
         var result = await mediator.Send(new GetHierarchyNodesQuery(level, parentValue));

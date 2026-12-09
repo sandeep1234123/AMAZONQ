@@ -36,7 +36,7 @@
 - `Application/Users/Queries/UserQueries.cs` — `UserDto` returns `List<RoleSummary>`
 - `Application/Roles/` — new: `RoleCommands.cs`, `RoleQueries.cs`
 - `Application/Dashboard/Queries/DashboardQueries.cs` — single `GetDashboardSummaryQuery`
-- `Infrastructure/Persistence/DatabaseInitializer.cs` — adds permissions/role_permissions/role_audit_log tables; admin bootstrap; removed monitoring tables
+- `database/01_schema_and_functions.sql` and `database/02_seed_data.sql` — provision application-owned schema, roles, and permissions
 - `Infrastructure/Persistence/Repositories/UserRepository.cs` — implements new interface methods
 - `Infrastructure/Persistence/Repositories/RoleRepository.cs` — full permission management
 - `Infrastructure/Persistence/Repositories/AllRepositories.cs` — only `DashboardRepository` remains
@@ -76,7 +76,7 @@
 | GET  | /api/v1/mi/records | metertracker:read |
 | GET  | /api/v1/mi/records/{id} | metertracker:read |
 | GET  | /api/v1/mi/records/{id}/sync-status | metertracker:read |
-| POST | /api/v1/mi/records/{id}/sync-status/retry | metertracker:read |
+| POST | /api/v1/mi/records/{id}/sync-status/retry | metertracker:execute |
 | GET  | /api/v1/mi/records/{id}/payload | metertracker:read |
 | GET  | /api/v1/mi/dashboard | metertracker:read |
 | GET  | /api/v1/mi/hierarchy | metertracker:read |
@@ -107,14 +107,14 @@
 ### 1. Configure secrets before starting the API
 The checked-in `appsettings.json` contains profile metadata only. For Development, set the three local connection strings and a new JWT key using .NET user-secrets; production values must come from the deployment secret manager. Do not commit connection strings or JWT signing keys.
 
-> **Security blocker from source review:** the Development initializer still creates/resets fixed bootstrap accounts with literal plaintext passwords, and `LoginCommandHandler` compares the stored password directly with the supplied password. The `Bootstrap:AdminPassword` setting described in earlier instructions is not consumed by this implementation. Do not deploy this authentication/bootstrap implementation to production until it is replaced with salted adaptive password hashing and a one-time, environment-restricted bootstrap flow.
+> **Authentication migration:** API-created and bootstrap passwords are now stored as salted PBKDF2-SHA256 hashes. Existing plaintext values remain temporarily accepted and are upgraded after successful login; inactive accounts and accounts created by the interactive SQL seed remain plaintext until they sign in. This gradual migration is not complete until remaining legacy passwords are reset or migrated. Database schema changes and initial account provisioning are DBA/deployment responsibilities; the API does not initialize databases from the login page.
 
 ### 2. Start the API
 ```powershell
 Set-Location src\GenusPulse.API
 dotnet run
 ```
-In Development, the API runs `DatabaseInitializer` only when the local `DefaultConnection` is configured. Production startup skips runtime schema and user initialization; apply the database scripts and provision users separately.
+The API does not create schemas or accounts at runtime. Apply the database scripts and provision users through the approved deployment/DBA process before enabling a profile.
 
 ### 3. Start the frontend
 ```powershell
@@ -164,7 +164,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:5051/api/roles        # 
 ```
 
 ### Bootstrap security warning
-- In Development, `DatabaseInitializer` still creates or updates the `admin` and `user` accounts using hard-coded plaintext passwords when a local `DefaultConnection` is configured. Production startup now skips the initializer, but this development bootstrap and plaintext password handling still need replacement.
+- Provision the first Administrator account with the interactive DBA SQL seed. Existing plaintext credentials are upgraded after successful login; accounts that do not sign in must have their passwords reset or migrated separately.
 
 ---
 
@@ -175,6 +175,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:5051/api/roles        # 
 | dashboard:read | Dashboard | View dashboard |
 | metertracker:read | Meter Number Tracker | View meter tracker |
 | metertracker:export | Meter Number Tracker | Export data |
+| metertracker:execute | Meter Number Tracker | Retry meter installation synchronization |
 | consumersearch:read | Meter Number Tracker | Search consumers |
 | users:read | Users | View users |
 | users:create | Users | Create users |
@@ -189,7 +190,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:5051/api/roles        # 
 - **Permissions in JWT** — each permission key is embedded as a `"permission"` claim; backend policies check `ctx.User.HasClaim("permission", key)` — UI hiding is not the security boundary
 - **Admin always has all permissions** — enforced both in policy (`IsInRole("Administrator")`) and in `RoleRepository.SetPermissionsAsync` (no-op for system roles)
 - **Audit trail** — every role/permission change is logged to `assetpulse.role_audit_log`
-- **Bootstrap** — `DatabaseInitializer` runs only in Development when the local default connection is configured. Its fixed plaintext development credentials remain a security issue; Production skips runtime schema/user initialization. The separate SQL seed intentionally does not insert user accounts.
+- **Provisioning** — the API only lists configured profile names for the login screen. Database schema and initial accounts are provisioned by the DBA/deployment scripts; no anonymous API endpoint mutates database schema or creates an administrator.
 
 
 ## NSC Resync to WFM (new feature)
@@ -208,7 +209,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:5051/api/roles        # 
 ## Meter tracker reporting
 
 - The active dashboard and meter tracker read lifecycle totals from `assetpulse.sp_get_dashboard_overview()` and meter rows from `public.v_meter_tracker_unified`.
-- Before deploying the API, validate the legacy source tables and columns required by the scripts, as described in [database/README.md](./database/README.md), then apply `database/01_schema_and_functions.sql`, `database/02_seed_data.sql`, and `database/03_indexes.sql` in that order. The initializer does not seed synthetic meter rows.
+- Before deploying the API, validate the legacy source tables and columns required by the scripts, as described in [database/README.md](./database/README.md), then apply the schema, seed, interactive administrator, and index scripts in that order. The API does not run schema DDL from the login flow.
 - Grant the API database role `SELECT` on both reporting views and `EXECUTE` on `assetpulse.sp_get_dashboard_overview()` after applying the SQL.
 - `GET /api/assetpulse/meters` accepts meter/consumer search, status, install type, date, and L1–L5 filters. Results are paged (maximum 200 records per page).
 - `GET /api/assetpulse/export-excel` exports the same filters to XLSX, capped at 100,000 rows per request. Access requires `metertracker:export`.
@@ -226,7 +227,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:5051/api/roles        # 
 - Download PDF to save the cards and list. Excel downloads include a summary sheet and a missing-consumers sheet; CSV downloads the list.
 - `GET /api/reports/consumer-exception/export/excel` and `/export/csv` require `reports:read`.
 - Consumer synchronization outcomes are recorded in `assetpulse.audit_missing_data_CP`.
-- The API initializer also provisions `assetpulse.audit_missing_data_CP` and its index. The consolidated scripts use idempotent DDL, but review schema differences and take a backup before applying them to an existing database.
+- `database/01_schema_and_functions.sql` provisions `assetpulse.audit_missing_data_CP`; `database/03_indexes.sql` adds its index. Review schema differences and take a backup before applying them to an existing database.
 
 ## Database routine schema
 
@@ -245,6 +246,12 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:5051/api/roles        # 
 - [Architecture diagram](./.github/modernize/assessment/engines/facts/architecture-diagram.md) describes the frontend, API, application, infrastructure, and database boundaries.
 - [Business workflows](./.github/modernize/assessment/engines/facts/business-workflows.md) documents dashboard/tracker, inventory, NSC, and UBS flows, decision rules, and transaction/audit behavior.
 
-## Security release blocker (verified in source)
+## Security migration status
 
-The current code stores passwords as plaintext (`login_password`), compares plaintext during login/password change, and upserts fixed bootstrap credentials when the Development-only `DatabaseInitializer` runs. The previous configuration and message included credentials and a signing key; treat them as exposed, rotate them, and supply replacements only through a secret manager or environment configuration. The active `appsettings.json` has been scrubbed of connection strings and signing keys. Replace plaintext password handling with an adaptive salted password hash before production.
+The API now writes salted PBKDF2-SHA256 password hashes for API-created users and password changes. Legacy plaintext values in `login_password` are verified and upgraded after a successful login; users who have not signed in remain on the legacy representation. The interactive SQL seed still writes a legacy password. Complete a forced migration/reset before treating password storage as fully remediated. Credentials and a signing key shared in earlier configuration examples should be rotated and supplied only through a secret manager or environment configuration. The active `appsettings.json` contains no connection strings or JWT signing key.
+
+The API uses a CORS allowlist. Development defaults match the Vite server on port 3000; configure production UI origins with `Cors__AllowedOrigins__0`, `Cors__AllowedOrigins__1`, and so on. Non-development environments do not allow cross-origin requests unless origins are configured.
+
+`GET /api/version` exposes non-sensitive release metadata for the UI footer. Configure `AppVersion__ApplicationVersion`, `AppVersion__BuildNumber`, `AppVersion__ReleaseDateUtc`, and `AppVersion__Commit` from the deployment pipeline; unset fields display as unavailable/not set.
+
+The API exports ASP.NET Core/HTTP traces and runtime metrics over OTLP when `OpenTelemetry__OtlpEndpoint` (or `OTEL_EXPORTER_OTLP_ENDPOINT`) is set. Use Grafana Alloy or an OpenTelemetry Collector to route telemetry; ship existing Serilog console/file logs to Loki with an agent. The selected 20-day retention must be configured in the deployed storage systems; it is not enforced by the API.

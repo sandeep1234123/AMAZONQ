@@ -1,6 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using GenusPulse.Application.Auth;
 using GenusPulse.Application.Auth.DTOs;
 using GenusPulse.Application.Common.Interfaces;
 using GenusPulse.SharedKernel.Exceptions;
@@ -24,8 +25,16 @@ public class LoginCommandHandler(IUserRepository userRepo, IRoleRepository roleR
         if (!user.IsActive)
             throw new UnauthorizedException("Account is disabled. Contact administrator.");
 
-        if (user.PasswordHash != request.Password)
+        if (!CredentialPasswordHasher.Verify(user.PasswordHash, request.Password, out var shouldUpgrade))
             throw new UnauthorizedException("Invalid username or password.");
+
+        if (shouldUpgrade)
+        {
+            await userRepo.UpdatePasswordAsync(
+                user.UserId,
+                CredentialPasswordHasher.Hash(request.Password),
+                user.MustChangePassword);
+        }
 
         await userRepo.UpdateLastLoginAsync(user.UserId);
 
@@ -73,10 +82,13 @@ public class ChangePasswordCommandHandler(IUserRepository userRepo)
         var user = await userRepo.GetByIdAsync(request.UserId)
             ?? throw new NotFoundException("User", request.UserId);
 
-        if (user.PasswordHash != request.CurrentPassword)
+        if (!CredentialPasswordHasher.Verify(user.PasswordHash, request.CurrentPassword, out _))
             throw new UnauthorizedException("Current password is incorrect.");
 
-        await userRepo.UpdatePasswordAsync(user.UserId, request.NewPassword, mustChangePassword: false);
+        await userRepo.UpdatePasswordAsync(
+            user.UserId,
+            CredentialPasswordHasher.Hash(request.NewPassword),
+            mustChangePassword: false);
         return true;
     }
 }

@@ -7,28 +7,13 @@ namespace GenusPulse.API.Controllers;
 [ApiController]
 [Route("api/database-profiles")]
 [AllowAnonymous]
-public sealed class DatabaseProfilesController(
-    DatabaseProfileCatalog profileCatalog,
-    DatabaseInitializer databaseInitializer) : ControllerBase
+public sealed class DatabaseProfilesController(DatabaseProfileCatalog profileCatalog) : ControllerBase
 {
     [HttpGet]
     public IActionResult GetProfiles() =>
         Ok(new DatabaseProfilesResponse(
             profileCatalog.GetProfiles(),
             profileCatalog.GetDefaultProfileId()));
-
-    [HttpPost("{profileId}/initialize")]
-    public async Task<IActionResult> InitializeProfile(string profileId)
-    {
-        if (!profileCatalog.TryGetProfile(profileId, out _) ||
-            !profileCatalog.TryGetConnectionString(profileId, "Default", out _))
-        {
-            return BadRequest(new { message = "Select a configured project environment." });
-        }
-
-        await databaseInitializer.InitializeAsync(profileId);
-        return Ok(new { profileId, initialized = true });
-    }
 }
 
 public sealed record DatabaseProfilesResponse(

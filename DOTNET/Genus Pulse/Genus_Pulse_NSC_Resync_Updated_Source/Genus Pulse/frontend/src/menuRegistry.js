@@ -7,7 +7,9 @@ import {
   Send,
   PackageCheck,
   FileBarChart,
-  Clock
+  Clock,
+  ScrollText,
+  Terminal
 } from 'lucide-react'
 
 /**
@@ -71,6 +73,22 @@ export const MENU_REGISTRY = [
     icon: Clock,
     end: false,
     requiredPermission: 'reports:schedule',
+  },
+  {
+    key: 'audit',
+    label: 'Audit Log',
+    route: '/audit-log',
+    icon: ScrollText,
+    end: false,
+    requiredPermission: 'audit:read',
+  },
+  {
+    key: 'logs',
+    label: 'System Logs',
+    route: '/system-logs',
+    icon: Terminal,
+    end: false,
+    requiredPermission: 'logs:read',
   },
   {
     key:                'users',

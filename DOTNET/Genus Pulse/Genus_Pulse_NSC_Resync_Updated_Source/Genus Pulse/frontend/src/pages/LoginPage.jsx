@@ -10,7 +10,6 @@ export default function LoginPage() {
   const [profiles, setProfiles] = useState([])
   const [profileId, setProfileId] = useState('')
   const [profilesLoading, setProfilesLoading] = useState(true)
-  const [initializationState, setInitializationState] = useState('idle')
   const [showPwd, setShowPwd]   = useState(false)
   const [error, setError]       = useState('')
   const [loading, setLoading]   = useState(false)
@@ -35,40 +34,13 @@ export default function LoginPage() {
     return () => { active = false }
   }, [])
 
-  useEffect(() => {
-    const selectedProfile = profiles.find(profile => profile.id === profileId)
-    if (!selectedProfile?.isConfigured) {
-      setInitializationState('idle')
-      return
-    }
-
-    let active = true
-    setInitializationState('initializing')
-    databaseProfilesApi.initialize(profileId)
-      .then(() => {
-        if (active) setInitializationState('ready')
-      })
-      .catch(() => {
-        if (active) {
-          setInitializationState('error')
-          setError('Unable to initialize the selected project database. Check API database access and BootstrapAdmin:Password configuration.')
-        }
-      })
-
-    return () => { active = false }
-  }, [profileId, profiles])
-
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
-    if (initializationState !== 'ready') {
-      setError('Wait for the selected project database to finish initializing.')
-      return
-    }
     setLoading(true)
     try {
       const selectedProfile = profiles.find(profile => profile.id === profileId)
-      if (!selectedProfile) {
+      if (!selectedProfile?.isConfigured) {
         setError('Select a configured project environment.')
         return
       }
@@ -128,16 +100,9 @@ export default function LoginPage() {
                   </option>
                 ))}
               </select>
-              {initializationState === 'initializing' && (
-                <p className="mt-2 text-xs text-emerald-300" role="status">
-                  Initializing the selected project database…
-                </p>
-              )}
-              {initializationState === 'ready' && (
-                <p className="mt-2 text-xs text-emerald-300" role="status">
-                  Project database is ready.
-                </p>
-              )}
+              <p className="mt-2 text-xs text-white/40">
+                Database schemas and accounts are provisioned by deployment or a DBA.
+              </p>
               {!profilesLoading && profiles.length === 0 && (
                 <p className="mt-2 text-xs text-amber-300">
                   No project profiles are defined in the API configuration.

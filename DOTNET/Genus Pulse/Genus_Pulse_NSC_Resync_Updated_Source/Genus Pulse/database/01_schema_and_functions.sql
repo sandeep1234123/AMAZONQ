@@ -75,6 +75,32 @@ CREATE TABLE IF NOT EXISTS assetpulse.role_audit_log
     occurred_on   TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS assetpulse.audit_event
+(
+    id                  BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    profile_id          VARCHAR(100) NOT NULL,
+    event_name          VARCHAR(120) NOT NULL,
+    module_name         VARCHAR(100) NOT NULL,
+    user_id             BIGINT,
+    user_name           VARCHAR(200),
+    user_role           VARCHAR(100),
+    ip_address          VARCHAR(45),
+    device_information  TEXT,
+    occurred_at_utc     TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    request_id          VARCHAR(200),
+    correlation_id      VARCHAR(128),
+    old_value           JSONB,
+    new_value           JSONB,
+    success             BOOLEAN NOT NULL,
+    response_status     INTEGER NOT NULL,
+    exception_type      VARCHAR(300),
+    exception_message   TEXT,
+    endpoint            TEXT NOT NULL,
+    http_method         VARCHAR(12) NOT NULL,
+    execution_time_ms   BIGINT NOT NULL DEFAULT 0,
+    server_name         VARCHAR(255) NOT NULL
+);
+
 -- ---------------------------------------------------------------------------
 -- Meter-installation monitoring tables
 -- Note: assetpulse.meter_installation is the application console table. It is

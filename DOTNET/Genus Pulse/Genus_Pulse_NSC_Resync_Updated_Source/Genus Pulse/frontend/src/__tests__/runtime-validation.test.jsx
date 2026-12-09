@@ -106,13 +106,15 @@ describe('shared app presentation', () => {
 
     const profileSelect = host.querySelector('#database-profile')
     expect(profileSelect.value).toBe('local')
-    expect(post).toHaveBeenCalledWith('/api/database-profiles/local/initialize')
+    expect(post).not.toHaveBeenCalledWith(
+      expect.stringMatching(/\/api\/database-profiles\/.*\/initialize$/),
+      expect.anything(),
+      expect.anything()
+    )
     await act(async () => {
       updateControlledValue(profileSelect, 'tn-32-prod', 'change')
       await Promise.resolve()
     })
-    expect(post).toHaveBeenCalledWith('/api/database-profiles/tn-32-prod/initialize')
-
     const inputs = host.querySelectorAll('input')
     await act(async () => {
       updateControlledValue(inputs[0], 'operator', 'input')
@@ -126,7 +128,12 @@ describe('shared app presentation', () => {
     expect(post).toHaveBeenCalledWith(
       '/api/auth/login',
       { username: 'operator', password: 'password' },
-      { headers: { 'X-Database-Profile': 'tn-32-prod' } }
+      {
+        headers: expect.objectContaining({
+          'X-Database-Profile': 'tn-32-prod',
+          'X-Correlation-ID': expect.any(String)
+        })
+      }
     )
     expect(useAuthStore.getState().selectedProfile.id).toBe('tn-32-prod')
   })

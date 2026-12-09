@@ -9,36 +9,55 @@ namespace GenusPulse.API.Scheduling;
 public sealed class ConsumerSyncScheduleManager(
     ISchedulerFactory schedulerFactory,
     IServiceScopeFactory scopeFactory,
-    ILogger<ConsumerSyncScheduleManager> logger) : IHostedService
+    IHostApplicationLifetime applicationLifetime,
+    ILogger<ConsumerSyncScheduleManager> logger) : BackgroundService
 {
     private readonly SemaphoreSlim _schedulerLock = new(1, 1);
     private IScheduler? _scheduler;
 
-    public async Task StartAsync(CancellationToken cancellationToken)
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        _scheduler = await schedulerFactory.GetScheduler(cancellationToken);
-        await using var scope = scopeFactory.CreateAsyncScope();
-        var scheduleRepository =
-            scope.ServiceProvider.GetRequiredService<IConsumerSyncScheduleRepository>();
-        var schedules = await scheduleRepository.GetEnabledSchedulesAsync(cancellationToken);
-
-        foreach (var schedule in schedules)
+        try
         {
-            try
+            var applicationStarted = new TaskCompletionSource<bool>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+            using var startedRegistration = applicationLifetime.ApplicationStarted.Register(
+                () => applicationStarted.TrySetResult(true));
+            await applicationStarted.Task.WaitAsync(stoppingToken);
+
+            _scheduler = await schedulerFactory.GetScheduler(stoppingToken);
+            await using var scope = scopeFactory.CreateAsyncScope();
+            var scheduleRepository =
+                scope.ServiceProvider.GetRequiredService<IConsumerSyncScheduleRepository>();
+            var schedules = await scheduleRepository.GetEnabledSchedulesAsync(stoppingToken);
+
+            foreach (var schedule in schedules)
             {
-                await ApplyAsync(schedule, runImmediately: false, cancellationToken);
-            }
-            catch (Exception exception)
-            {
-                logger.LogError(
-                    exception,
-                    "Could not restore the consumer sync schedule for profile {ProfileId}.",
-                    schedule.ProfileId);
+                try
+                {
+                    await ApplyAsync(schedule, runImmediately: false, stoppingToken);
+                }
+                catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+                {
+                    return;
+                }
+                catch (Exception exception)
+                {
+                    logger.LogError(
+                        exception,
+                        "Could not restore the consumer sync schedule for profile {ProfileId}.",
+                        schedule.ProfileId);
+                }
             }
         }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+        }
+        catch (Exception exception)
+        {
+            logger.LogError(exception, "Could not restore consumer sync schedules during startup.");
+        }
     }
-
-    public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
     public async Task ApplyAsync(
         ConsumerSyncScheduleConfig config,

@@ -1,11 +1,13 @@
 import axios from 'axios'
 import { useAuthStore } from '../store/authStore'
+import { createCorrelationId } from './correlationId'
 
 const api = axios.create({ baseURL: '/api' })
 
 api.interceptors.request.use(cfg => {
   const token = useAuthStore.getState().token
   if (token) cfg.headers.Authorization = `Bearer ${token}`
+  cfg.headers['X-Correlation-ID'] = createCorrelationId()
   return cfg
 })
 
@@ -19,16 +21,19 @@ api.interceptors.response.use(r => r, err => {
 
 export const authApi = {
   login:          (username, password, profileId) => axios.post('/api/auth/login', { username, password }, {
-    headers: { 'X-Database-Profile': profileId }
+    headers: {
+      'X-Database-Profile': profileId,
+      'X-Correlation-ID': createCorrelationId()
+    }
   }).then(r => r.data.data),
   changePassword: (currentPassword, newPassword) => api.post('/auth/change-password', { currentPassword, newPassword }).then(r => r.data),
   me:             () => api.get('/auth/me').then(r => r.data.data),
 }
 
 export const databaseProfilesApi = {
-  getOptions: () => axios.get('/api/database-profiles').then(r => r.data),
-  initialize: profileId =>
-    axios.post(`/api/database-profiles/${encodeURIComponent(profileId)}/initialize`).then(r => r.data),
+  getOptions: () => axios.get('/api/database-profiles', {
+    headers: { 'X-Correlation-ID': createCorrelationId() }
+  }).then(r => r.data),
 }
 
 export const dashboardApi = {
@@ -39,6 +44,7 @@ export const dashboardApi = {
 export const systemApi = {
   getHealth: () => api.get('/system/health').then(r => r.data.data),
   getConnections: () => api.get('/system/database-connections').then(r => r.data.data),
+  getVersion: () => api.get('/version').then(r => r.data.data),
 }
 
 export const usersApi = {
@@ -118,4 +124,14 @@ export const consumerSyncScheduleApi = {
 
   save: schedule =>
     api.put('/reports/consumer-sync-schedule', schedule).then(r => r.data),
+}
+
+export const auditEventsApi = {
+  get: params =>
+    api.get('/audit-events', { params }).then(r => r.data.data),
+}
+
+export const systemLogsApi = {
+  get: params =>
+    api.get('/system-logs', { params }).then(r => r.data.data),
 }

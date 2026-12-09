@@ -15,6 +15,8 @@ export default function Layout() {
   const [showThemePicker, setShowThemePicker] = useState(false)
   const [projectName, setProjectName] = useState('MDMS Monitoring')
   const [databaseStatus, setDatabaseStatus] = useState('checking')
+  const [versionInfo, setVersionInfo] = useState(null)
+  const [versionUnavailable, setVersionUnavailable] = useState(false)
 
   const allPerms = role === 'Administrator'
     ? [
@@ -25,6 +27,8 @@ export default function Layout() {
       'meterinventory:read',
       'reports:read',
       'reports:schedule',
+      'audit:read',
+      'logs:read',
       'users:read',
       'roles:read'
     ]
@@ -68,6 +72,21 @@ export default function Layout() {
     return () => {
       active = false
       window.clearTimeout(timeoutId)
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    systemApi.getVersion()
+      .then(info => {
+        if (active) setVersionInfo(info)
+      })
+      .catch(() => {
+        if (active) setVersionUnavailable(true)
+      })
+
+    return () => {
+      active = false
     }
   }, [])
 
@@ -223,7 +242,31 @@ export default function Layout() {
         <main className="flex-1 overflow-auto p-6 animate-fade-in">
           <Outlet />
         </main>
+        <footer className="flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-100 bg-white px-6 py-2 text-[11px] text-gray-500">
+          {versionUnavailable ? (
+            <span role="status">Version information unavailable</span>
+          ) : (
+            <>
+              <span>Application Version: {versionInfo?.applicationVersion ?? 'Loading…'}</span>
+              <span>Build Number: {versionInfo?.buildNumber ?? 'Not set'}</span>
+              <span>Release Date: {formatReleaseDate(versionInfo?.releaseDateUtc)}</span>
+              <span>Environment: {versionInfo?.environment ?? 'Loading…'}</span>
+            </>
+          )}
+        </footer>
       </div>
     </div>
   )
+}
+
+function formatReleaseDate(value) {
+  if (!value) return 'Not set'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return 'Not set'
+  return new Intl.DateTimeFormat('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  }).format(date)
 }

@@ -8,7 +8,7 @@ import { miApi } from '../api/miClient'
 import Layout from '../components/Layout'
 
 vi.mock('../api/client', () => ({
-  systemApi: { getHealth: vi.fn() }
+  systemApi: { getHealth: vi.fn(), getVersion: vi.fn() }
 }))
 
 vi.mock('../api/miClient', () => ({
@@ -48,6 +48,12 @@ describe('layout navigation', () => {
 
   beforeEach(() => {
     systemApi.getHealth.mockResolvedValue({ status: 'healthy' })
+    systemApi.getVersion.mockResolvedValue({
+      applicationVersion: '1.2.0',
+      buildNumber: 'build-42',
+      releaseDateUtc: '2026-12-08T00:00:00Z',
+      environment: 'UAT'
+    })
     miApi.getProjectName.mockResolvedValue('North District Monitoring')
     host = document.createElement('div')
     document.body.appendChild(host)
@@ -75,7 +81,13 @@ describe('layout navigation', () => {
     expect(host.textContent).toContain('NSC Repush to UBS')
     expect(host.textContent).toContain('Meter Status to Inventory')
     expect(host.textContent).toContain('Exceptional Reports')
+    expect(host.textContent).toContain('Audit Log')
+    expect(host.textContent).toContain('System Logs')
     expect(host.querySelector('[aria-label="Database connection status: Live"]')).not.toBeNull()
+    expect(host.textContent).toContain('Application Version: 1.2.0')
+    expect(host.textContent).toContain('Build Number: build-42')
+    expect(host.textContent).toContain('Release Date: 08 Dec 2026')
+    expect(host.textContent).toContain('Environment: UAT')
     expect(systemApi.getHealth).toHaveBeenCalled()
   })
 

@@ -16,6 +16,8 @@ import NscUbsPage from './pages/NscUbsPage'
 import MeterInventoryPage from './pages/MeterInventoryPage'
 import ConsumerExceptionReportPage from './pages/ConsumerExceptionReportPage'
 import ConsumerSyncSchedulerPage from './pages/ConsumerSyncSchedulerPage'
+import AuditLogPage from './pages/AuditLogPage'
+import SystemLogsPage from './pages/SystemLogsPage'
 
 function getAccentForeground(hex) {
   const channels = hex.match(/[0-9a-f]{2}/gi)?.map(channel => parseInt(channel, 16) / 255)
@@ -106,6 +108,22 @@ export default function App() {
             element={
               <RequirePermission permission="reports:schedule">
                 <ConsumerSyncSchedulerPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="audit-log"
+            element={
+              <RequirePermission permission="audit:read">
+                <AuditLogPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="system-logs"
+            element={
+              <RequirePermission permission="logs:read">
+                <SystemLogsPage />
               </RequirePermission>
             }
           />

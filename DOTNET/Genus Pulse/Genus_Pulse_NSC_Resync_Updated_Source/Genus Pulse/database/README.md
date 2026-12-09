@@ -26,19 +26,20 @@ psql -v ON_ERROR_STOP=1 -d your_database -f database/03_indexes.sql
 ```
 
 The scripts are not a substitute for checking privileges, source-table
-compatibility, backups, or deployment-specific migration requirements. The API
-initializer creates its application tables when a configured project is selected
-in the login UI. It also seeds the Administrator and Viewer roles and permissions,
-then creates the `admin` account if it does not already exist. The initial
-password comes from `BootstrapAdmin:Password`; existing admin passwords are
-never reset. A newly created account must change its password after signing in.
-For a completely new database, apply `01_schema_and_functions.sql` first; the
-interactive initial-user seed is a manual alternative to the API bootstrap.
+compatibility, backups, or deployment-specific migration requirements. Schema,
+role, permission, and initial-account provisioning are DBA/deployment tasks;
+the login page does not create or alter database objects. Apply all four steps
+before enabling the profile in the API.
 
-The current authentication implementation stores and compares passwords as
-plaintext. Configure a strong initial password using a secret store and change
-it immediately; do not use this authentication flow for production until
-password hashing is implemented.
+New API-created and bootstrap passwords are stored as salted PBKDF2-SHA256
+hashes. Existing plaintext values in `login_password` are accepted only for
+compatibility and are replaced with a hash after a successful login. Until an
+account signs in, its legacy value remains plaintext; the interactive SQL seed
+also creates a legacy value. Do not treat this gradual migration as complete
+for production until remaining legacy accounts have been reset or migrated.
+
+The API exposes only the configured profile names needed by the login screen.
+It has no schema-initialization endpoint; runtime schema changes are disabled.
 
 ## Project/environment connection profiles
 
@@ -51,8 +52,10 @@ requires an explicit login selection.
 The Consumer Sync Scheduler stores its enabled state, repeat interval or
 daily/monthly schedule, time zone, and last-run summary in
 `assetpulse.consumer_sync_schedule` in that profile's default database. The API
-restores enabled Quartz jobs from these records at startup; enabling a schedule
-also queues an initial sync.
+restores enabled Quartz jobs after the API begins listening; an unavailable
+profile is logged and skipped rather than blocking Swagger/API startup. Each
+startup connection attempt is capped at five seconds. Enabling a schedule also
+queues an initial sync.
 
 `appsettings.json` contains no connection strings or JWT signing key. Configure
 the local values in Development user secrets, or configure the mapped keys with
@@ -65,22 +68,33 @@ dotnet user-secrets set "ConnectionStrings:MDMSConnection" "<local-secret>" --pr
 dotnet user-secrets set "Jwt:Key" "<new-random-key-at-least-32-bytes>" --project src/GenusPulse.API
 ```
 
-For Development, add the initial password to the existing untracked API
-`secrets.json` file:
-
-```json
-{
-  "BootstrapAdmin": {
-    "Password": "<strong-initial-password>"
-  }
-}
-```
-
 For production, provide connection values using their configured aliases, such
 as `ConnectionStrings__TN32ProdDefault`, `ConnectionStrings__TN32ProdConsumer`,
-and `ConnectionStrings__TN32ProdMDMS`, and provide
-`BootstrapAdmin__Password` from the deployment secret store. Never put
-production secrets in `appsettings.json` or return them from an API.
+and `ConnectionStrings__TN32ProdMDMS`. Never put production secrets in
+`appsettings.json` or return them from an API.
+
+For cross-origin browser deployments, configure trusted UI origins with
+`Cors__AllowedOrigins__0`, `Cors__AllowedOrigins__1`, and so on. Development
+defaults allow the Vite origins on port 3000; other environments have no
+cross-origin origins enabled unless explicitly configured. Set build metadata
+using `AppVersion__ApplicationVersion`, `AppVersion__BuildNumber`,
+`AppVersion__ReleaseDateUtc`, and `AppVersion__Commit`. The API returns this
+non-sensitive data at `GET /api/version` and the UI displays it in the footer.
+
+Configure `OpenTelemetry__OtlpEndpoint` (or `OTEL_EXPORTER_OTLP_ENDPOINT`) to
+send API traces and metrics to Grafana Alloy or an OpenTelemetry Collector.
+Ship Serilog console/file logs to Loki through the collector/agent. Apply the
+selected 20-day retention at the storage layer; the API does not enforce it.
+The API also exposes `GET /api/system-logs` for authorized users when
+`Observability__Loki__BaseUrl` is configured on the server. Keep
+`Observability__Loki__ApiToken` and `Observability__Loki__TenantId` in the
+deployment secret provider when required; do not put credentials in this file
+or browser configuration. `assetpulse.audit_event` stores request metadata and
+is searchable through the Audit Log UI; it intentionally does not store raw
+request bodies, authorization headers, passwords, or SQL parameters. Run the
+audit table indexes in `03_indexes.sql` and the read permissions in
+`02_seed_data.sql`. The audit page's default view spans 20 days, but retention
+and deletion still need to be enforced by an approved DBA/storage policy.
 
 ## Other SQL
 

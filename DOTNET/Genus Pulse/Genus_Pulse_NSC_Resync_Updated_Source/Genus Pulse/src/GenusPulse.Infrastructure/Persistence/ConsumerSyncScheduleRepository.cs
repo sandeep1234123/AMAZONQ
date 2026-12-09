@@ -14,15 +14,29 @@ public sealed class ConsumerSyncScheduleRepository(
 {
     public async Task<ConsumerSyncScheduleConfig?> GetAsync(
         string profileId,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken) =>
+        await GetAsync(profileId, cancellationToken, connectionTimeoutSeconds: null);
+
+    private async Task<ConsumerSyncScheduleConfig?> GetAsync(
+        string profileId,
+        CancellationToken cancellationToken,
+        int? connectionTimeoutSeconds)
     {
-        await using var connection = connectionFactory.CreateForProfile(profileId, "Default");
+        var connectionString = profileCatalog.GetConnectionString(profileId, "Default");
+        if (connectionTimeoutSeconds.HasValue)
+        {
+            connectionString = new NpgsqlConnectionStringBuilder(connectionString)
+            {
+                Timeout = connectionTimeoutSeconds.Value
+            }.ConnectionString;
+        }
+
+        await using var connection = new NpgsqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
 
         if (!await HasScheduleTableAsync(connection, cancellationToken))
             return null;
 
-        await EnsureScheduleColumnsAsync(connection, cancellationToken);
         return await ReadScheduleAsync(connection, profileId, cancellationToken);
     }
 
@@ -35,7 +49,10 @@ public sealed class ConsumerSyncScheduleRepository(
         {
             try
             {
-                var schedule = await GetAsync(profile.Id, cancellationToken);
+                var schedule = await GetAsync(
+                    profile.Id,
+                    cancellationToken,
+                    connectionTimeoutSeconds: 5);
                 if (schedule is { Enabled: true })
                     schedules.Add(schedule);
             }
@@ -59,7 +76,6 @@ public sealed class ConsumerSyncScheduleRepository(
     {
         await using var connection = connectionFactory.CreateForProfile(profileId, "Default");
         await connection.OpenAsync(cancellationToken);
-        await EnsureScheduleTableAsync(connection, cancellationToken);
 
         await connection.ExecuteAsync(new CommandDefinition(
             @"
@@ -147,49 +163,6 @@ public sealed class ConsumerSyncScheduleRepository(
                 SelectScheduleSql,
                 new { ProfileId = profileId },
                 cancellationToken: cancellationToken));
-
-    private static async Task EnsureScheduleTableAsync(
-        NpgsqlConnection connection,
-        CancellationToken cancellationToken) =>
-        await connection.ExecuteAsync(new CommandDefinition(
-            @"
-            CREATE SCHEMA IF NOT EXISTS assetpulse;
-            CREATE TABLE IF NOT EXISTS assetpulse.consumer_sync_schedule (
-                profile_id VARCHAR(100) PRIMARY KEY,
-                enabled BOOLEAN NOT NULL DEFAULT false,
-                schedule_type VARCHAR(20) NOT NULL DEFAULT 'Daily',
-                schedule_interval INTEGER NOT NULL DEFAULT 1,
-                interval_unit VARCHAR(20) NOT NULL DEFAULT 'Minutes',
-                monthly_day INTEGER NOT NULL DEFAULT 1,
-                run_at_local_time VARCHAR(5) NOT NULL DEFAULT '02:00',
-                time_zone_id VARCHAR(100) NOT NULL DEFAULT 'UTC',
-                actor_user_id BIGINT NOT NULL,
-                last_run_at_utc TIMESTAMPTZ,
-                last_run_status VARCHAR(40),
-                last_added_count INTEGER NOT NULL DEFAULT 0,
-                last_already_present_count INTEGER NOT NULL DEFAULT 0,
-                last_failed_count INTEGER NOT NULL DEFAULT 0,
-                last_error TEXT,
-                updated_at_utc TIMESTAMPTZ NOT NULL DEFAULT NOW()
-            );
-            ALTER TABLE assetpulse.consumer_sync_schedule
-                ADD COLUMN IF NOT EXISTS schedule_type VARCHAR(20) NOT NULL DEFAULT 'Daily',
-                ADD COLUMN IF NOT EXISTS schedule_interval INTEGER NOT NULL DEFAULT 1,
-                ADD COLUMN IF NOT EXISTS interval_unit VARCHAR(20) NOT NULL DEFAULT 'Minutes',
-                ADD COLUMN IF NOT EXISTS monthly_day INTEGER NOT NULL DEFAULT 1",
-            cancellationToken: cancellationToken));
-
-    private static Task EnsureScheduleColumnsAsync(
-        NpgsqlConnection connection,
-        CancellationToken cancellationToken) =>
-        connection.ExecuteAsync(new CommandDefinition(
-            @"
-            ALTER TABLE assetpulse.consumer_sync_schedule
-                ADD COLUMN IF NOT EXISTS schedule_type VARCHAR(20) NOT NULL DEFAULT 'Daily',
-                ADD COLUMN IF NOT EXISTS schedule_interval INTEGER NOT NULL DEFAULT 1,
-                ADD COLUMN IF NOT EXISTS interval_unit VARCHAR(20) NOT NULL DEFAULT 'Minutes',
-                ADD COLUMN IF NOT EXISTS monthly_day INTEGER NOT NULL DEFAULT 1",
-            cancellationToken: cancellationToken));
 
     private const string SelectScheduleSql = @"
         SELECT

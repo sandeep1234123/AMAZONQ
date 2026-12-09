@@ -48,6 +48,20 @@ CREATE INDEX IF NOT EXISTS ix_meter_inventory_audit_meter
 CREATE INDEX IF NOT EXISTS ix_audit_missing_data_cp_consumer_occurred
     ON assetpulse.audit_missing_data_CP (consumer_number, occurred_on DESC);
 
+CREATE INDEX IF NOT EXISTS ix_audit_event_occurred_at
+    ON assetpulse.audit_event (occurred_at_utc DESC, id DESC);
+
+CREATE INDEX IF NOT EXISTS ix_audit_event_correlation_id
+    ON assetpulse.audit_event (correlation_id)
+    WHERE correlation_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS ix_audit_event_user
+    ON assetpulse.audit_event (user_id, occurred_at_utc DESC)
+    WHERE user_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS ix_audit_event_module
+    ON assetpulse.audit_event (module_name, occurred_at_utc DESC);
+
 CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_meterinstallation_report_consumer_install_type
     ON public.meterinstallation ((LOWER(BTRIM(consumno::text))), (instltype::text))
     WHERE consumno IS NOT NULL

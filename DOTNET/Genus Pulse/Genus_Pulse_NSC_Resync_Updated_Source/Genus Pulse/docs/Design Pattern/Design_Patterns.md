@@ -36,9 +36,10 @@ an intentional exception visible in the current structure.
 
 ## 4. Dependency injection
 
-`Program.cs` composes the API, MediatR, authentication/authorization, and
-repository services. Repositories are registered as scoped services;
-`DatabaseInitializer` is registered as a singleton. Handlers receive the
+`Program.cs` composes the API, MediatR, authentication/authorization,
+OpenTelemetry instrumentation, and repository services. Repositories are
+registered as scoped services. Schema provisioning is performed by DBA or
+deployment scripts rather than a runtime initializer. Handlers receive the
 interfaces they require through constructor injection.
 
 ## 5. DTO and request/response contracts
