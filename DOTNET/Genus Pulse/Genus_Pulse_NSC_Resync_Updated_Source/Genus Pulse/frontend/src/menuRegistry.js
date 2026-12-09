@@ -24,6 +24,7 @@ export const MENU_REGISTRY = [
     route:              '/',
     icon:               LayoutDashboard,
     end:                true,
+    section:            'Overview',
     requiredPermission: 'dashboard:read',
   },
   {
@@ -32,6 +33,7 @@ export const MENU_REGISTRY = [
     route:              '/meter-tracker',
     icon:               Gauge,
     end:                false,
+    section:            'Operations',
     requiredPermission: 'metertracker:read',
   },
   {
@@ -40,6 +42,7 @@ export const MENU_REGISTRY = [
     route:              '/nsc-resync',
     icon:               ArrowLeftRight,
     end:                false,
+    section:            'Operations',
     requiredPermission: 'nsc:resync:read',
   },
   {
@@ -48,6 +51,7 @@ export const MENU_REGISTRY = [
   route: '/nsc-ubs',
   icon: Send,
   end: false,
+  section: 'Operations',
   requiredPermission: 'nsc:ubs:read',
   },
 {
@@ -56,6 +60,7 @@ export const MENU_REGISTRY = [
   route: '/meter-inventory',
   icon: PackageCheck,
   end: false,
+  section: 'Operations',
   requiredPermission: 'meterinventory:read',
 },
   {
@@ -64,6 +69,7 @@ export const MENU_REGISTRY = [
     route: '/reports/consumer-exception',
     icon: FileBarChart,
     end: false,
+    section: 'Operations',
     requiredPermission: 'reports:read',
   },
   {
@@ -72,6 +78,7 @@ export const MENU_REGISTRY = [
     route: '/consumer-sync-scheduler',
     icon: Clock,
     end: false,
+    section: 'Scheduler',
     requiredPermission: 'reports:schedule',
   },
   {
@@ -80,6 +87,7 @@ export const MENU_REGISTRY = [
     route: '/audit-log',
     icon: ScrollText,
     end: false,
+    section: 'Audit & Logs',
     requiredPermission: 'audit:read',
   },
   {
@@ -88,6 +96,7 @@ export const MENU_REGISTRY = [
     route: '/system-logs',
     icon: Terminal,
     end: false,
+    section: 'Audit & Logs',
     requiredPermission: 'logs:read',
   },
   {
@@ -96,6 +105,7 @@ export const MENU_REGISTRY = [
     route:              '/users',
     icon:               Users,
     end:                false,
+    section:            'Administration',
     requiredPermission: 'users:read',
   },
   {
@@ -104,17 +114,18 @@ export const MENU_REGISTRY = [
     route:              '/roles',
     icon:               ShieldCheck,
     end:                false,
+    section:            'Administration',
     requiredPermission: 'roles:read',
   },
   
 ]
 
-export const MENU_SECTIONS = [
-  { label: 'Overview', keys: ['dashboard'] },
-  { label: 'Operations', keys: ['metertracker', 'nscresync', 'nscubs', 'meterinventory', 'reports'] },
-  { label: 'Scheduler', keys: ['consumerscheduler'] },
-  { label: 'Administration', keys: ['users', 'roles'] },
-  { label: 'Audit & Logs', keys: ['audit', 'logs'] },
+export const MENU_SECTION_ORDER = [
+  'Overview',
+  'Operations',
+  'Scheduler',
+  'Administration',
+  'Audit & Logs'
 ]
 
 /** Returns only the menu items the user is allowed to see */
@@ -123,11 +134,19 @@ export function getAllowedMenus(permissions = []) {
 }
 
 export function getAllowedMenuSections(permissions = []) {
-  const allowedMenus = new Map(getAllowedMenus(permissions).map(item => [item.key, item]))
-  return MENU_SECTIONS
-    .map(section => ({
-      ...section,
-      items: section.keys.map(key => allowedMenus.get(key)).filter(Boolean)
-    }))
-    .filter(section => section.items.length > 0)
+  const groupedMenus = new Map()
+  for (const item of getAllowedMenus(permissions)) {
+    const section = item.section || 'More'
+    const items = groupedMenus.get(section) ?? []
+    items.push(item)
+    groupedMenus.set(section, items)
+  }
+
+  const sectionOrder = [
+    ...MENU_SECTION_ORDER,
+    ...[...groupedMenus.keys()].filter(section => !MENU_SECTION_ORDER.includes(section))
+  ]
+  return sectionOrder
+    .filter(label => groupedMenus.has(label))
+    .map(label => ({ label, items: groupedMenus.get(label) }))
 }

@@ -33,7 +33,8 @@ vi.mock('../store/themeStore', () => ({
   }),
   useTheme: () => ({
     sidebar: 'from-slate-950 to-slate-900',
-    gradient: 'from-blue-500 to-blue-600'
+    gradient: 'from-blue-500 to-blue-600',
+    primary: '#2563eb'
   }),
   THEMES: {
     blue: { gradient: 'from-blue-500 to-blue-600', name: 'Blue' }
@@ -88,7 +89,8 @@ describe('layout navigation', () => {
     expect(host.textContent).toContain('Administration')
     expect(host.textContent).toContain('Audit & Logs')
     expect(host.querySelectorAll('nav.sidebar-nav a')).toHaveLength(11)
-    expect(host.querySelector('nav.sidebar-nav.overflow-hidden')).not.toBeNull()
+    expect(host.querySelector('nav.sidebar-nav.overflow-y-auto')).not.toBeNull()
+    expect(host.querySelector('[aria-label="Breadcrumb"]')?.textContent).toContain('Dashboard')
     expect(host.querySelector('.sidebar-icon')?.style.getPropertyValue('--menu-icon-color')).not.toBe('')
     expect(host.querySelector('[aria-label="Database connection status: Live"]')).not.toBeNull()
     expect(host.textContent).toContain('Application Version: 1.2.0')

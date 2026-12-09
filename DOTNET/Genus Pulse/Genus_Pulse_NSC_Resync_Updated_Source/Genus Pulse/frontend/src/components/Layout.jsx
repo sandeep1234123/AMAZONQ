@@ -1,10 +1,10 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import { useThemeStore, useTheme, THEMES } from '../store/themeStore'
-import { getAllowedMenuSections } from '../menuRegistry'
+import { getAllowedMenuSections, MENU_REGISTRY } from '../menuRegistry'
 import { miApi } from '../api/miClient'
 import { systemApi } from '../api/client'
-import { LogOut, Zap, Bell, Settings, Sun, Moon } from 'lucide-react'
+import { LogOut, Zap, Bell, Settings, Sun, Moon, ChevronRight, Sparkles } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 const menuIconColors = {
@@ -26,6 +26,7 @@ export default function Layout() {
   const { themeKey, setTheme, mode, toggleMode } = useThemeStore()
   const theme = useTheme()
   const navigate = useNavigate()
+  const location = useLocation()
   const [showThemePicker, setShowThemePicker] = useState(false)
   const [projectName, setProjectName] = useState('MDMS Monitoring')
   const [databaseStatus, setDatabaseStatus] = useState('checking')
@@ -48,6 +49,12 @@ export default function Layout() {
     ]
     : permissions
   const menuSections = getAllowedMenuSections(allPerms)
+  const activeMenu = MENU_REGISTRY
+    .filter(item => item.route === '/'
+      ? location.pathname === '/'
+      : location.pathname.startsWith(item.route))
+    .sort((left, right) => right.route.length - left.route.length)[0]
+  const activeSection = activeMenu?.section ?? 'Workspace'
   const canReadProjectName = allPerms.includes('metertracker:read')
 
   useEffect(() => {
@@ -117,7 +124,7 @@ export default function Layout() {
       : 'bg-red-500'
 
   return (
-    <div className="app-shell flex h-screen bg-slate-50 overflow-hidden">
+    <div className="app-shell flex h-screen overflow-hidden" style={{ backgroundColor: 'var(--app-bg)' }}>
 
       {/* ── Sidebar ── */}
       <aside
@@ -141,7 +148,7 @@ export default function Layout() {
         </div>
 
         {/* Nav */}
-        <nav className="sidebar-nav overflow-hidden flex flex-1 flex-col justify-evenly px-2 py-1.5">
+        <nav className="sidebar-nav flex flex-1 flex-col gap-2 overflow-y-auto px-2.5 py-3">
           <p className="px-2.5 pb-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">Navigation</p>
           {menuSections.map(section => (
             <section key={section.label} className="sidebar-section">
@@ -152,6 +159,7 @@ export default function Layout() {
               <div className="space-y-px">
                 {section.items.map(item => (
                   <NavLink key={item.key} to={item.route} end={item.end}
+                    title={item.label}
                     className={({ isActive }) =>
                       `sidebar-link ${isActive ? 'sidebar-link-active' : 'sidebar-link-inactive'}`
                     }>
@@ -236,18 +244,36 @@ export default function Layout() {
       <div className="flex-1 flex flex-col overflow-hidden">
 
         {/* Header */}
-        <header className="bg-white/80 backdrop-blur-xl border-b border-gray-100 px-6 py-3.5 flex items-center justify-between flex-shrink-0 shadow-sm">
-          <div className="flex items-center gap-3">
-            <div>
-              <p className="text-sm font-semibold text-gray-800">MDMS Monitoring & Observability</p>
-              <p className="text-xs text-gray-400">
+        <header className="app-topbar flex flex-shrink-0 items-center justify-between gap-4 px-5 py-3 sm:px-7">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="app-topbar-mark hidden h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-white sm:flex"
+              style={{ background: `linear-gradient(145deg, ${theme.primary}, color-mix(in srgb, ${theme.primary} 66%, #4f46e5))` }}>
+              <Sparkles size={18} />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-[10px] font-bold uppercase tracking-[0.17em] text-slate-400">
+                MDMS Monitoring & Observability
+              </p>
+              <nav aria-label="Breadcrumb" className="mt-0.5 flex min-w-0 items-center gap-1.5 text-sm">
+                <span className="font-semibold text-slate-500">Workspace</span>
+                <ChevronRight size={13} className="shrink-0 text-slate-300" />
+                <span className="truncate font-semibold" style={{ color: theme.primary }}>{activeSection}</span>
+                <ChevronRight size={13} className="shrink-0 text-slate-300" />
+                <span className="truncate font-bold text-slate-800">{activeMenu?.label ?? 'Dashboard'}</span>
+              </nav>
+              <p className="mt-0.5 hidden text-[10px] text-slate-400 sm:block">
                 {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <span
-              className={`text-xs px-2.5 py-1 rounded-full font-semibold flex items-center gap-1.5 text-white ${connectionColor}`}
+              className={`app-health-pill text-xs px-3 py-1.5 rounded-full font-semibold flex items-center gap-1.5 ${databaseStatus === 'unavailable' ? 'app-health-pill-offline' : ''}`}
+              style={databaseStatus === 'healthy' ? {
+                color: theme.primary,
+                backgroundColor: `color-mix(in srgb, ${theme.primary} 10%, white)`,
+                borderColor: `color-mix(in srgb, ${theme.primary} 24%, white)`
+              } : undefined}
               role="status"
               aria-live="polite"
               aria-label={`Database connection status: ${connectionLabel}`}
@@ -257,12 +283,12 @@ export default function Layout() {
                   ? 'Checking primary database connection'
                   : 'API or primary database unavailable'}
             >
-              <span className="w-1.5 h-1.5 bg-white rounded-full inline-block" />
+              <span className={`w-1.5 h-1.5 rounded-full inline-block ${connectionColor}`} />
               {connectionLabel}
             </span>
-            <button className="relative p-2 rounded-xl hover:bg-gray-100 transition-colors text-gray-500">
+            <button aria-label="Notifications" className="relative rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
               <Bell size={16} />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" />
+              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white" />
             </button>
             <div className={`w-8 h-8 bg-gradient-to-br ${theme.gradient} rounded-xl flex items-center justify-center text-white text-xs font-bold shadow-sm`}>
               {initials}
@@ -271,10 +297,10 @@ export default function Layout() {
         </header>
 
         {/* Content */}
-        <main className="flex-1 overflow-auto p-6 animate-fade-in">
+        <main className="app-main flex-1 overflow-auto p-4 animate-fade-in sm:p-6">
           <Outlet />
         </main>
-        <footer className="flex flex-wrap gap-x-4 gap-y-1 border-t border-gray-100 bg-white px-6 py-2 text-[11px] text-gray-500">
+        <footer className="app-footer flex flex-shrink-0 flex-wrap gap-x-4 gap-y-1 px-6 py-2 text-[10px]">
           {versionUnavailable ? (
             <span role="status">Version information unavailable</span>
           ) : (
