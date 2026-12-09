@@ -109,7 +109,25 @@ export const MENU_REGISTRY = [
   
 ]
 
+export const MENU_SECTIONS = [
+  { label: 'Overview', keys: ['dashboard'] },
+  { label: 'Operations', keys: ['metertracker', 'nscresync', 'nscubs', 'meterinventory', 'reports'] },
+  { label: 'Scheduler', keys: ['consumerscheduler'] },
+  { label: 'Administration', keys: ['users', 'roles'] },
+  { label: 'Audit & Logs', keys: ['audit', 'logs'] },
+]
+
 /** Returns only the menu items the user is allowed to see */
 export function getAllowedMenus(permissions = []) {
   return MENU_REGISTRY.filter(m => permissions.includes(m.requiredPermission))
+}
+
+export function getAllowedMenuSections(permissions = []) {
+  const allowedMenus = new Map(getAllowedMenus(permissions).map(item => [item.key, item]))
+  return MENU_SECTIONS
+    .map(section => ({
+      ...section,
+      items: section.keys.map(key => allowedMenus.get(key)).filter(Boolean)
+    }))
+    .filter(section => section.items.length > 0)
 }

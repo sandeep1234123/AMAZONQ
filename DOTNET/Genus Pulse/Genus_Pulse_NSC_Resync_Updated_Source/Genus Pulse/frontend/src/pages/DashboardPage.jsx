@@ -1,230 +1,296 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import {
+  Activity,
+  ArrowRight,
+  Database,
+  RefreshCw,
+} from 'lucide-react'
 import { dashboardApi, systemApi } from '../api/client'
 import { getAllowedMenus } from '../menuRegistry'
 import { useAuthStore } from '../store/authStore'
 import { useTheme } from '../store/themeStore'
-import {
-  TrendingUp, TrendingDown, Activity, CheckCircle2,
-  Clock, XCircle, Package, Wrench, ArrowRight, Database, RefreshCw
-} from 'lucide-react'
 
-function KpiCard({ label, value, icon: Icon, gradient, delay = 0, total }) {
-  const [displayed, setDisplayed] = useState(0)
-  const pct = total > 0 ? Math.round((value / total) * 100) : 0
+const numberFormat = new Intl.NumberFormat()
+const lifecycleColors = [
+  { stroke: '#10b981', text: 'text-emerald-700', dot: 'bg-emerald-500' },
+  { stroke: '#3b82f6', text: 'text-blue-700', dot: 'bg-blue-500' },
+  { stroke: '#8b5cf6', text: 'text-violet-700', dot: 'bg-violet-500' },
+  { stroke: '#f59e0b', text: 'text-amber-700', dot: 'bg-amber-500' },
+  { stroke: '#f43f5e', text: 'text-rose-700', dot: 'bg-rose-500' },
+  { stroke: '#06b6d4', text: 'text-cyan-700', dot: 'bg-cyan-500' }
+]
 
-  useEffect(() => {
-    if (!value) return
-    let start = 0
-    const step = Math.ceil(value / 30)
-    const timer = setInterval(() => {
-      start += step
-      if (start >= value) { setDisplayed(value); clearInterval(timer) }
-      else setDisplayed(start)
-    }, 30)
-    return () => clearInterval(timer)
-  }, [value])
-
-  return (
-    <div className={`kpi-card bg-gradient-to-br ${gradient} animate-fade-in-up`}
-      style={{ animationDelay: `${delay}ms` }}>
-      {/* decorative circle */}
-      <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full" />
-      <div className="absolute -right-2 -bottom-6 w-16 h-16 bg-white/5 rounded-full" />
-
-      <div className="kpi-card-inner">
-        <div className="flex items-start justify-between mb-3">
-          <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
-            <Icon size={18} className="text-white" />
-          </div>
-          {total > 0 && (
-            <span className="text-white/70 text-xs font-medium bg-white/10 px-2 py-0.5 rounded-full">
-              {pct}%
-            </span>
-          )}
-        </div>
-        <p className="text-3xl font-bold text-white tracking-tight">{displayed.toLocaleString()}</p>
-        <p className="text-white/70 text-xs font-medium mt-1 uppercase tracking-wide">{label}</p>
-        {total > 0 && (
-          <div className="mt-3 h-1 bg-white/20 rounded-full overflow-hidden">
-            <div className="h-full bg-white/60 rounded-full transition-all duration-1000"
-              style={{ width: `${pct}%` }} />
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function QuickCard({ item, theme, delay }) {
-  const navigate = useNavigate()
-  return (
-    <button onClick={() => navigate(item.route)}
-      className={`group card-p text-left hover:shadow-md transition-all duration-200 ${theme.border} hover:-translate-y-0.5 animate-fade-in-up`}
-      style={{ animationDelay: `${delay}ms` }}>
-      <div className={`w-11 h-11 ${theme.iconBg} rounded-xl flex items-center justify-center mb-4 transition-all duration-200`}>
-        <item.icon size={20} className={theme.icon} />
-      </div>
-      <p className="font-semibold text-gray-800 text-sm">{item.label}</p>
-      <p className="text-xs text-gray-400 mt-1">View details</p>
-      <div className={`mt-3 flex items-center gap-1 text-xs font-medium ${theme.icon} opacity-0 group-hover:opacity-100 transition-opacity`}>
-        Open <ArrowRight size={12} />
-      </div>
-    </button>
-  )
-}
-
-function SyncDonut({ synced, pending, failed, total }) {
-  if (!total) return null
-  const syncedPct  = (synced  / total) * 100
-  const pendingPct = (pending / total) * 100
-  const failedPct  = (failed  / total) * 100
-
-  const bars = [
-    { label: 'Synced',  value: synced,  pct: syncedPct,  color: 'bg-emerald-500' },
-    { label: 'Pending', value: pending, pct: pendingPct, color: 'bg-amber-400' },
-    { label: 'Failed',  value: failed,  pct: failedPct,  color: 'bg-red-500' },
-  ]
-
-  return (
-    <div className="card-p h-full">
-      <p className="text-sm font-semibold text-gray-700 mb-4">Sync Status Breakdown</p>
-      <div className="space-y-4">
-        {bars.map(b => (
-          <div key={b.label}>
-            <div className="flex justify-between text-xs text-gray-500 mb-1.5">
-              <span className="font-medium">{b.label}</span>
-              <span className="font-semibold text-gray-700">{b.value.toLocaleString()} <span className="text-gray-400 font-normal">({Math.round(b.pct)}%)</span></span>
-            </div>
-            <div className="h-2.5 bg-gray-100 rounded-full overflow-hidden">
-              <div className={`h-full ${b.color} rounded-full transition-all duration-1000`}
-                style={{ width: `${b.pct}%` }} />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-6 pt-4 border-t border-gray-100 grid grid-cols-3 gap-2 text-center">
-        {bars.map(b => (
-          <div key={b.label}>
-            <div className={`w-2 h-2 ${b.color} rounded-full mx-auto mb-1`} />
-            <p className="text-xs text-gray-400">{b.label}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function LifecycleCard({ metrics }) {
-  const total = metrics.reduce((sum, item) => sum + (Number(item.totalCount) || 0), 0)
-  if (!total) return null
-  const colors = [
-    { color: 'text-blue-500', bg: 'bg-blue-50' },
-    { color: 'text-emerald-500', bg: 'bg-emerald-50' },
-    { color: 'text-amber-500', bg: 'bg-amber-50' },
-    { color: 'text-violet-500', bg: 'bg-violet-50' },
-    { color: 'text-cyan-500', bg: 'bg-cyan-50' },
-  ]
-  return (
-    <div className="card-p h-full">
-      <p className="text-sm font-semibold text-gray-700 mb-4">Meter Status Distribution</p>
-      <div className="space-y-3">
-        {metrics.map((metric, index) => {
-          const color = colors[index % colors.length]
-          const value = Number(metric.totalCount) || 0
-          return (
-          <div key={metric.statusName} className="flex items-center gap-3">
-            <div className={`w-9 h-9 ${color.bg} rounded-xl flex items-center justify-center flex-shrink-0`}>
-              <span className={`text-xs font-bold ${color.color}`}>{metric.displayOrder}</span>
-            </div>
-            <div className="flex-1">
-              <div className="flex justify-between text-xs mb-1">
-                <span className="font-medium text-gray-700">{metric.statusName}</span>
-                <span className="text-gray-500">{value.toLocaleString()}</span>
-              </div>
-              <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                <div className={`h-full rounded-full transition-all duration-1000 ${color.color.replace('text-', 'bg-')}`}
-                  style={{ width: `${total > 0 ? (value / total) * 100 : 0}%` }} />
-              </div>
-            </div>
-          </div>
-          )
-        })}
-      </div>
-    </div>
-  )
+function formatStatusLabel(value) {
+  return String(value ?? '')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 function DatabaseConnectionsCard({ overview, loading, error, onRefresh }) {
   const connectionLabels = {
-    Default: 'Application database',
-    Consumer: 'Consumer database',
-    MDMS: 'MDMS database',
+    Default: 'Application',
+    Consumer: 'Consumer',
+    MDMS: 'MDMS'
   }
   const statusStyles = {
     connected: 'bg-emerald-50 text-emerald-700',
-    unavailable: 'bg-red-50 text-red-700',
-    notConfigured: 'bg-amber-50 text-amber-700',
+    unavailable: 'bg-rose-50 text-rose-700',
+    notConfigured: 'bg-amber-50 text-amber-700'
   }
   const statusLabels = {
     connected: 'Connected',
     unavailable: 'Unavailable',
-    notConfigured: 'Not configured',
+    notConfigured: 'Not configured'
   }
 
   return (
-    <section className="card-p">
-      <div className="flex items-start justify-between gap-4 mb-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <Database size={18} className="text-emerald-600" />
-            <h2 className="text-sm font-semibold text-gray-800">Database Connections</h2>
-          </div>
-          <p className="text-xs text-gray-500 mt-1">
-            {overview
-              ? `${overview.projectName} — ${overview.targetEnvironment}`
-              : 'Status for the selected project environment'}
-          </p>
+    <section className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3 shadow-sm">
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <Database size={15} className="shrink-0" style={{ color: 'var(--app-accent)' }} />
+          <h2 className="truncate text-xs font-semibold text-slate-700">Database connections</h2>
+          <span className="hidden truncate text-xs text-slate-400 sm:inline">
+            {overview ? `${overview.projectName} · ${overview.targetEnvironment}` : 'Selected environment'}
+          </span>
         </div>
         <button
           type="button"
           onClick={onRefresh}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+          aria-label="Refresh database connection status"
+          className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 disabled:opacity-50"
         >
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-          Refresh
         </button>
       </div>
 
-      {error && (
-        <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
-          {error}
-        </div>
-      )}
+      {error && <p role="alert" className="mb-2 text-xs text-rose-700">{error}</p>}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {loading && !overview
-          ? ['Application database', 'Consumer database', 'MDMS database'].map(label => (
-            <div key={label} className="skeleton h-24 rounded-xl" />
+          ? ['Application', 'Consumer', 'MDMS'].map(label => (
+            <div key={label} className="h-10 animate-pulse rounded-lg bg-slate-100" />
           ))
           : (overview?.connections ?? []).map(connection => (
-            <div key={connection.connectionKind} className="rounded-xl border border-gray-100 bg-gray-50/70 p-4">
-              <p className="text-xs font-medium text-gray-500">
+            <div key={connection.connectionKind} className="flex min-w-0 items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2">
+              <span className="truncate text-xs font-medium text-slate-600">
                 {connectionLabels[connection.connectionKind] ?? connection.connectionKind}
-              </p>
-              <span className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${statusStyles[connection.status] ?? statusStyles.unavailable}`}>
-                {statusLabels[connection.status] ?? 'Unavailable'}
               </span>
-              <p className="mt-2 text-xs text-gray-400">
-                {connection.latencyMilliseconds == null
-                  ? 'No response time'
-                  : `${connection.latencyMilliseconds} ms`}
-              </p>
+              <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusStyles[connection.status] ?? statusStyles.unavailable}`}>
+                {statusLabels[connection.status] ?? 'Unavailable'}
+                {connection.latencyMilliseconds != null ? ` · ${connection.latencyMilliseconds} ms` : ''}
+              </span>
             </div>
           ))}
       </div>
     </section>
+  )
+}
+
+function LifecycleOverview({ items, total, loading, accentColor }) {
+  if (loading) {
+    return (
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+        {Array.from({ length: 6 }, (_, index) => (
+          <div key={index} className="h-[76px] animate-pulse rounded-xl bg-slate-100" />
+        ))}
+      </div>
+    )
+  }
+
+  const overviewItems = [
+    { label: 'Total', value: total, isTotal: true },
+    ...items
+  ]
+
+  return (
+    <section aria-label="Meter lifecycle overview">
+      <div className="mb-2 flex items-center justify-between">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-800">Meter lifecycle</h2>
+          <p className="text-xs text-slate-500">Current asset position by status</p>
+        </div>
+        <span className="hidden items-center gap-1.5 text-[11px] font-medium text-slate-400 sm:inline-flex">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Live totals
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+        {overviewItems.map((item, index) => {
+          const colorIndex = item.isTotal ? 0 : (index - 1) % lifecycleColors.length
+          const color = lifecycleColors[colorIndex]
+          const share = total > 0 ? Math.round((item.value / total) * 100) : 0
+          const accentItem = item.isTotal || colorIndex === 0
+          return (
+            <article
+              key={item.label}
+              className={`min-w-0 rounded-xl border px-3 py-2.5 ${
+                item.isTotal
+                  ? 'bg-white'
+                  : 'border-slate-200/80 bg-white'
+              }`}
+              style={item.isTotal ? {
+                borderColor: `color-mix(in srgb, ${accentColor} 28%, white)`,
+                backgroundColor: `color-mix(in srgb, ${accentColor} 8%, white)`
+              } : undefined}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="truncate text-[11px] font-medium text-slate-500" title={item.label}>
+                  {item.label}
+                </p>
+                <span
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${accentItem ? '' : color.dot}`}
+                  style={accentItem ? { backgroundColor: accentColor } : undefined}
+                />
+              </div>
+              <p className={`mt-1 text-xl font-bold tracking-tight ${item.isTotal ? '' : 'text-slate-800'}`}
+                style={item.isTotal ? { color: accentColor } : undefined}>
+                {numberFormat.format(item.value)}
+              </p>
+              <p className="mt-0.5 text-[10px] text-slate-400">{item.isTotal ? 'All meters' : `${share}% of total`}</p>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+function LifecycleDistribution({ items, total, accentColor }) {
+  const chartItems = items.filter(item => item.value > 0)
+  const circumference = 2 * Math.PI * 37
+  let offset = 0
+
+  return (
+    <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+      <div className="mb-3">
+        <h2 className="text-sm font-semibold text-slate-800">Lifecycle distribution</h2>
+        <p className="text-xs text-slate-500">Share of assets by current status</p>
+      </div>
+      {total > 0 && chartItems.length > 0 ? (
+        <div className="flex items-center gap-5">
+          <div className="relative h-32 w-32 shrink-0">
+            <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" role="img" aria-label="Meter lifecycle distribution chart">
+              <circle cx="50" cy="50" r="37" fill="none" stroke="#e2e8f0" strokeWidth="9" />
+              {chartItems.map((item, index) => {
+                const length = (item.value / total) * circumference
+                const segmentOffset = offset
+                offset += length
+                return (
+                  <circle
+                    key={item.label}
+                    cx="50"
+                    cy="50"
+                    r="37"
+                    fill="none"
+                    stroke={index === 0 ? accentColor : lifecycleColors[index % lifecycleColors.length].stroke}
+                    strokeWidth="9"
+                    strokeDasharray={`${Math.max(0, length - 1.5)} ${circumference}`}
+                    strokeDashoffset={-segmentOffset}
+                  />
+                )
+              })}
+            </svg>
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span
+                className={`whitespace-nowrap font-bold leading-none tracking-tight text-slate-800 ${
+                  total >= 1000000 ? 'text-[11px] sm:text-xs' : total >= 100000 ? 'text-xs sm:text-sm' : 'text-sm'
+                }`}
+                title={`${numberFormat.format(total)} meters`}
+              >
+                {numberFormat.format(total)}
+              </span>
+              <span className="text-[10px] uppercase tracking-wide text-slate-400">Meters</span>
+            </div>
+          </div>
+          <div className="grid min-w-0 flex-1 grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
+            {items.map((item, index) => (
+              <div key={item.label} className="flex min-w-0 items-center gap-2">
+                <span
+                  className={`h-2 w-2 shrink-0 rounded-full ${index === 0 ? '' : lifecycleColors[index % lifecycleColors.length].dot}`}
+                  style={index === 0 ? { backgroundColor: accentColor } : undefined}
+                />
+                <span className="min-w-0 flex-1 truncate text-xs text-slate-600" title={item.label}>{item.label}</span>
+                <span className="text-xs font-semibold tabular-nums text-slate-800">{numberFormat.format(item.value)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="flex h-32 items-center justify-center text-sm text-slate-400">No lifecycle data available.</div>
+      )}
+    </section>
+  )
+}
+
+function SyncStatusSummary({ summary, total }) {
+  const values = [
+    { label: 'Synced', value: Number(summary?.synced_count) || 0, color: 'bg-emerald-500', text: 'text-emerald-700' },
+    { label: 'Pending', value: Number(summary?.pending_count) || 0, color: 'bg-amber-400', text: 'text-amber-700' },
+    { label: 'Failed', value: Number(summary?.failed_count) || 0, color: 'bg-rose-500', text: 'text-rose-700' }
+  ]
+  const syncTotal = values.reduce((sum, item) => sum + item.value, 0)
+  const syncedPercent = syncTotal > 0 ? Math.round((values[0].value / syncTotal) * 100) : 0
+
+  return (
+    <section className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm">
+      <div className="flex items-start justify-between gap-2">
+        <div>
+          <h2 className="text-sm font-semibold text-slate-800">Integration sync</h2>
+          <p className="text-xs text-slate-500">Delivery status across {numberFormat.format(total)} meters</p>
+        </div>
+        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+          {syncedPercent}% synced
+        </span>
+      </div>
+      <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-slate-100" aria-label={`${syncedPercent}% of sync records are synced`}>
+        {syncTotal > 0 && values.map(item => (
+          <span
+            key={item.label}
+            className={item.color}
+            style={{ width: `${(item.value / syncTotal) * 100}%` }}
+            title={`${item.label}: ${numberFormat.format(item.value)}`}
+          />
+        ))}
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        {values.map(item => (
+          <div key={item.label} className="rounded-xl bg-slate-50 px-3 py-2">
+            <p className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+              <span className={`h-1.5 w-1.5 rounded-full ${item.color}`} />
+              {item.label}
+            </p>
+            <p className={`mt-1 text-lg font-semibold tabular-nums ${item.text}`}>
+              {numberFormat.format(item.value)}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function QuickLinks({ menus, navigate }) {
+  if (menus.length === 0) return null
+  return (
+    <div className="flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3">
+      <span className="mr-1 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Quick access</span>
+      {menus.slice(0, 5).map(item => (
+        <button
+          key={item.key}
+          type="button"
+          onClick={() => navigate(item.route)}
+          className="dashboard-quick-link inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition"
+        >
+          <item.icon size={13} />
+          {item.label}
+          <ArrowRight size={11} className="text-slate-400" />
+        </button>
+      ))}
+    </div>
   )
 }
 
@@ -233,8 +299,8 @@ export default function DashboardPage() {
   const theme = useTheme()
   const navigate = useNavigate()
   const [summary, setSummary] = useState(null)
-  const [loading, setLoading] = useState(true)
   const [statusMetrics, setStatusMetrics] = useState([])
+  const [loading, setLoading] = useState(true)
   const [statusLoading, setStatusLoading] = useState(true)
   const [error, setError] = useState('')
   const [connectionOverview, setConnectionOverview] = useState(null)
@@ -244,19 +310,27 @@ export default function DashboardPage() {
 
   const allowedMenus = getAllowedMenus(
     role === 'Administrator'
-      ? ['dashboard:read', 'metertracker:read', 'users:read', 'roles:read']
+      ? [
+        'dashboard:read', 'metertracker:read', 'nsc:resync:read', 'nsc:ubs:read',
+        'meterinventory:read', 'reports:read', 'reports:schedule', 'users:read',
+        'roles:read', 'audit:read', 'logs:read'
+      ]
       : permissions
-  ).filter(m => m.key !== 'dashboard')
+  ).filter(item => item.key !== 'dashboard')
 
   useEffect(() => {
+    let active = true
     dashboardApi.getSummary()
-      .then(setSummary)
-      .catch(() => setError('Unable to load dashboard summary.'))
-      .finally(() => setLoading(false))
+      .then(data => { if (active) setSummary(data) })
+      .catch(() => { if (active) setError('Unable to load dashboard summary.') })
+      .finally(() => { if (active) setLoading(false) })
+
     dashboardApi.getStatusOverview()
-      .then(setStatusMetrics)
-      .catch(() => setError('Unable to load meter status overview.'))
-      .finally(() => setStatusLoading(false))
+      .then(data => { if (active) setStatusMetrics(data ?? []) })
+      .catch(() => { if (active) setError('Unable to load meter status overview.') })
+      .finally(() => { if (active) setStatusLoading(false) })
+
+    return () => { active = false }
   }, [])
 
   useEffect(() => {
@@ -266,58 +340,47 @@ export default function DashboardPage() {
     setConnectionLoading(true)
     setConnectionError('')
     systemApi.getConnections()
-      .then(data => {
-        if (active) setConnectionOverview(data)
-      })
-      .catch(() => {
-        if (active) setConnectionError('Unable to load database connection status.')
-      })
-      .finally(() => {
-        if (active) setConnectionLoading(false)
-      })
+      .then(data => { if (active) setConnectionOverview(data) })
+      .catch(() => { if (active) setConnectionError('Unable to load database connection status.') })
+      .finally(() => { if (active) setConnectionLoading(false) })
 
     return () => { active = false }
   }, [role, connectionRefresh])
 
   const statusTotal = statusMetrics.reduce((sum, metric) => sum + (Number(metric.totalCount) || 0), 0)
-  const syncTotal = summary?.total_installations ?? 0
-  const total = statusTotal || syncTotal
-
-  const kpis = summary ? [
-    { label: 'Total',  value: total,                       icon: Activity,     gradient: theme.kpi[0], total: 0 },
-    { label: 'Synced', value: summary.synced_count ?? 0,   icon: CheckCircle2, gradient: theme.kpi[4], total: syncTotal },
-    { label: 'Pending', value: summary.pending_count ?? 0, icon: Clock,        gradient: theme.kpi[5], total: syncTotal },
-    { label: 'Failed', value: summary.failed_count ?? 0,   icon: XCircle,      gradient: theme.kpi[6], total: syncTotal },
-  ] : []
-
-  const syncHealth = syncTotal > 0
-    ? Math.round(((summary?.synced_count ?? 0) / syncTotal) * 100)
-    : 0
+  const total = statusTotal || Number(summary?.total_installations) || 0
+  const lifecycleItems = statusMetrics.length > 0
+    ? statusMetrics.map(metric => ({
+      label: formatStatusLabel(metric.statusName),
+      value: Number(metric.totalCount) || 0
+    }))
+    : [
+      { label: 'Inventory', value: Number(summary?.inventory_count) || 0 },
+      { label: 'Installed', value: Number(summary?.installed_count) || 0 },
+      { label: 'Replaced', value: Number(summary?.replaced_count) || 0 }
+    ].filter(item => item.value > 0)
 
   return (
-    <div className="space-y-6 animate-fade-in">
-
-      {/* Page header */}
-      <div className="flex items-start justify-between">
+    <div className="space-y-3 pb-2 animate-fade-in">
+      <header className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="page-title">Dashboard</h1>
-          <p className="page-subtitle">MDMS Meter Installation Overview</p>
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">Dashboard</h1>
+          <p className="text-xs text-slate-500">Meter installation and integration overview</p>
         </div>
-
-        <div className="flex items-center gap-2">
-          {syncHealth > 0 && (
-            <div className="card-p py-2 px-4 flex items-center gap-2">
-              {syncHealth >= 70
-                ? <TrendingUp size={16} className="text-emerald-500" />
-                : <TrendingDown size={16} className="text-red-500" />}
-              <span className="text-sm font-semibold text-gray-700">{syncHealth}% Sync Health</span>
-            </div>
-          )}
+        <div
+          className="hidden items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-xs font-semibold sm:flex"
+          style={{
+            color: theme.primary,
+            borderColor: `color-mix(in srgb, ${theme.primary} 24%, white)`
+          }}
+        >
+          <Activity size={14} />
+          Live monitoring
         </div>
-      </div>
+      </header>
 
       {error && (
-        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700">
           {error}
         </div>
       )}
@@ -331,69 +394,19 @@ export default function DashboardPage() {
         />
       )}
 
-      {/* KPI Grid */}
-      {loading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 stagger">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="skeleton h-28 rounded-2xl" />
-          ))}
-        </div>
-      ) : kpis.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 stagger">
-          {kpis.map((k, i) => (
-            <KpiCard key={k.label} {...k} delay={i * 60} />
-          ))}
-        </div>
-      )}
+      <LifecycleOverview
+        items={lifecycleItems}
+        total={total}
+        loading={loading || statusLoading}
+        accentColor={theme.primary}
+      />
 
-      {statusLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <div key={index} className="skeleton h-24 rounded-2xl" />
-          ))}
-        </div>
-      ) : statusMetrics.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
-          {statusMetrics.map((metric, index) => (
-            <KpiCard
-              key={metric.statusName}
-              label={metric.statusName}
-              value={Number(metric.totalCount) || 0}
-              icon={index === 0 ? Package : index === 1 ? Wrench : Activity}
-              gradient={theme.kpi[index % theme.kpi.length]}
-              delay={index * 50}
-              total={statusTotal}
-            />
-          ))}
-        </div>
-      )}
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.15fr_1fr]">
+        <LifecycleDistribution items={lifecycleItems} total={total} accentColor={theme.primary} />
+        <SyncStatusSummary summary={summary} total={Number(summary?.total_installations) || total} />
+      </div>
 
-      {/* Charts row */}
-      {(summary || statusMetrics.length > 0) && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-          {summary && (
-            <SyncDonut
-              synced={summary.synced_count ?? 0}
-              pending={summary.pending_count ?? 0}
-              failed={summary.failed_count ?? 0}
-              total={syncTotal}
-            />
-          )}
-          {statusMetrics.length > 0 && <LifecycleCard metrics={statusMetrics} />}
-        </div>
-      )}
-
-      {/* Quick Access */}
-      {allowedMenus.length > 0 && (
-        <div>
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Quick Access</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger">
-            {allowedMenus.map((item, i) => (
-              <QuickCard key={item.key} item={item} theme={theme} delay={i * 80} />
-            ))}
-          </div>
-        </div>
-      )}
+      <QuickLinks menus={allowedMenus} navigate={navigate} />
     </div>
   )
 }

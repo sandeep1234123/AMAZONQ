@@ -1,11 +1,25 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/authStore'
 import { useThemeStore, useTheme, THEMES } from '../store/themeStore'
-import { getAllowedMenus } from '../menuRegistry'
+import { getAllowedMenuSections } from '../menuRegistry'
 import { miApi } from '../api/miClient'
 import { systemApi } from '../api/client'
 import { LogOut, Zap, Bell, Settings, Sun, Moon } from 'lucide-react'
 import { useEffect, useState } from 'react'
+
+const menuIconColors = {
+  dashboard: '#c4b5fd',
+  metertracker: '#67e8f9',
+  nscresync: '#fbbf24',
+  nscubs: '#fb923c',
+  meterinventory: '#4ade80',
+  reports: '#f472b6',
+  consumerscheduler: '#a5b4fc',
+  users: '#7dd3fc',
+  roles: '#f0abfc',
+  audit: '#fde047',
+  logs: '#86efac'
+}
 
 export default function Layout() {
   const { fullName, role, permissions, logout } = useAuthStore()
@@ -33,7 +47,7 @@ export default function Layout() {
       'roles:read'
     ]
     : permissions
-  const allowedMenus = getAllowedMenus(allPerms)
+  const menuSections = getAllowedMenuSections(allPerms)
   const canReadProjectName = allPerms.includes('metertracker:read')
 
   useEffect(() => {
@@ -106,17 +120,20 @@ export default function Layout() {
     <div className="app-shell flex h-screen bg-slate-50 overflow-hidden">
 
       {/* ── Sidebar ── */}
-      <aside className={`w-64 flex-shrink-0 bg-gradient-to-b ${theme.sidebar} flex flex-col shadow-2xl`}>
+      <aside
+        className={`w-64 flex-shrink-0 bg-gradient-to-b ${theme.sidebar} flex flex-col shadow-2xl`}
+        style={{ '--nav-accent': theme.primary }}
+      >
 
         {/* Logo */}
-        <div className="px-4 py-4 border-b border-white/10">
-          <div className="flex items-center gap-3">
-            <div className={`w-10 h-10 bg-gradient-to-br ${theme.gradient} rounded-2xl flex items-center justify-center shadow-lg flex-shrink-0`}>
-              <Zap size={18} className="text-white" />
+        <div className="border-b border-white/10 px-3 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${theme.gradient} shadow-lg`}>
+              <Zap size={17} className="text-white" />
             </div>
             <div>
-              <p className="text-white font-bold text-base leading-tight tracking-tight">Genus Pulse</p>
-              <p className="text-white/75 text-xs mt-0.5 leading-tight break-words">
+              <p className="text-white font-bold text-sm leading-tight tracking-tight">Genus Pulse</p>
+              <p className="text-white/75 text-[11px] mt-0.5 leading-tight break-words">
                 {projectName}
               </p>
             </div>
@@ -124,29 +141,44 @@ export default function Layout() {
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-3 overflow-y-auto sidebar-nav space-y-0.5">
-          <p className="text-white/40 text-[11px] font-semibold uppercase tracking-widest px-3 mb-2">Navigation</p>
-          {allowedMenus.map(item => (
-            <NavLink key={item.key} to={item.route} end={item.end}
-              className={({ isActive }) =>
-                `sidebar-link ${isActive ? 'sidebar-link-active' : 'sidebar-link-inactive'}`
-              }>
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 transition-all"
-                style={{ background: 'rgba(255,255,255,0.08)' }}>
-                <item.icon size={14} strokeWidth={1.8} />
+        <nav className="sidebar-nav overflow-hidden flex flex-1 flex-col justify-evenly px-2 py-1.5">
+          <p className="px-2.5 pb-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">Navigation</p>
+          {menuSections.map(section => (
+            <section key={section.label} className="sidebar-section">
+              <p className="px-2.5 pb-0.5 pt-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                <span className="mr-1.5 inline-block h-1 w-1 rounded-full" style={{ backgroundColor: theme.primary }} />
+                {section.label}
+              </p>
+              <div className="space-y-px">
+                {section.items.map(item => (
+                  <NavLink key={item.key} to={item.route} end={item.end}
+                    className={({ isActive }) =>
+                      `sidebar-link ${isActive ? 'sidebar-link-active' : 'sidebar-link-inactive'}`
+                    }>
+                    <div
+                      className="sidebar-icon flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-lg"
+                      style={{
+                        '--menu-icon-color': menuIconColors[item.key] ?? '#cbd5e1',
+                        '--menu-icon-bg': `color-mix(in srgb, ${menuIconColors[item.key] ?? '#cbd5e1'} 15%, transparent)`
+                      }}
+                    >
+                      <item.icon size={13} strokeWidth={2} />
+                    </div>
+                    <span className="min-w-0 flex-1 whitespace-normal break-words leading-tight" title={item.label}>
+                      {item.label}
+                    </span>
+                  </NavLink>
+                ))}
               </div>
-              <span className="min-w-0 flex-1 whitespace-normal break-words leading-tight" title={item.label}>
-                {item.label}
-              </span>
-            </NavLink>
+            </section>
           ))}
         </nav>
 
         {/* Theme Picker */}
-        <div className="px-3 pb-2 border-t border-white/10 pt-3">
+        <div className="border-t border-white/10 px-2.5 py-1">
           <button
             onClick={() => setShowThemePicker(v => !v)}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition-all text-xs font-medium">
+            className="w-full flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[11px] font-medium text-white/65 transition-colors hover:bg-white/10 hover:text-white">
             <Settings size={14} />
             <span>Theme</span>
             <div className="ml-auto flex gap-1">
@@ -183,9 +215,9 @@ export default function Layout() {
         </div>
 
         {/* User */}
-        <div className="px-3 py-3 border-t border-white/10">
-          <div className="flex items-center gap-2.5 px-2 py-2 rounded-xl hover:bg-white/5 transition-colors group">
-            <div className={`w-9 h-9 bg-gradient-to-br ${theme.gradient} rounded-xl flex items-center justify-center flex-shrink-0 text-white text-xs font-bold shadow-md`}>
+        <div className="border-t border-white/10 px-2.5 py-1.5">
+          <div className="group flex items-center gap-2 rounded-xl px-1.5 py-1 transition-colors hover:bg-white/5">
+            <div className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${theme.gradient} text-[11px] font-bold text-white shadow-md`}>
               {initials}
             </div>
             <div className="flex-1 min-w-0">
