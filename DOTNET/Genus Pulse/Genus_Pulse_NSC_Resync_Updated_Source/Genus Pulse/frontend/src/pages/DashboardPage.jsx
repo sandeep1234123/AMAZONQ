@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import {
   Activity,
   ArrowRight,
@@ -29,7 +29,7 @@ function formatStatusLabel(value) {
     .trim()
 }
 
-function DatabaseConnectionsCard({ overview, loading, error, onRefresh }) {
+function DatabaseConnectionsCard({ overview, displayName, loading, error, onRefresh }) {
   const connectionLabels = {
     Default: 'Application',
     Consumer: 'Consumer',
@@ -52,8 +52,8 @@ function DatabaseConnectionsCard({ overview, loading, error, onRefresh }) {
         <div className="flex min-w-0 items-center gap-2">
           <Database size={15} className="shrink-0" style={{ color: 'var(--app-accent)' }} />
           <h2 className="truncate text-xs font-semibold text-slate-700">Database connections</h2>
-          <span className="hidden truncate text-xs text-slate-400 sm:inline">
-            {overview ? `${overview.projectName} · ${overview.targetEnvironment}` : 'Selected environment'}
+          <span className="database-profile-chip hidden truncate sm:inline">
+            {displayName || 'Selected environment'}
           </span>
         </div>
         <button
@@ -296,6 +296,7 @@ function QuickLinks({ menus, navigate }) {
 
 export default function DashboardPage() {
   const { permissions, role } = useAuthStore()
+  const { projectName, selectedProfile } = useOutletContext() ?? {}
   const theme = useTheme()
   const navigate = useNavigate()
   const [summary, setSummary] = useState(null)
@@ -388,6 +389,13 @@ export default function DashboardPage() {
       {role === 'Administrator' && (
         <DatabaseConnectionsCard
           overview={connectionOverview}
+          displayName={
+            projectName && (selectedProfile?.projectName || connectionOverview?.projectName)
+              ? `${projectName} (${selectedProfile?.projectName ?? connectionOverview?.projectName} · ${selectedProfile?.targetEnvironment ?? connectionOverview?.targetEnvironment})`
+              : connectionOverview
+                ? `${connectionOverview.projectName} · ${connectionOverview.targetEnvironment}`
+                : undefined
+          }
           loading={connectionLoading}
           error={connectionError}
           onRefresh={() => setConnectionRefresh(value => value + 1)}

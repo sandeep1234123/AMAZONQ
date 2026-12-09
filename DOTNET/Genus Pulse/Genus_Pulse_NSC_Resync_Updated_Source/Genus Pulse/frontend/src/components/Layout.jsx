@@ -4,7 +4,10 @@ import { useThemeStore, useTheme, THEMES } from '../store/themeStore'
 import { getAllowedMenuSections, MENU_REGISTRY } from '../menuRegistry'
 import { miApi } from '../api/miClient'
 import { systemApi } from '../api/client'
-import { LogOut, Zap, Bell, Settings, Sun, Moon, ChevronRight, Sparkles } from 'lucide-react'
+import {
+  LogOut, Zap, Bell, Settings, Sun, Moon, ChevronRight, Sparkles,
+  Layers3, GitBranch, CalendarDays, Server
+} from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 const menuIconColors = {
@@ -22,7 +25,7 @@ const menuIconColors = {
 }
 
 export default function Layout() {
-  const { fullName, role, permissions, logout } = useAuthStore()
+  const { fullName, role, permissions, selectedProfile, logout } = useAuthStore()
   const { themeKey, setTheme, mode, toggleMode } = useThemeStore()
   const theme = useTheme()
   const navigate = useNavigate()
@@ -141,7 +144,7 @@ export default function Layout() {
             <div>
               <p className="text-white font-bold text-sm leading-tight tracking-tight">Genus Pulse</p>
               <p className="text-white/75 text-[11px] mt-0.5 leading-tight break-words">
-                {projectName}
+                {formatWorkspaceProfile(projectName, selectedProfile)}
               </p>
             </div>
           </div>
@@ -255,11 +258,33 @@ export default function Layout() {
                 MDMS Monitoring & Observability
               </p>
               <nav aria-label="Breadcrumb" className="mt-0.5 flex min-w-0 items-center gap-1.5 text-sm">
-                <span className="font-semibold text-slate-500">Workspace</span>
+                <span className="breadcrumb-chip breadcrumb-chip-home">
+                  <Layers3 size={11} />
+                  Workspace
+                </span>
                 <ChevronRight size={13} className="shrink-0 text-slate-300" />
-                <span className="truncate font-semibold" style={{ color: theme.primary }}>{activeSection}</span>
+                <span
+                  className="breadcrumb-chip breadcrumb-chip-section"
+                  style={{
+                    color: theme.primary,
+                    backgroundColor: `color-mix(in srgb, ${theme.primary} 9%, white)`,
+                    borderColor: `color-mix(in srgb, ${theme.primary} 18%, white)`
+                  }}
+                >
+                  {activeSection}
+                </span>
                 <ChevronRight size={13} className="shrink-0 text-slate-300" />
-                <span className="truncate font-bold text-slate-800">{activeMenu?.label ?? 'Dashboard'}</span>
+                <span
+                  className="breadcrumb-chip breadcrumb-chip-current truncate"
+                  style={{
+                    color: theme.primary,
+                    backgroundColor: `color-mix(in srgb, ${theme.primary} 14%, white)`,
+                    borderColor: `color-mix(in srgb, ${theme.primary} 26%, white)`
+                  }}
+                >
+                  <Sparkles size={11} className="shrink-0" />
+                  {activeMenu?.label ?? 'Dashboard'}
+                </span>
               </nav>
               <p className="mt-0.5 hidden text-[10px] text-slate-400 sm:block">
                 {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
@@ -298,17 +323,25 @@ export default function Layout() {
 
         {/* Content */}
         <main className="app-main flex-1 overflow-auto p-4 animate-fade-in sm:p-6">
-          <Outlet />
+          <Outlet context={{ projectName, selectedProfile }} />
         </main>
-        <footer className="app-footer flex flex-shrink-0 flex-wrap gap-x-4 gap-y-1 px-6 py-2 text-[10px]">
+        <footer className="app-footer flex flex-shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 px-4 py-2 sm:px-6">
           {versionUnavailable ? (
-            <span role="status">Version information unavailable</span>
+            <span role="status" className="build-chip build-chip-muted">Version information unavailable</span>
           ) : (
             <>
-              <span>Application Version: {versionInfo?.applicationVersion ?? 'Loading…'}</span>
-              <span>Build Number: {versionInfo?.buildNumber ?? 'Not set'}</span>
-              <span>Release Date: {formatReleaseDate(versionInfo?.releaseDateUtc)}</span>
-              <span>Environment: {versionInfo?.environment ?? 'Loading…'}</span>
+              <span className="build-chip build-chip-version" aria-label={`Application Version ${versionInfo?.applicationVersion ?? 'Loading'}`}>
+                <Layers3 size={11} /> v{versionInfo?.applicationVersion ?? 'Loading…'}
+              </span>
+              <span className="build-chip build-chip-build" aria-label={`Build Number ${versionInfo?.buildNumber ?? 'Not set'}`}>
+                <GitBranch size={11} /> Build {versionInfo?.buildNumber ?? 'Not set'}
+              </span>
+              <span className="build-chip build-chip-date" aria-label={`Release Date ${formatReleaseDate(versionInfo?.releaseDateUtc)}`}>
+                <CalendarDays size={11} /> Released {formatReleaseDate(versionInfo?.releaseDateUtc)}
+              </span>
+              <span className="build-chip build-chip-environment" aria-label={`Environment ${versionInfo?.environment ?? 'Loading'}`}>
+                <Server size={11} /> {versionInfo?.environment ?? 'Loading…'}
+              </span>
             </>
           )}
         </footer>
@@ -327,4 +360,11 @@ function formatReleaseDate(value) {
     year: 'numeric',
     timeZone: 'UTC'
   }).format(date)
+}
+
+function formatWorkspaceProfile(workspaceName, profile) {
+  const profileName = profile?.projectName
+  const environment = profile?.targetEnvironment
+  const context = [profileName, environment].filter(Boolean).join(' · ')
+  return context ? `${workspaceName} (${context})` : workspaceName
 }

@@ -20,6 +20,10 @@ vi.mock('../store/authStore', () => ({
     fullName: 'Admin User',
     role: 'Administrator',
     permissions: [],
+    selectedProfile: {
+      projectName: 'TN-97',
+      targetEnvironment: 'Production'
+    },
     logout: vi.fn()
   })
 }))
@@ -93,10 +97,11 @@ describe('layout navigation', () => {
     expect(host.querySelector('[aria-label="Breadcrumb"]')?.textContent).toContain('Dashboard')
     expect(host.querySelector('.sidebar-icon')?.style.getPropertyValue('--menu-icon-color')).not.toBe('')
     expect(host.querySelector('[aria-label="Database connection status: Live"]')).not.toBeNull()
-    expect(host.textContent).toContain('Application Version: 1.2.0')
-    expect(host.textContent).toContain('Build Number: build-42')
-    expect(host.textContent).toContain('Release Date: 08 Dec 2026')
-    expect(host.textContent).toContain('Environment: UAT')
+    expect(host.querySelector('[aria-label="Application Version 1.2.0"]')).not.toBeNull()
+    expect(host.querySelector('[aria-label="Build Number build-42"]')).not.toBeNull()
+    expect(host.querySelector('[aria-label="Release Date 08 Dec 2026"]')).not.toBeNull()
+    expect(host.querySelector('[aria-label="Environment UAT"]')).not.toBeNull()
+    expect(host.textContent).toContain('North District Monitoring (TN-97 · Production)')
     expect(systemApi.getHealth).toHaveBeenCalled()
   })
 

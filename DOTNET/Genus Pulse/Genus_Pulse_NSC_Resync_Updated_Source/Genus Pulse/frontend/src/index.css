@@ -6,7 +6,7 @@
 
 :root {
   color-scheme: light;
-  --app-bg: #f4f7fc;
+  --app-bg: #f5f7fd;
   --app-panel: #ffffff;
   --app-panel2: #f1f5f9;
   --app-border: #e4e9f2;
@@ -21,6 +21,15 @@
   --app-accent-foreground: #ffffff;
   --app-danger-bg: #fee2e2;
   --app-danger-text: #991b1b;
+}
+html[data-color-mode='dark'] .breadcrumb-chip-home,
+html[data-color-mode='dark'] .breadcrumb-chip-current,
+html[data-color-mode='dark'] .database-profile-chip,
+html[data-color-mode='dark'] .build-chip {
+  background: var(--app-panel2);
+  border-color: var(--app-border);
+  color: var(--app-text);
+  box-shadow: none;
 }
 
 html[data-color-mode='dark'] {
@@ -99,9 +108,9 @@ html[data-color-mode='dark'] {
   .sidebar-icon { color: var(--menu-icon-color, #cbd5e1); background: var(--menu-icon-bg, rgba(255,255,255,0.08)); transition: color 200ms ease, background-color 200ms ease, transform 200ms ease; }
   .sidebar-link:hover .sidebar-icon { transform: scale(1.06); }
   .sidebar-link-active .sidebar-icon { color: var(--nav-accent, #ffffff); background: rgba(255,255,255,0.92); }
-  .dashboard-panel { @apply relative overflow-hidden rounded-2xl border bg-white shadow-sm; border-color: color-mix(in srgb, var(--app-accent) 10%, #e5eaf2); transition: box-shadow 220ms ease, transform 220ms ease; }
-  .dashboard-panel::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--app-accent), #38bdf8 55%, transparent); opacity: 0.72; }
-  .dashboard-panel:hover { box-shadow: 0 14px 36px rgba(30, 55, 90, 0.08); }
+  .dashboard-panel { @apply relative overflow-hidden rounded-2xl border bg-white shadow-sm; border-color: color-mix(in srgb, var(--app-accent) 10%, #e5eaf2); transition: box-shadow 220ms ease, transform 220ms ease; box-shadow: 0 8px 24px rgba(36, 57, 91, 0.055), 0 1px 2px rgba(36, 57, 91, 0.04), inset 0 1px 0 white; }
+  .dashboard-panel::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--app-accent), #38bdf8 48%, #a78bfa 76%, transparent); opacity: 0.78; }
+  .dashboard-panel:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(30, 55, 90, 0.09), 0 2px 5px rgba(36,57,91,0.05), inset 0 1px 0 white; }
   .dashboard-quick-link:hover {
     border-color: color-mix(in srgb, var(--app-accent) 42%, white);
     background-color: var(--app-accent-soft);
@@ -151,26 +160,77 @@ html[data-color-mode='dark'] {
 .app-topbar {
   position: relative;
   z-index: 1;
-  min-height: 68px;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 4px 20px rgba(44, 62, 95, 0.035);
+  min-height: 72px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.78);
+  background: linear-gradient(110deg, rgba(255,255,255,0.96), rgba(248,250,255,0.9));
+  box-shadow: 0 6px 24px rgba(44, 62, 95, 0.055);
   backdrop-filter: blur(18px);
 }
-.app-topbar-mark { box-shadow: 0 8px 18px color-mix(in srgb, var(--app-accent) 20%, transparent); }
+.app-topbar-mark {
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--app-accent) 20%, transparent), inset 0 1px 0 rgba(255,255,255,0.38);
+}
+.breadcrumb-chip {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1rem;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.breadcrumb-chip-home {
+  color: #64748b;
+  background: linear-gradient(135deg, #f1f5f9, #f8fafc);
+  border-color: #e8edf5;
+}
+.breadcrumb-chip-current {
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--app-accent) 11%, transparent), inset 0 1px 0 rgba(255,255,255,0.8);
+}
+.database-profile-chip {
+  border: 1px solid color-mix(in srgb, var(--app-accent) 14%, #e8edf5);
+  border-radius: 999px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--app-accent) 8%, white), #f8fbff);
+  padding: 0.25rem 0.6rem;
+  color: var(--app-accent);
+  font-size: 0.68rem;
+  font-weight: 650;
+  box-shadow: 0 2px 5px rgba(39, 61, 93, 0.04), inset 0 1px 0 white;
+}
 .app-health-pill { border: 1px solid var(--app-border); background: white; color: var(--app-dim); }
 .app-health-pill-offline { border-color: #fecaca; background: #fff1f2; color: #be123c; }
 .app-main {
   background:
-    radial-gradient(ellipse at 4% 0%, color-mix(in srgb, var(--app-accent) 9%, transparent), transparent 38%),
-    radial-gradient(ellipse at 94% 8%, rgba(56, 189, 248, 0.07), transparent 32%),
+    radial-gradient(ellipse at 3% 0%, color-mix(in srgb, var(--app-accent) 10%, transparent), transparent 38%),
+    radial-gradient(ellipse at 95% 5%, rgba(56, 189, 248, 0.09), transparent 34%),
+    radial-gradient(ellipse at 70% 100%, rgba(167, 139, 250, 0.055), transparent 38%),
     var(--app-bg);
 }
 .app-footer {
   border-top: 1px solid var(--app-border);
-  background: color-mix(in srgb, white 92%, var(--app-bg));
+  background: linear-gradient(100deg, #ffffff, color-mix(in srgb, var(--app-accent) 3%, #f8faff));
   color: var(--app-dim);
 }
+.build-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(39, 61, 93, 0.04), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+.build-chip-version { color: #4338ca; background: #eef2ff; border-color: #e0e7ff; }
+.build-chip-build { color: #0369a1; background: #eff8ff; border-color: #dbeafe; }
+.build-chip-date { color: #0f766e; background: #ecfdf5; border-color: #d1fae5; }
+.build-chip-environment { color: var(--app-accent); background: color-mix(in srgb, var(--app-accent) 9%, white); border-color: color-mix(in srgb, var(--app-accent) 18%, white); }
+.build-chip-muted { color: #64748b; background: #f1f5f9; border-color: #e2e8f0; }
 .sidebar-nav { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent; }
 .sidebar-nav::-webkit-scrollbar { width: 4px; }
 .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 99px; }
