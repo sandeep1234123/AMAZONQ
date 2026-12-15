@@ -913,6 +913,141 @@ CREATE TABLE IF NOT EXISTS assetpulse.audit_missing_data_CP (
     occurred_on     TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
+-- ---------------------------------------------------------------------------
+-- Configurable bulk data updates. These application-owned tables belong in
+-- assetmanagement; the configured public.* operational tables are not altered.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS assetpulse.bulk_update_type
+(
+    update_type_id VARCHAR(80) PRIMARY KEY,
+    display_name   VARCHAR(160) NOT NULL,
+    description    VARCHAR(500) NOT NULL DEFAULT '',
+    is_active      BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS assetpulse.bulk_update_master
+(
+    id                           BIGSERIAL PRIMARY KEY,
+    update_type_id               VARCHAR(80) NOT NULL REFERENCES assetpulse.bulk_update_type(update_type_id),
+    match_type                   VARCHAR(80) NOT NULL,
+    match_label                  VARCHAR(160) NOT NULL,
+    target_connection_kind       VARCHAR(20) NOT NULL,
+    target_schema                VARCHAR(63) NOT NULL DEFAULT 'public',
+    target_table                 VARCHAR(63) NOT NULL,
+    match_column                 VARCHAR(63) NOT NULL,
+    update_column                VARCHAR(63) NOT NULL,
+    target_key_column            VARCHAR(63) NOT NULL,
+    validation_rule              VARCHAR(40) NOT NULL DEFAULT 'NonBlank',
+    allow_multiple_matches       BOOLEAN NOT NULL DEFAULT FALSE,
+    input_match_aliases          TEXT[] NOT NULL DEFAULT '{}',
+    input_new_value_aliases      TEXT[] NOT NULL DEFAULT '{}',
+    input_remarks_aliases        TEXT[] NOT NULL DEFAULT '{}',
+    secondary_connection_kind    VARCHAR(20),
+    secondary_schema             VARCHAR(63),
+    secondary_table              VARCHAR(63),
+    secondary_match_column       VARCHAR(63),
+    secondary_update_column      VARCHAR(63),
+    secondary_key_column         VARCHAR(63),
+    secondary_match_source       VARCHAR(20),
+    is_active                    BOOLEAN NOT NULL DEFAULT TRUE,
+    UNIQUE (update_type_id, match_type),
+    CHECK (target_connection_kind IN ('Default', 'Consumer', 'MDMS')),
+    CHECK (secondary_connection_kind IS NULL OR secondary_connection_kind IN ('Default', 'Consumer', 'MDMS')),
+    CHECK (
+        (secondary_connection_kind IS NULL AND secondary_schema IS NULL AND
+         secondary_table IS NULL AND secondary_match_column IS NULL AND
+         secondary_update_column IS NULL AND secondary_key_column IS NULL AND
+         secondary_match_source IS NULL)
+        OR
+        (secondary_connection_kind IS NOT NULL AND secondary_schema = 'public' AND
+         secondary_table IS NOT NULL AND secondary_match_column IS NOT NULL AND
+         secondary_update_column IS NOT NULL AND secondary_key_column IS NOT NULL AND
+         secondary_match_source = 'PrimaryOldValue')
+    )
+);
+
+CREATE TABLE IF NOT EXISTS assetpulse.bulk_update_batch
+(
+    batch_id             UUID PRIMARY KEY,
+    file_name            VARCHAR(260) NOT NULL,
+    update_type_id       VARCHAR(80) NOT NULL REFERENCES assetpulse.bulk_update_type(update_type_id),
+    uploaded_by_user_id  BIGINT,
+    uploaded_by          VARCHAR(200) NOT NULL,
+    target_profiles      TEXT[] NOT NULL,
+    status               VARCHAR(30) NOT NULL DEFAULT 'Uploaded',
+    batch_size           INTEGER NOT NULL DEFAULT 1000,
+    total_records        BIGINT NOT NULL DEFAULT 0,
+    success_records      BIGINT NOT NULL DEFAULT 0,
+    failed_records       BIGINT NOT NULL DEFAULT 0,
+    duplicate_records    BIGINT NOT NULL DEFAULT 0,
+    pending_records      BIGINT NOT NULL DEFAULT 0,
+    current_batch        BIGINT NOT NULL DEFAULT 0,
+    total_batches        BIGINT NOT NULL DEFAULT 0,
+    uploaded_at_utc      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    started_at_utc       TIMESTAMPTZ,
+    completed_at_utc     TIMESTAMPTZ,
+    processing_time_ms   BIGINT,
+    last_error           TEXT
+);
+
+CREATE TABLE IF NOT EXISTS assetpulse.bulk_update_row
+(
+    batch_id          UUID NOT NULL REFERENCES assetpulse.bulk_update_batch(batch_id) ON DELETE CASCADE,
+    profile_id        VARCHAR(100) NOT NULL,
+    row_number        BIGINT NOT NULL,
+    match_type        VARCHAR(80) NOT NULL,
+    match_value       TEXT NOT NULL DEFAULT '',
+    new_value         TEXT NOT NULL DEFAULT '',
+    remarks           TEXT NOT NULL DEFAULT '',
+    source_error      TEXT,
+    validation_status VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    validation_error  TEXT,
+    process_status    VARCHAR(20) NOT NULL DEFAULT 'Pending',
+    PRIMARY KEY (batch_id, profile_id, row_number)
+);
+
+ALTER TABLE assetpulse.bulk_update_row
+    ADD COLUMN IF NOT EXISTS source_error TEXT;
+
+CREATE TABLE IF NOT EXISTS assetpulse.bulk_update_change
+(
+    id                       BIGSERIAL PRIMARY KEY,
+    batch_id                 UUID NOT NULL REFERENCES assetpulse.bulk_update_batch(batch_id),
+    profile_id               VARCHAR(100) NOT NULL,
+    row_number               BIGINT NOT NULL,
+    target_connection_kind   VARCHAR(20) NOT NULL,
+    target_schema            VARCHAR(63) NOT NULL,
+    target_table             VARCHAR(63) NOT NULL,
+    target_key_column        VARCHAR(63) NOT NULL,
+    target_key_value_after   TEXT NOT NULL,
+    update_column            VARCHAR(63) NOT NULL,
+    match_value              TEXT NOT NULL,
+    old_value                TEXT NOT NULL,
+    new_value                TEXT NOT NULL,
+    change_status            VARCHAR(20) NOT NULL DEFAULT 'Prepared',
+    changed_at_utc           TIMESTAMPTZ,
+    rolled_back_at_utc       TIMESTAMPTZ,
+    rollback_error           TEXT
+);
+
+CREATE TABLE IF NOT EXISTS assetpulse.bulk_update_audit
+(
+    id             BIGSERIAL PRIMARY KEY,
+    batch_id       UUID NOT NULL REFERENCES assetpulse.bulk_update_batch(batch_id),
+    profile_id     VARCHAR(100) NOT NULL,
+    row_number     BIGINT NOT NULL,
+    update_type_id VARCHAR(80) NOT NULL,
+    file_name      VARCHAR(260) NOT NULL,
+    match_value    TEXT NOT NULL,
+    old_value      TEXT,
+    new_value      TEXT NOT NULL,
+    status         VARCHAR(20) NOT NULL,
+    process_date   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    actor          VARCHAR(200) NOT NULL,
+    remarks        TEXT NOT NULL DEFAULT '',
+    error_message  TEXT
+);
+
 
 
 COMMIT;

@@ -171,7 +171,11 @@ builder.Services.AddAuthorization(opts =>
         "reports:sync",
         "reports:schedule",
         "audit:read",
-        "logs:read"
+        "logs:read",
+        "bulkupdate:read",
+        "bulkupdate:upload",
+        "bulkupdate:execute",
+        "bulkupdate:rollback"
     };
     foreach (var perm in permissions)
     {
@@ -216,6 +220,7 @@ builder.Services.AddScoped<INscUbsRepository, NscUbsRepository>();
 builder.Services.AddScoped<IMeterInventoryRepository, MeterInventoryRepository>();
 builder.Services.AddScoped<IConsumerExceptionRepository, ConsumerExceptionRepository>();
 builder.Services.AddScoped<IConsumerSyncScheduleRepository, ConsumerSyncScheduleRepository>();
+builder.Services.AddScoped<IBulkUpdateRepository, BulkUpdateRepository>();
 builder.Services.AddHttpClient("loki", client =>
     client.Timeout = TimeSpan.FromSeconds(10));
 

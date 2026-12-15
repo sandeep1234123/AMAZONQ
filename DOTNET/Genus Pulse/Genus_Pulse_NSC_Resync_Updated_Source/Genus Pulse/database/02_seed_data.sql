@@ -34,11 +34,100 @@ VALUES
     ('reports:sync', 'reports', 'Execute', 'Push missing consumers to Consumer Portal'),
     ('reports:schedule', 'reports', 'Schedule', 'Configure automatic consumer sync jobs'),
     ('audit:read', 'audit', 'Read', 'View audit events'),
-    ('logs:read', 'logs', 'Read', 'View centralized system logs')
+    ('logs:read', 'logs', 'Read', 'View centralized system logs'),
+    ('bulkupdate:read', 'bulkupdate', 'Read', 'View bulk update types, batches, and reports'),
+    ('bulkupdate:upload', 'bulkupdate', 'Upload', 'Upload and validate bulk update files'),
+    ('bulkupdate:execute', 'bulkupdate', 'Execute', 'Execute approved non-production bulk updates'),
+    ('bulkupdate:rollback', 'bulkupdate', 'Rollback', 'Roll back bulk update batches')
 ON CONFLICT (key) DO UPDATE
 SET menu_key = EXCLUDED.menu_key,
     label = EXCLUDED.label,
     description = EXCLUDED.description;
+
+INSERT INTO assetpulse.bulk_update_type (update_type_id, display_name, description)
+VALUES
+    ('tariff-category', 'Tariff Category Update', 'Update an existing tariff code by consumer or meter number.'),
+    ('kno', 'KNO Update', 'Update the meter installation consumer number and linked Consumer KNO by meter number.'),
+    ('consumer-number', 'Consumer Number Update', 'Update a consumer number by current consumer or meter number.'),
+    ('generic-field', 'Generic Field Update', 'Update fields registered in bulk_update_master by an authorized DBA.')
+ON CONFLICT (update_type_id) DO UPDATE
+SET display_name = EXCLUDED.display_name,
+    description = EXCLUDED.description,
+    is_active = TRUE;
+
+INSERT INTO assetpulse.bulk_update_master
+(
+    update_type_id, match_type, match_label, target_connection_kind,
+    target_schema, target_table, match_column, update_column, target_key_column,
+    validation_rule, allow_multiple_matches,
+    input_match_aliases, input_new_value_aliases, input_remarks_aliases
+)
+VALUES
+(
+    'tariff-category', 'consumer-number', 'Consumer Number', 'MDMS',
+    'public', 'meterinstallation', 'consumno', 'trffctgry', 'mtrno',
+    'ExistingTariffCode', TRUE,
+    ARRAY['consumno', 'consumer number', 'consumer no', 'consumer_number'],
+    ARRAY['correct tariff code', 'tariff code', 'tariff category', 'ubs tariff code', 'new value'],
+    ARRAY['remarks', 'remark', 'comments']
+),
+(
+    'tariff-category', 'meter-number', 'Meter Number', 'MDMS',
+    'public', 'meterinstallation', 'mtrno', 'trffctgry', 'mtrno',
+    'ExistingTariffCode', FALSE,
+    ARRAY['meter', 'meter id', 'meter no', 'meter number', 'mtrno', 'meter_number'],
+    ARRAY['correct tariff code', 'tariff code', 'tariff category', 'ubs tariff code', 'new value'],
+    ARRAY['remarks', 'remark', 'comments']
+),
+(
+    'kno', 'meter-number', 'Meter Number', 'MDMS',
+    'public', 'meterinstallation', 'mtrno', 'consumno', 'mtrno',
+    'UniqueNewValue', FALSE,
+    ARRAY['meter no', 'meter no.', 'meter number', 'meter_number', 'mtrno'],
+    ARRAY['kno', 'new kno', 'wm kno ned to be updated in mm', 'new value'],
+    ARRAY['remarks', 'remark', 'comments']
+),
+(
+    'consumer-number', 'consumer-number', 'Consumer Number', 'MDMS',
+    'public', 'meterinstallation', 'consumno', 'consumno', 'mtrno',
+    'UniqueNewValue', FALSE,
+    ARRAY['consumno', 'consumer number', 'consumer no', 'consumer_number', 'existing value'],
+    ARRAY['new consumer number', 'consumer number new', 'new value'],
+    ARRAY['remarks', 'remark', 'comments']
+),
+(
+    'consumer-number', 'meter-number', 'Meter Number', 'MDMS',
+    'public', 'meterinstallation', 'mtrno', 'consumno', 'mtrno',
+    'UniqueNewValue', FALSE,
+    ARRAY['meter', 'meter id', 'meter no', 'meter no.', 'meter number', 'meter_number', 'mtrno'],
+    ARRAY['new consumer number', 'consumer number', 'new value'],
+    ARRAY['remarks', 'remark', 'comments']
+)
+ON CONFLICT (update_type_id, match_type) DO UPDATE
+SET match_label = EXCLUDED.match_label,
+    target_connection_kind = EXCLUDED.target_connection_kind,
+    target_schema = EXCLUDED.target_schema,
+    target_table = EXCLUDED.target_table,
+    match_column = EXCLUDED.match_column,
+    update_column = EXCLUDED.update_column,
+    target_key_column = EXCLUDED.target_key_column,
+    validation_rule = EXCLUDED.validation_rule,
+    allow_multiple_matches = EXCLUDED.allow_multiple_matches,
+    input_match_aliases = EXCLUDED.input_match_aliases,
+    input_new_value_aliases = EXCLUDED.input_new_value_aliases,
+    input_remarks_aliases = EXCLUDED.input_remarks_aliases,
+    is_active = TRUE;
+
+UPDATE assetpulse.bulk_update_master
+SET secondary_connection_kind = 'Consumer',
+    secondary_schema = 'public',
+    secondary_table = 'consumer',
+    secondary_match_column = 'kno',
+    secondary_update_column = 'kno',
+    secondary_key_column = 'kno',
+    secondary_match_source = 'PrimaryOldValue'
+WHERE update_type_id = 'kno'
+  AND match_type = 'meter-number';
 
 INSERT INTO assetpulse.role_permissions (role_id, permission_id)
 SELECT r.id, p.id

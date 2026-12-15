@@ -7,6 +7,7 @@ import {
   Send,
   PackageCheck,
   FileBarChart,
+  Database,
   Clock,
   ScrollText,
   Terminal
@@ -71,6 +72,15 @@ export const MENU_REGISTRY = [
     end: false,
     section: 'Operations',
     requiredPermission: 'reports:read',
+  },
+  {
+    key: 'bulkupdate',
+    label: 'Bulk Data Update Management',
+    route: '/bulk-update',
+    icon: Database,
+    end: false,
+    section: 'Operations',
+    requiredPermission: 'bulkupdate:read',
   },
   {
     key: 'consumerscheduler',

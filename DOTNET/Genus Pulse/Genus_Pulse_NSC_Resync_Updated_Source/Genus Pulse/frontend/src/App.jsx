@@ -18,6 +18,7 @@ import ConsumerExceptionReportPage from './pages/ConsumerExceptionReportPage'
 import ConsumerSyncSchedulerPage from './pages/ConsumerSyncSchedulerPage'
 import AuditLogPage from './pages/AuditLogPage'
 import SystemLogsPage from './pages/SystemLogsPage'
+import BulkUpdatePage from './pages/BulkUpdatePage'
 
 function getAccentForeground(hex) {
   const channels = hex.match(/[0-9a-f]{2}/gi)?.map(channel => parseInt(channel, 16) / 255)
@@ -100,6 +101,14 @@ export default function App() {
             element={
               <RequirePermission permission="reports:read">
                 <ConsumerExceptionReportPage />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="bulk-update"
+            element={
+              <RequirePermission permission="bulkupdate:read">
+                <BulkUpdatePage />
               </RequirePermission>
             }
           />

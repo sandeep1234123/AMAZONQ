@@ -62,6 +62,24 @@ CREATE INDEX IF NOT EXISTS ix_audit_event_user
 CREATE INDEX IF NOT EXISTS ix_audit_event_module
     ON assetpulse.audit_event (module_name, occurred_at_utc DESC);
 
+CREATE INDEX IF NOT EXISTS ix_bulk_update_batch_uploaded_at
+    ON assetpulse.bulk_update_batch (uploaded_at_utc DESC, batch_id);
+
+CREATE INDEX IF NOT EXISTS ix_bulk_update_batch_status
+    ON assetpulse.bulk_update_batch (status, uploaded_at_utc DESC);
+
+CREATE INDEX IF NOT EXISTS ix_bulk_update_row_profile_status
+    ON assetpulse.bulk_update_row (batch_id, profile_id, validation_status, row_number);
+
+CREATE INDEX IF NOT EXISTS ix_bulk_update_audit_profile_date
+    ON assetpulse.bulk_update_audit (profile_id, process_date DESC, id DESC);
+
+CREATE INDEX IF NOT EXISTS ix_bulk_update_audit_batch_status
+    ON assetpulse.bulk_update_audit (batch_id, status, row_number);
+
+CREATE INDEX IF NOT EXISTS ix_bulk_update_change_rollback
+    ON assetpulse.bulk_update_change (batch_id, profile_id, change_status, id);
+
 CREATE INDEX CONCURRENTLY IF NOT EXISTS ix_meterinstallation_report_consumer_install_type
     ON public.meterinstallation ((LOWER(BTRIM(consumno::text))), (instltype::text))
     WHERE consumno IS NOT NULL

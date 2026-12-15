@@ -135,3 +135,17 @@ export const systemLogsApi = {
   get: params =>
     api.get('/system-logs', { params }).then(r => r.data.data),
 }
+
+export const bulkUpdateApi = {
+  getTypes: () => api.get('/bulk-update/types').then(r => r.data.data),
+  getSeeds: () => api.get('/bulk-update/seeds').then(r => r.data.data),
+  upload: formData => api.post('/bulk-update/upload', formData).then(r => r.data.data),
+  validate: batchId => api.post('/bulk-update/validate', { batchId }).then(r => r.data.data),
+  execute: batchId => api.post('/bulk-update/execute', { batchId }).then(r => r.data.data),
+  status: batchId => api.get(`/bulk-update/status/${batchId}`).then(r => r.data.data),
+  getAudit: params => api.get('/bulk-update/audit', { params }).then(r => r.data.data),
+  template: () => api.get('/bulk-update/template', { responseType: 'blob' }).then(r => r.data),
+  report: (batchId, reportType, format) =>
+    api.get(`/bulk-update/report/${batchId}/${reportType}/${format}`, { responseType: 'blob' }).then(r => r.data),
+  rollback: batchId => api.post('/bulk-update/rollback', { batchId }).then(r => r.data.data),
+}

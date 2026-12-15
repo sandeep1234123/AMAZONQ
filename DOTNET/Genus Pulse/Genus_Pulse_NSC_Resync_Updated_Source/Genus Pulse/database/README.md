@@ -102,3 +102,36 @@ and deletion still need to be enforced by an approved DBA/storage policy.
   reference query for the existing `assetmanagement` database.
 - `dev/benchmark_seed.sql` inserts synthetic meter rows for volume testing.
   Use it only in a disposable database.
+
+## Bulk Data Update Management
+
+The Operations > Bulk Data Update Management feature stores its configuration,
+uploaded rows, before-images, and audit history in the `assetpulse` schema of
+the selected API profile's Default database. Operational records are updated
+in the configured MDMS and, for KNO updates, Consumer databases. Apply the
+schema, seed, and index scripts to the appropriate Default database before
+granting users the `bulkupdate:*` permissions.
+
+The configured mappings in `02_seed_data.sql` enable tariff-category, KNO,
+and consumer-number updates. `generic-field` is a type placeholder and cannot
+be used until a DBA adds an approved mapping to `assetpulse.bulk_update_master`.
+The application accepts only configured identifiers in the `public` schema;
+it never executes SQL supplied by a workbook or configuration row.
+
+Uploads are limited to 300,000 data rows and a 100 MB request body. Larger
+workbooks must be split before upload. Select All Seeds to validate and process
+the rows independently against each selected seed. Missing rows are reported;
+automatic creation/seeding is intentionally disabled. KNO updates span the
+MDMS and Consumer databases using separate transactions and compensating
+updates, so any `PartialFailure` requires manual review and blocks rollback.
+Rollback is conditional: it restores only records whose current value still
+matches the value written by the batch. Conflicts are retained in the audit
+record and can be retried after review.
+
+The execution endpoint currently processes batches synchronously in the API
+request. Before production rollout at the maximum volume, validate request and
+proxy timeouts, database capacity, transaction behavior, and measured
+throughput in a representative non-production environment. Do not apply these
+scripts or execute production updates without the deployment/DBA approval
+process. See [Bulk Data Update Management design](../docs/bulk-data-update-management.md)
+for the API, data model, flow, controls, rollout plan, and known limitations.

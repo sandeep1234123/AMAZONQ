@@ -1,0 +1,88 @@
+@baseUrl = http://localhost:5052
+@token = replace-with-a-development-bearer-token
+@batchId = replace-with-a-batch-id-from-upload
+@targetProfileId = replace-with-a-configured-profile-id
+
+### List configured update types
+GET {{baseUrl}}/api/bulk-update/types
+Authorization: Bearer {{token}}
+
+### List configured seed profiles
+GET {{baseUrl}}/api/bulk-update/seeds
+Authorization: Bearer {{token}}
+
+### Download XLSX template
+GET {{baseUrl}}/api/bulk-update/template
+Authorization: Bearer {{token}}
+
+### Upload a sample CSV
+POST {{baseUrl}}/api/bulk-update/upload
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=bulkupdate
+
+--bulkupdate
+Content-Disposition: form-data; name="file"; filename="bulk-update-sample.csv"
+Content-Type: text/csv
+
+Match Type,Existing Value,New Value,Remarks
+Meter Number,MT12345,NEW_VALUE,Sample only
+--bulkupdate
+Content-Disposition: form-data; name="updateTypeId"
+
+tariff-category
+--bulkupdate
+Content-Disposition: form-data; name="matchType"
+
+meter-number
+--bulkupdate
+Content-Disposition: form-data; name="targetProfileIds"
+
+{{targetProfileId}}
+--bulkupdate
+Content-Disposition: form-data; name="batchSize"
+
+1000
+--bulkupdate--
+
+### Validate an uploaded batch
+POST {{baseUrl}}/api/bulk-update/validate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "batchId": "{{batchId}}"
+}
+
+### Get batch status
+GET {{baseUrl}}/api/bulk-update/status/{{batchId}}
+Authorization: Bearer {{token}}
+
+### Execute only after reviewing successful validation results and approvals
+POST {{baseUrl}}/api/bulk-update/execute
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "batchId": "{{batchId}}"
+}
+
+### Search batch audit
+GET {{baseUrl}}/api/bulk-update/audit?batchId={{batchId}}&page=1&pageSize=50
+Authorization: Bearer {{token}}
+
+### Export execution report as CSV
+GET {{baseUrl}}/api/bulk-update/report/{{batchId}}/execution/csv
+Authorization: Bearer {{token}}
+
+### Export failed rows as XLSX
+GET {{baseUrl}}/api/bulk-update/report/{{batchId}}/failures/xlsx
+Authorization: Bearer {{token}}
+
+### Roll back successful rows only after review; current values must still match
+POST {{baseUrl}}/api/bulk-update/rollback
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "batchId": "{{batchId}}"
+}
