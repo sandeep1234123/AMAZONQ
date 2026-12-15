@@ -298,7 +298,7 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
                             NULLIF(LOWER(BTRIM(mi.mtrno::text)), '') AS ""MeterNo"",
                             NULLIF(BTRIM(mi.consumername), '') AS ""ConsumerName"",
                             NULL::text AS ""Email"",
-                            NULL::text AS ""MobileNumber"",
+                            mi.extension::jsonb ->> 'mobile'::text AS ""MobileNumber"",
                             NULLIF(BTRIM(mi.instladds), '') AS ""Address"",
                             NULL::text AS ""PinCode"",
                             3 AS source_priority
