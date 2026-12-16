@@ -12,14 +12,54 @@ import { consumerExceptionReportApi } from '../api/client'
 import { useAuthStore } from '../store/authStore'
 import DatabaseLoading from '../components/DatabaseLoading'
 
+const createSelection = (all = false) => ({
+  all,
+  ids: new Set(),
+  excluded: new Set()
+})
+
+const getSelectionCount = (selection, rowCount) =>
+  selection.all ? rowCount - selection.excluded.size : selection.ids.size
+
+const isSelected = (selection, consumerNumber) =>
+  selection.all
+    ? !selection.excluded.has(consumerNumber)
+    : selection.ids.has(consumerNumber)
+
+const toggleSelectionItem = (selection, consumerNumber) => {
+  const ids = new Set(selection.ids)
+  const excluded = new Set(selection.excluded)
+  const target = selection.all ? excluded : ids
+
+  if (target.has(consumerNumber))
+    target.delete(consumerNumber)
+  else
+    target.add(consumerNumber)
+
+  return { ...selection, ids, excluded }
+}
+
+const toggleSelectionAll = (selection, rowCount) => {
+  const allSelected =
+    rowCount > 0 && getSelectionCount(selection, rowCount) === rowCount
+  return createSelection(rowCount > 0 && !allSelected)
+}
+
+const getSelectedNumbers = (selection, rows) =>
+  selection.all
+    ? rows
+      .filter(row => !selection.excluded.has(row.consumerNumber))
+      .map(row => row.consumerNumber)
+    : [...selection.ids]
+
 export default function ConsumerExceptionReportPage() {
   const { hasPermission } = useAuthStore()
   const [report, setReport] = useState(null)
   const [loading, setLoading] = useState(true)
   const [syncing, setSyncing] = useState(false)
   const [exporting, setExporting] = useState('')
-  const [selected, setSelected] = useState([])
-  const [selectedMobiles, setSelectedMobiles] = useState([])
+  const [selected, setSelected] = useState(() => createSelection())
+  const [selectedMobiles, setSelectedMobiles] = useState(() => createSelection(true))
   const [page, setPage] = useState(1)
   const [mobilePage, setMobilePage] = useState(1)
   const [pageSize, setPageSize] = useState(50)
@@ -39,8 +79,8 @@ export default function ConsumerExceptionReportPage() {
     try {
       const result = await consumerExceptionReportApi.getReport()
       setReport(result)
-      setSelected([])
-      setSelectedMobiles([])
+      setSelected(createSelection())
+      setSelectedMobiles(createSelection(true))
       setPage(1)
       setMobilePage(1)
     } catch (e) {
@@ -68,43 +108,39 @@ export default function ConsumerExceptionReportPage() {
     (mobilePage - 1) * pageSize,
     mobilePage * pageSize
   )
-  const allSelected =
-    missing.length > 0 &&
-    missing.every(row => selected.includes(row.consumerNumber))
+  const selectedCount = getSelectionCount(selected, missing.length)
+  const selectedMobileCount = getSelectionCount(
+    selectedMobiles,
+    missingMobiles.length
+  )
+  const allSelected = missing.length > 0 && selectedCount === missing.length
   const allMobilesSelected =
-    missingMobiles.length > 0 &&
-    missingMobiles.every(row => selectedMobiles.includes(row.consumerNumber))
+    missingMobiles.length > 0 && selectedMobileCount === missingMobiles.length
 
   const toggle = consumerNumber => {
-    setSelected(old =>
-      old.includes(consumerNumber)
-        ? old.filter(number => number !== consumerNumber)
-        : [...old, consumerNumber]
-    )
+    setSelected(current => toggleSelectionItem(current, consumerNumber))
   }
 
   const toggleAll = () => {
-    setSelected(allSelected ? [] : missing.map(row => row.consumerNumber))
+    setSelected(current => toggleSelectionAll(current, missing.length))
   }
 
   const toggleMobile = consumerNumber => {
-    setSelectedMobiles(old =>
-      old.includes(consumerNumber)
-        ? old.filter(number => number !== consumerNumber)
-        : [...old, consumerNumber]
+    setSelectedMobiles(current =>
+      toggleSelectionItem(current, consumerNumber)
     )
   }
 
   const toggleAllMobiles = () => {
-    setSelectedMobiles(
-      allMobilesSelected ? [] : missingMobiles.map(row => row.consumerNumber)
+    setSelectedMobiles(current =>
+      toggleSelectionAll(current, missingMobiles.length)
     )
   }
 
   const sync = async () => {
-    if (!selected.length || !canSync) return
+    if (!selectedCount || !canSync) return
 
-    const consumerNumbers = [...selected]
+    const consumerNumbers = getSelectedNumbers(selected, missing)
     if (!window.confirm(
       `Add ${consumerNumbers.length} missing consumer(s) to consumermanagement database?`
     )) return
@@ -172,9 +208,9 @@ export default function ConsumerExceptionReportPage() {
   }
 
   const syncMobiles = async () => {
-    if (!selectedMobiles.length || !canSync) return
+    if (!selectedMobileCount || !canSync) return
 
-    const consumerNumbers = [...selectedMobiles]
+    const consumerNumbers = getSelectedNumbers(selectedMobiles, missingMobiles)
     if (!window.confirm(
       `Update mobile numbers and fill blank name/address fields for ${consumerNumbers.length} Consumer Portal record(s) from Consumer Master?`
     )) return
@@ -535,9 +571,7 @@ export default function ConsumerExceptionReportPage() {
                 {missing.length > 0 && (
                   <button
                     disabled={syncing || mobileSyncing}
-                    onClick={() => setSelected(
-                      allSelected ? [] : missing.map(row => row.consumerNumber)
-                    )}
+                    onClick={toggleAll}
                     className="text-xs font-semibold text-gray-600 hover:text-gray-900"
                   >
                     {allSelected ? 'Deselect all' : `Select all (${missing.length})`}
@@ -545,19 +579,19 @@ export default function ConsumerExceptionReportPage() {
                 )}
                 <button
                   onClick={sync}
-                  disabled={!selected.length || syncing || mobileSyncing || !canSync}
+                  disabled={!selectedCount || syncing || mobileSyncing || !canSync}
                   className="btn-primary"
                   style={{
                     background: 'var(--app-accent)',
                     color: 'var(--app-accent-foreground)',
-                    opacity: !selected.length || syncing || mobileSyncing || !canSync ? 0.55 : 1
+                    opacity: !selectedCount || syncing || mobileSyncing || !canSync ? 0.55 : 1
                   }}
                 >
                   {syncing
                     ? <RefreshCw size={14} className="animate-spin" />
                     : <UploadCloud size={14} />}
                   {canSync
-                    ? `Push Selected (${selected.length})`
+                    ? `Push Selected (${selectedCount})`
                     : 'Push Permission Required'}
                 </button>
               </div>
@@ -592,7 +626,7 @@ export default function ConsumerExceptionReportPage() {
                       <td className="px-4 py-3 consumer-report-select-column">
                         <input
                           type="checkbox"
-                          checked={selected.includes(row.consumerNumber)}
+                          checked={isSelected(selected, row.consumerNumber)}
                           disabled={syncing || mobileSyncing}
                           onChange={() => toggle(row.consumerNumber)}
                           aria-label={`Select consumer ${row.consumerNumber}`}
@@ -692,19 +726,19 @@ export default function ConsumerExceptionReportPage() {
                 )}
                 <button
                   onClick={syncMobiles}
-                  disabled={!selectedMobiles.length || syncing || mobileSyncing || !canSync}
+                  disabled={!selectedMobileCount || syncing || mobileSyncing || !canSync}
                   className="btn-primary"
                   style={{
                     background: 'var(--app-accent)',
                     color: 'var(--app-accent-foreground)',
-                    opacity: !selectedMobiles.length || syncing || mobileSyncing || !canSync ? 0.55 : 1
+                    opacity: !selectedMobileCount || syncing || mobileSyncing || !canSync ? 0.55 : 1
                   }}
                 >
                   {mobileSyncing
                     ? <RefreshCw size={14} className="animate-spin" />
                     : <UploadCloud size={14} />}
                   {canSync
-                    ? `Re-push Selected (${selectedMobiles.length})`
+                    ? `Re-push Selected (${selectedMobileCount})`
                     : 'Push Permission Required'}
                 </button>
               </div>
@@ -739,7 +773,7 @@ export default function ConsumerExceptionReportPage() {
                       <td className="px-4 py-3 consumer-report-select-column">
                         <input
                           type="checkbox"
-                          checked={selectedMobiles.includes(row.consumerNumber)}
+                          checked={isSelected(selectedMobiles, row.consumerNumber)}
                           disabled={syncing || mobileSyncing}
                           onChange={() => toggleMobile(row.consumerNumber)}
                           aria-label={`Select consumer ${row.consumerNumber} for mobile re-push`}

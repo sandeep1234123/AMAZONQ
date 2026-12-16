@@ -81,12 +81,18 @@ describe('consumer exception report list', () => {
   it('paginates the missing list and reports progress while pushing batches', async () => {
     await act(async () => root.render(createElement(ConsumerExceptionReportPage)))
     expect(host.querySelectorAll('#consumer-exception-list tr')).toHaveLength(50)
+    expect(host.querySelectorAll('#consumer-exception-list input[type="checkbox"]:checked'))
+      .toHaveLength(0)
+    expect([...host.querySelectorAll('button')]
+      .some(button => button.textContent.includes('Push Selected (0)'))).toBe(true)
 
     await act(async () => {
       host.querySelector('thead input[type="checkbox"]').click()
     })
     expect(host.querySelectorAll('#consumer-exception-list input[type="checkbox"]:checked'))
       .toHaveLength(50)
+    expect([...host.querySelectorAll('button')]
+      .some(button => button.textContent.includes('Push Selected (51)'))).toBe(true)
 
     await act(async () => {
       [...host.querySelectorAll('button')]
@@ -122,12 +128,20 @@ describe('consumer exception report list', () => {
     const mobileCountCard = [...host.querySelectorAll('.card')]
       .find(card => card.textContent.includes('Missing Mobile No. at Consumer Portal'))
     expect(mobileCountCard?.textContent).toContain('1')
+    const mobileRowCheckbox = host.querySelector(
+      'input[aria-label="Select consumer portal-001 for mobile re-push"]'
+    )
+    expect(mobileRowCheckbox.checked).toBe(true)
+
+    await act(async () => {
+      mobileRowCheckbox.click()
+    })
+    expect([...host.querySelectorAll('button')]
+      .some(button => button.textContent.includes('Re-push Selected (0)'))).toBe(true)
 
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     await act(async () => {
-      host.querySelector(
-        'input[aria-label="Select consumer portal-001 for mobile re-push"]'
-      ).click()
+      mobileRowCheckbox.click()
     })
 
     await act(async () => {

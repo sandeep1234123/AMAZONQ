@@ -10,7 +10,7 @@ Drafts only; personalize and verify before sending. These are factual summaries,
 
 Hi Durga Rathore,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 18 assigned tickets in the Done category and 94.7 hours logged on your assigned tickets. Recent completed items include: L3-1397 — [SRINR-10882] Feeder data unavailable in Feeder to DT reports; L3-996 — Issue In Bulk ODR Screen- CSPDCL PKG-1; L3-1464 — [SRINR-10966] Meters/Account No, not showing in MDM. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 31 assigned tickets in the Done category and 88.7 hours logged on your assigned tickets. Recent completed items include: L3-533 — [SRB-224] MDM Enhancement | RMS-Initiated Disconnection Commands; L3-1667 — [SRINR-11248] Delay/Failure in Auto-RC command creation after Payment received; L3-1585 — [SRINR-11134] Non Comm data showing incorrect in Excel sheet. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -25,14 +25,14 @@ Hi Durga Rathore,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-488 — [SRB-211] Billing Data Report Without MF for HT/LT Meters (QA Done, age 70 days)
-- L3-405 — RC/DC integration improvement for UPPCL - RMS (QA Done, age 57 days)
-- L3-406 — RabbitMQ durable exchanges (Under QA Validation, age 57 days)
-- L3-457 — RC/DC Controller UI Control On MDM (QA Done, age 55 days)
-- L3-456 — RC/DC Controller (QA Done, age 55 days)
-- L3-533 — [SRB-224] MDM Enhancement | RMS-Initiated Disconnection Commands (Ready for QA, age 52 days)
-- L3-914 — TN-96,97 SAT Test Case Alarm not being received on time (QA Done, age 33 days)
-- L3-1001 — [SRB-241] Enablement of Meter inspection feature in MDM (QA Done, age 29 days)
+- L3-488 — [SRB-211] Billing Data Report Without MF for HT/LT Meters (QA Done, age 71 days)
+- L3-405 — RC/DC integration improvement for UPPCL - RMS (QA Done, age 58 days)
+- L3-406 — RabbitMQ durable exchanges (Under QA Validation, age 58 days)
+- L3-457 — RC/DC Controller UI Control On MDM (QA Done, age 56 days)
+- L3-456 — RC/DC Controller (QA Done, age 56 days)
+- L3-914 — TN-96,97 SAT Test Case Alarm not being received on time (QA Done, age 34 days)
+- L3-1001 — [SRB-241] Enablement of Meter inspection feature in MDM (QA Done, age 30 days)
+- L3-1120 — UPCL-AMR CMD logics Need to check (Ready for QA, age 26 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -49,7 +49,7 @@ Regards,
 
 Hi Nipun Agarwal,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 172 assigned tickets in the Done category and 96.8 hours logged on your assigned tickets. Recent completed items include: L3-1304 — [SRINR-10740] WFM Installation Report Count Mismatch for LTCT & HTCT; L3-854 — [SRINR-10138] Auto Complaint Creation Failure in WFM for Failed Reconnection Commands; L3-1670 — [SRINR-11258] Unable to Complete MI Due to Load Change Request Error for TN-32. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 174 assigned tickets in the Done category and 99.3 hours logged on your assigned tickets. Recent completed items include: L3-1708 — Meter Master Data Required for the GPRS Meters; L3-1701 — [SRINR-11276]  Delete load change request; L3-1640 — Delete Meters factory file from WFM. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -64,14 +64,14 @@ Hi Nipun Agarwal,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-668 — [SRINR-9781] the KESCO Enerlytics  operation dashboard shows absurd number for L3 pendency (Resolution In Progress, age 50 days)
-- L3-1230 — [SRINR-10641] TN-59_DT L1 Completed but Data Not Reflecting in L2 on AEN and ARO IDs (To do, age 20 days)
-- L3-1242 — [SRINR-10660] TN-32 || 19208260 || Issue in WFM Portal – NON-COM Meters Not Showing in O&M Acti (New, age 19 days)
-- L3-1270 — [SRINR-10695] TN-34 Data Migration Issue: Old Inactive Hierarchy Updated and Used for Meter Ins (To do, age 19 days)
-- L3-1282 — [SRINR-10705] Request to delete the incorrect Three-Phase MI record to proceed with Single-Phas (To do, age 18 days)
-- L3-1284 — [SRINR-10712] SWAP ISSUES TN-32 (To do, age 18 days)
-- L3-1300 — [SRINR-10736] CSPDCL || SMS Notification API Failure for WC Meter Replacement (Pending, age 18 days)
-- L3-1418 — [SRINR-10905] [SRINR-10899] TN-59 NSC Cases – Meters Not Syncing on MDM Despite Successful Payl (Resolution In Progress, age 12 days)
+- L3-668 — [SRINR-9781] the KESCO Enerlytics  operation dashboard shows absurd number for L3 pendency (Resolution In Progress, age 51 days)
+- L3-1230 — [SRINR-10641] TN-59_DT L1 Completed but Data Not Reflecting in L2 on AEN and ARO IDs (Resolution In Progress, age 21 days)
+- L3-1242 — [SRINR-10660] TN-32 || 19208260 || Issue in WFM Portal – NON-COM Meters Not Showing in O&M Acti (New, age 20 days)
+- L3-1270 — [SRINR-10695] TN-34 Data Migration Issue: Old Inactive Hierarchy Updated and Used for Meter Ins (To do, age 20 days)
+- L3-1282 — [SRINR-10705] Request to delete the incorrect Three-Phase MI record to proceed with Single-Phas (To do, age 19 days)
+- L3-1284 — [SRINR-10712] SWAP ISSUES TN-32 (To do, age 19 days)
+- L3-1300 — [SRINR-10736] CSPDCL || SMS Notification API Failure for WC Meter Replacement (Pending, age 19 days)
+- L3-1418 — [SRINR-10905] [SRINR-10899] TN-59 NSC Cases – Meters Not Syncing on MDM Despite Successful Payl (Resolution In Progress, age 13 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -88,7 +88,7 @@ Regards,
 
 Hi Ajnesh Kumar,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 132 assigned tickets in the Done category and 422.3 hours logged on your assigned tickets. Recent completed items include: L3-1565 — [SRINR-11087] Delete MI from WFM; L3-1669 — [SRINR-11257] Incorrect Transaction Range Deletion – UPCL WFM Server; L3-1027 — Stock count issue - PUVVNL. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 134 assigned tickets in the Done category and 428.3 hours logged on your assigned tickets. Recent completed items include: L3-1306 — [SRINR-10597] Inventory stuck Meter in Pkg-1; L3-1690 — [SRINR-11263] TN-59 Wrong MI Delete from WFM; L3-1565 — [SRINR-11087] Delete MI from WFM. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -103,169 +103,14 @@ Hi Ajnesh Kumar,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1306 — [SRINR-10597] Inventory stuck Meter in Pkg-1 (To do, age 21 days)
-- L3-1576 — [SRINR-11077] TN-59 Meter Not Reflecting as Installed in Meter Life Cycle Report (To do, age 7 days)
-- L3-1570 — [SRINR-11106] Meters Showing Installed Status but Not Available in WFM (To do, age 6 days)
-- L3-1563 — [SRINR-11100] Unable to transfer seal in WFM (To do, age 6 days)
-- L3-1561 — [SRINR-11086] Duplicate Serial Numbers Showing in Old Material Stock- Jodhpur & Sirohi Warehous (To do, age 6 days)
-- L3-1556 — [SRINR-11083] Duplicate Serial Numbers Showing in Old Material Stock-Barmer Warehouse (To do, age 6 days)
-- L3-1592 — [SRINR-11138] Duplicate Serial Numbers Showing In Old Material Stock-Jalore & Balotra TN-34 War (To do, age 5 days)
-- L3-1635 — [SRINR-11211] Issue in Material Return Against Installer ID-Serial Number Showing Despite Zero  (To do, age 4 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Deepak Patidar
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Deepak Patidar,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 161 assigned tickets in the Done category and 108.3 hours logged on your assigned tickets. Recent completed items include: L3-1618 — Please update the Account_ID; L3-1619 — [SRINR-11178] [Operational Issue] Request to delete NSC application ids from MDM; L3-1628 — [SRINR-11200] Swapped case delete from MDM. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Deepak Patidar
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Deepak Patidar,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1568 — [SRINR-11108] Push MDM Log to UBS – NSC Application No. 320313023308 and 320313023296 for TN-32 (Resolution In Progress, age 6 days)
-- L3-1584 — [SRINR-11130] MCO not share (Resolution In Progress, age 6 days)
-- L3-1609 — [SRINR-11165] MDM Payload Showing Validation Failure After Successful Meter Swapping in WFM (To do, age 5 days)
-- L3-1668 — [SRINR-11232] INSTEAD ON K.NO, APPLICATION NO. FETCHED ON MDM NSC CASES (Resolution In Progress, age 4 days)
-- L3-1665 — [SRINR-11224] Update Consumer Number  and account number in MDM (To do, age 4 days)
-- L3-1627 — [SRINR-11198] Not a valid combination of meter & consumer (Resolution In Progress, age 4 days)
-- L3-1652 — [SRINR-11212] [Defect] Same meter id mapped with 2 Knos in MDM (Pending, age 4 days)
-- L3-1682 — [SRINR-11281] TN-34 - 6,053 Consumers Pending in MDM Despite UBS Success responce (To do, age 1 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — ASHISH BHAGASRA
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi ASHISH BHAGASRA,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 12 assigned tickets in the Done category and 8.2 hours logged on your assigned tickets. Recent completed items include: L3-1328 — UPPCL : RC latency Data analysis; L3-1143 — Meters Not Available In TC1 Report; L3-1141 — [SRINR-10519] RC Command Not Triggered by RMS Despite Successful DC and Positive Rech. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — ASHISH BHAGASRA
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi ASHISH BHAGASRA,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1650 — [SRINR-11166] Communication Mode Mismatch Between MDM and HES for 1,114 Smart Meters (GPRS vs.  (Resolution In Progress, age 5 days)
-- L3-1642 — [OI-3120] [SRINR-11209] TOD Consumption Mismatch Due to Rounding of AMR Payload Readings (To do, age 4 days)
-- L3-1651 — Blank Data in Export File – Contractor Material Summary Status Dashboard (To do, age 4 days)
-- L3-1638 — [SRINR-11208] Dec 2026 Feeder Billing data is not being downloaded (New, age 4 days)
-- L3-1656 — Requirement of  Net Metering Mode Status Report in HES (New, age 3 days)
-- L3-1655 — [SRINR-11235] Unable to download HES report"Power events by dates". (To do, age 3 days)
-- L3-1672 — [SRINR-11237] HES meter communication gap (Resolution In Progress, age 3 days)
-- L3-1679 — [SRINR-11266] TN 32,34 || SLA By Meters || Daily Energy (November) (Reopened, age 1 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Utpal Kumar
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Utpal Kumar,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 5 assigned tickets in the Done category and 26.0 hours logged on your assigned tickets. Recent completed items include: L3-1534 — UPPCL: JIO SFTP Integration API Deployment on Puvvnl Tnd; L3-870 — [SRINR-10161] Meter Alarms Are Not Reaching HES and MDM on Time; L3-624 — [SRINR-9795]  Unable to Download Total Non-Communication Data from MDM Dashboard – PK. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Utpal Kumar
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Utpal Kumar,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1128 — Development of Dynamic Simplified Dashboard with Report Redirection and Scheduled Data Refresh (Under QA Validation, age 24 days)
-- L3-1213 — [SRINR-10579] JDVVNL RTC drift report TN-32,33,34 (Fix in Progress, age 21 days)
-- L3-1276 — Simplified Dashboard||Addition of Dependency column (Dev In Progress, age 18 days)
-- L3-1518 — [SRINR-11021] Incorrect Voltage Values Across All Feeder Meters (Resolution In Progress, age 8 days)
-- L3-1625 — Alarm Displaying Multiple Times on MDM UI – AVVNL 60 (Fix in Progress, age 4 days)
-- L3-1643 — [SRINR-11222] Urgent fix:  MDM TN 95, 96 & 97 | Simplified Dashboard | Historical Non-Communica (Fix in Progress, age 4 days)
-- L3-1687 — [SRINR-11279] DC Command Successful in MDM, but Response Not Sent to Utility (Fix in Progress, age 1 days)
-- L3-1677 — [SRINR-11268] TN 32,34 || SLA By Meters || Daily Energy (November) (New, age 1 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Sharv Ranjan
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Sharv Ranjan,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 93 assigned tickets in the Done category and 25.6 hours logged on your assigned tickets. Recent completed items include: L3-1654 — [SRINR-11233] Delete ticket from WFM; L3-1494 — [SRINR-11001] [Operational Issue] Request to update the WFM code with Installer name ; L3-1555 — [SRINR-11098] Delete NSC Application from MDM & WFM. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Sharv Ranjan
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Sharv Ranjan,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1217 — [SRINR-10616] Discrepancy in DT Meter Number and Module Number Scanning (Resolution In Progress, age 20 days)
-- L3-1210 — [SRINR-10627] MDM and WFM Ticket syncing issue.TN-34 (Resolution In Progress, age 20 days)
-- L3-1247 — [SRINR-10663] Update HTCT KNO available on UBS to MDM and WFM for NSC cases (To do, age 19 days)
-- L3-1280 — [SRINR-10648] TN-97{Unable to complete L1/L2 activities in WFM} (To do, age 19 days)
-- L3-1288 — [SRINR-10708] TN-34 WC O&M Activity Report: Hierarchy Details Not Reflecting from Master & Inst (To do, age 18 days)
-- L3-1384 — [SRINR-10837] TN33 NSC Master Sync Exception Data Report Not Working (Resolution In Progress, age 13 days)
-- L3-1515 — [SRINR-11023] TN-59 Unable to Edit and Repush NSC Application – WFM WC Installation (To do, age 8 days)
+- L3-1576 — [SRINR-11077] TN-59 Meter Not Reflecting as Installed in Meter Life Cycle Report (To do, age 8 days)
+- L3-1570 — [SRINR-11106] Meters Showing Installed Status but Not Available in WFM (To do, age 7 days)
+- L3-1561 — [SRINR-11086] Duplicate Serial Numbers Showing in Old Material Stock- Jodhpur & Sirohi Warehous (To do, age 7 days)
+- L3-1563 — [SRINR-11100] Unable to transfer seal in WFM (To do, age 7 days)
+- L3-1556 — [SRINR-11083] Duplicate Serial Numbers Showing in Old Material Stock-Barmer Warehouse (To do, age 7 days)
+- L3-1592 — [SRINR-11138] Duplicate Serial Numbers Showing In Old Material Stock-Jalore & Balotra TN-34 War (To do, age 6 days)
+- L3-1648 — [SRINR-11217] Delete partial MI (To do, age 5 days)
+- L3-1636 — [SRINR-11210] Negative stock Showing In Installer ID-Alwar Warehouse (To do, age 5 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -282,7 +127,7 @@ Regards,
 
 Hi Ankit Vaishnav,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 57 assigned tickets in the Done category and 22.1 hours logged on your assigned tickets. Recent completed items include: L3-1637 — [SRINR-11169] Unable to Show Read Record in Samarth Reports; L3-1579 — [SRINR-11008] Meter GE9500267 non-communicating since 23/08/2026 (Err 00, RSSI 28, SI; L3-1601 — [SRINR-11157] HES ID BLOCKED. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 56 assigned tickets in the Done category and 22.1 hours logged on your assigned tickets. Recent completed items include: L3-1637 — [SRINR-11169] Unable to Show Read Record in Samarth Reports; L3-1577 — [SRINR-11122] FOTA Update -while updating FOTA showing pending  from HES side.; L3-1601 — [SRINR-11157] HES ID BLOCKED. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -297,13 +142,14 @@ Hi Ankit Vaishnav,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1167 — [SRINR-10554] Meter Inventory Gap Across WFM, HES & MDMS (Resolution In Progress, age 22 days)
-- L3-1346 — [SRINR-10702] Not-Registered GPRS Meters (Resolution In Progress, age 18 days)
-- L3-1532 — [SRINR-11030] Meters Stuck in VEE-Daily to Billing missmatch but Billing history of 1-12-2026 i (Fix in Progress, age 8 days)
-- L3-1615 — [SRINR-11103] T&D HES to MDMS Data Sync & Dashboard Communication Count Issue – Meter 1201875 (Resolution In Progress, age 6 days)
-- L3-1614 — GJP30: Discrepancy in Billing and Daily Profile Data (Resolution In Progress, age 5 days)
-- L3-1649 — Sync data into HES from Meter_data (To do, age 4 days)
-- L3-1689 — [SRINR-11289] Delay in Feeder DP Data Availability- NBPDCL(GNB04) (To do, age 1 days)
+- L3-1167 — [SRINR-10554] Meter Inventory Gap Across WFM, HES & MDMS (Resolution In Progress, age 23 days)
+- L3-1346 — [SRINR-10702] Not-Registered GPRS Meters (Resolution In Progress, age 19 days)
+- L3-1532 — [SRINR-11030] Meters Stuck in VEE-Daily to Billing missmatch but Billing history of 1-12-2026 i (Fix in Progress, age 9 days)
+- L3-1615 — [SRINR-11103] T&D HES to MDMS Data Sync & Dashboard Communication Count Issue – Meter 1201875 (Resolution In Progress, age 7 days)
+- L3-1650 — [SRINR-11166] Communication Mode Mismatch Between MDM and HES for 1,114 Smart Meters (GPRS vs.  (Resolution In Progress, age 6 days)
+- L3-1614 — GJP30: Discrepancy in Billing and Daily Profile Data (Resolution In Progress, age 6 days)
+- L3-1649 — Sync data into HES from Meter_data (To do, age 5 days)
+- L3-1672 — [SRINR-11237] HES meter communication gap (Resolution In Progress, age 4 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -312,71 +158,37 @@ Regards,
 
 ---
 
-## Appreciation draft — ayush.sharma
+## Appreciation draft — Sharv Ranjan
 
 **To:** [add verified email from directory]
 
 **Subject:** Thank you for your Jira contributions
 
-Hi ayush.sharma,
+Hi Sharv Ranjan,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 1 assigned tickets in the Done category and 2.2 hours logged on your assigned tickets. Recent completed items include: L3-10 — TN-59 LOAD TICKET DELETE FRM MDM SEVA. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 97 assigned tickets in the Done category and 25.6 hours logged on your assigned tickets. Recent completed items include: L3-1288 — [SRINR-10708] TN-34 WC O&M Activity Report: Hierarchy Details Not Reflecting from Mas; L3-1210 — [SRINR-10627] MDM and WFM Ticket syncing issue.TN-34; L3-1280 — [SRINR-10648] TN-97{Unable to complete L1/L2 activities in WFM}. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
 
-## Action follow-up draft — ayush.sharma
+## Action follow-up draft — Sharv Ranjan
 
 **To:** [add verified email from directory]
 
 **Subject:** Follow-up on open Jira items
 
-Hi ayush.sharma,
+Hi Sharv Ranjan,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1338 — [SRINR-10793] Hierarchy mapping and consumer identifier column mismatch in Revenue Protection B (Fix in Progress, age 14 days)
-- L3-1420 — [SRINR-10864] Meter Alarms Are Not Reaching  MDM on Time (Fix in Progress, age 13 days)
-- L3-1514 — [SRINR-11020] KESCo - Load at Zero/Low Potential report showing 0 count in EnerlytiX Module (New, age 8 days)
-- L3-1519 — [SRINR-11036] Event Wise Report Not Working for Feeder Meter (To do, age 8 days)
-- L3-1626 — [SRINR-11199] 1912 change in API - integration testing with CCC-UPPCL (To do, age 4 days)
-- L3-1673 — [SRINR-11265] JVVNL TN-97: LS and DP data for the month of October are not available in MDM. (New, age 1 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Yogesh Suman Intime
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Yogesh Suman Intime,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 43 assigned tickets in the Done category and 125.8 hours logged on your assigned tickets. Recent completed items include: L3-1685 — DT Master Report not working; L3-1684 — [SRINR-11282] [Defect] Http Failure in EAA Reports; L3-1641 — [OI-3115] DVVNL & KESCO|| Data Mismatch in Energy Audit Reports & Exclusion process. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Yogesh Suman Intime
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Yogesh Suman Intime,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1401 — EAA - HVC Load Survey Summary Job Long Running (Resolution In Progress, age 12 days)
-- L3-1447 — [SRINR-10937] Feeder to Consumer Loss Data Report Not Working in Energy Audit in enerlytiX Modu (Fix in Progress, age 11 days)
-- L3-1506 — Enhancement: HT Meter Instant Read Data Report in EAA HVC Main Report (Dev In Progress, age 8 days)
-- L3-1683 — [SRINR-11283] No Data Found in EAA Module reports (New, age 1 days)
-- L3-1688 — [SRINR-11286] Incorrect Unit in the EAA Module Report (To do, age 1 days)
+- L3-1217 — [SRINR-10616] Discrepancy in DT Meter Number and Module Number Scanning (Resolution In Progress, age 21 days)
+- L3-1247 — [SRINR-10663] Update HTCT KNO available on UBS to MDM and WFM for NSC cases (To do, age 20 days)
+- L3-1384 — [SRINR-10837] TN33 NSC Master Sync Exception Data Report Not Working (Resolution In Progress, age 14 days)
+- L3-1515 — [SRINR-11023] TN-59 Unable to Edit and Repush NSC Application – WFM WC Installation (To do, age 9 days)
+- L3-1660 — [SRINR-11245] Need to delete  NSC Application From WFM TN-34 (To do, age 4 days)
+- L3-1720 — [SRINR-11278] TN-59 Issue came for Meter replacement against Solar Ticket with Load Extension (To do, age 2 days)
+- L3-1712 — [SRINR-11302] TN-59 Request to Delete Existing Ticket in WFM (Resolution In Progress, age 1 days)
+- L3-1724 — [SRINR-11308] Installation is not allowed due to Load Change request (To do, age 1 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -393,7 +205,7 @@ Regards,
 
 Hi rohan.hardeniya,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 120 assigned tickets in the Done category and 99.6 hours logged on your assigned tickets. Recent completed items include: L3-1671 — [SRINR-11249] Meter delete required from MDM; L3-1409 — [SRINR-10891] MCO RESYNC REQUIRED; L3-1415 — [OI-3057] [SRINR-10900] Meter deletion required from MDM. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 122 assigned tickets in the Done category and 101.6 hours logged on your assigned tickets. Recent completed items include: L3-1686 — [SRINR-11284] Disconnect Command Response Not Sent from MDM to UBS; L3-1666 — [SRINR-11227] [Operational Issue] Request to update Correct kno against the meter id; L3-1671 — [SRINR-11249] Meter delete required from MDM. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -408,10 +220,12 @@ Hi rohan.hardeniya,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1013 — [SRB-243] Enhancement of RMS–MDM Attribute Change API to Support All 21 Change Types as per RMS (In Analysis, age 29 days)
-- L3-1666 — [SRINR-11227] [Operational Issue] Request to update Correct kno against the meter id (Pending, age 4 days)
-- L3-1662 — [OI-3124] [SRINR-11226] Regarding Update of DT Code for CSPDCL PKG-1 (To do, age 4 days)
-- L3-1686 — [SRINR-11284] Disconnect Command Response Not Sent from MDM to UBS (Resolution In Progress, age 1 days)
+- L3-1013 — [SRB-243] Enhancement of RMS–MDM Attribute Change API to Support All 21 Change Types as per RMS (In Analysis, age 30 days)
+- L3-1705 — [SRINR-11298] PROVIDE THE JSON PAYLOAD (Reopened, age 1 days)
+- L3-1725 — [SRINR-11313] MDM | Assets Bulk Import Page Showing Error 500 AND  Portal Auto Refresh Issue (New, age 1 days)
+- L3-1717 — [SRINR-11312] TN-59 NSC Application not reached in UBS system (Resolution In Progress, age 1 days)
+- L3-1715 — [SRINR-11306] Delete the NSC application 3202240001632,3204250002549,3204250003007,320423000185 (Reopened, age 1 days)
+- L3-1718 — [SRINR-11316] Pending Initial Sync of ESC and SM-to-SM Change Meters in RMS_PuVVNL (Resolution In Progress, age 1 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -420,33 +234,35 @@ Regards,
 
 ---
 
-## Appreciation draft — Rahul Shrivas
+## Appreciation draft — Yogesh Suman Intime
 
 **To:** [add verified email from directory]
 
 **Subject:** Thank you for your Jira contributions
 
-Hi Rahul Shrivas,
+Hi Yogesh Suman Intime,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 69 assigned tickets in the Done category and 155.2 hours logged on your assigned tickets. Recent completed items include: L3-1610 — [SRINR-11170] KESCo - SPM Module - Meter Processing Latency Report not available from; L3-1573 — [SRINR-11114] TN 34 SPM Hieararchy is not shown in all preaid reports; L3-1309 — [SRINR-10759] Daily Billing Calculation Not Updating for 5,612 Prepaid Consumers in P. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 47 assigned tickets in the Done category and 136.3 hours logged on your assigned tickets. Recent completed items include: L3-1688 — [SRINR-11286] Incorrect Unit in the EAA Module Report; L3-1702 — [OI-3128] DVVNL||Exclusion re-process for Nov month; L3-1685 — DT Master Report not working. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
 
-## Action follow-up draft — Rahul Shrivas
+## Action follow-up draft — Yogesh Suman Intime
 
 **To:** [add verified email from directory]
 
 **Subject:** Follow-up on open Jira items
 
-Hi Rahul Shrivas,
+Hi Yogesh Suman Intime,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-891 — [SRINR-10130] Smart Meter Prepaid Count Mismatch Between MDM Asset and Jio Portal (Pending, age 40 days)
-- L3-1492 — [SRINR-10998] KESCo -Incorrect Meter Relay Status in SPM module (New, age 8 days)
-- L3-1675 — [SRINR-11270] MI Delete Required (Resolution In Progress, age 1 days)
-- L3-1674 — [SRINR-11269]  Daily Calculation Not Processed for Prepaid Consumers – TN-58 & TN-60 (To do, age 1 days)
+- L3-1401 — EAA - HVC Load Survey Summary Job Long Running (Resolution In Progress, age 13 days)
+- L3-1447 — [SRINR-10937] Feeder to Consumer Loss Data Report Not Working in Energy Audit in enerlytiX Modu (Fix in Progress, age 12 days)
+- L3-1695 — [MDMS2-5422] [L3-1481] [SRINR-10982] Separate Standard UPPCL Rules and Genus Internal Rules in  (Dev In Progress, age 11 days)
+- L3-1506 — Enhancement: HT Meter Instant Read Data Report in EAA HVC Main Report (Under QA Validation, age 9 days)
+- L3-1629 — [SRINR-11196] Energy account report is not getting loaded (Fix in Progress, age 5 days)
+- L3-1703 — [SRINR-11296] [Defect] Abnormal Load Sanctioned & No data Found In EAA Module (New, age 1 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -455,68 +271,35 @@ Regards,
 
 ---
 
-## Appreciation draft — Devaki Dayma
+## Appreciation draft — Utpal Kumar
 
 **To:** [add verified email from directory]
 
 **Subject:** Thank you for your Jira contributions
 
-Hi Devaki Dayma,
+Hi Utpal Kumar,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 21 assigned tickets in the Done category and 33.8 hours logged on your assigned tickets. Recent completed items include: L3-1085 — KESCO Update Exclusion & Unblocking of Meters from VEE; L3-941 — [SRINR-10266] Billing Data Missing in MDM for 89 SAT Meters; L3-909 — [SRINR-10215] Billing done but not available in billing cycle report TN-34. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 5 assigned tickets in the Done category and 39.0 hours logged on your assigned tickets. Recent completed items include: L3-1534 — UPPCL: JIO SFTP Integration API Deployment on Puvvnl Tnd; L3-870 — [SRINR-10161] Meter Alarms Are Not Reaching HES and MDM on Time; L3-624 — [SRINR-9795]  Unable to Download Total Non-Communication Data from MDM Dashboard – PK. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
 
-## Action follow-up draft — Devaki Dayma
+## Action follow-up draft — Utpal Kumar
 
 **To:** [add verified email from directory]
 
 **Subject:** Follow-up on open Jira items
 
-Hi Devaki Dayma,
+Hi Utpal Kumar,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1590 — [MDMS2-5248] Rajasthan EAA HVC Reports - Exclude WC Consumers from All HVC Reports in All Packa (Dev In Progress, age 20 days)
-- L3-1453 — [SRINR-10943] Rectification of Duplicate Feeder Codes in TN-34 Energy Audit Feeder to consumer  (Fix in Progress, age 11 days)
-- L3-1476 — [SRINR-10980] MDM PKG3 – Feeder to Consumer Audit Report for November 2026 Not Downloading (New, age 10 days)
-- L3-1537 — [SRINR-11041] Blocked Consumer Count Not Getting Zero (New, age 7 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Uday Garg
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Uday Garg,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 4 assigned tickets in the Done category and 13.6 hours logged on your assigned tickets. Recent completed items include: L3-1162 — [OI-3005] Restore the Installation Daat-PUVVNL; L3-7 — Urgent: MDM Hierarchy & WFM Access Related Issues; L3-689 — [SRINR-9963] Consumer Not Reflecting in MDM because validation failed coming in WFM p. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Uday Garg
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Uday Garg,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-869 — [SRINR-10142] Discrepancies in MDM Load Hours Report – Feeder Count, Feeder Nature & Expected D (Fix in Progress, age 40 days)
-- L3-934 — [SRINR-10257] Discrepancy in 11-Digit Account IDs in WFM for ESC Cases (To do, age 33 days)
-- L3-1042 — [SRINR-10380] Request for Updating Swapped Meter Data in MDM (Resolution In Progress, age 28 days)
-- L3-1359 — [SRINR-10571] Consumer Number Not Found in MDM Against Installed Meter at NSC Premises (To do, age 21 days)
+- L3-1128 — Development of Dynamic Simplified Dashboard with Report Redirection and Scheduled Data Refresh (Under QA Validation, age 25 days)
+- L3-1213 — [SRINR-10579] JDVVNL RTC drift report TN-32,33,34 (Fix in Progress, age 22 days)
+- L3-1518 — [SRINR-11021] Incorrect Voltage Values Across All Feeder Meters (Resolution In Progress, age 9 days)
+- L3-1643 — [SRINR-11222] Urgent fix:  MDM TN 95, 96 & 97 | Simplified Dashboard | Historical Non-Communica (Fix in Progress, age 5 days)
+- L3-1625 — Alarm Displaying Multiple Times on MDM UI – AVVNL 60 (Fix in Progress, age 5 days)
+- L3-1726 — Dynamic Dashboard Implementation (Code Review, age 0 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -533,7 +316,7 @@ Regards,
 
 Hi Musawvir Ansari,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 6.0 hours logged on your assigned tickets. Recent completed items include: L3-1318 — [SRINR-10758]  Discrepancy in Alarm Update Timing Between MDM and HES – SAT 10 Ongoin; L3-902 — [SRINR-10220] Urgent: Meter Instant and Alarm Data Not Updating in Live Feeder Dashbo. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 7.0 hours logged on your assigned tickets. Recent completed items include: L3-1318 — [SRINR-10758]  Discrepancy in Alarm Update Timing Between MDM and HES – SAT 10 Ongoin; L3-902 — [SRINR-10220] Urgent: Meter Instant and Alarm Data Not Updating in Live Feeder Dashbo. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -548,44 +331,12 @@ Hi Musawvir Ansari,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1190 — [SRINR-10604] Re-Pushing of NSC Applications from WFM to MDM (Fix in Progress, age 21 days)
-- L3-1250 — [SRINR-10670] PuVVNL_NSC APPLICATION_MDM TO JHATPAT FAILED (Fix in Progress, age 19 days)
-- L3-1388 — [SRINR-10868] MDM Payload Success in WFM but meters Not Available in Asset/MDM for 1,316 Cases (Resolution In Progress, age 13 days)
-- L3-1462 — [SRINR-10959] Urgent Request for Development of Non-Communication Dependency (GENUS/DISCOM) Das (To do, age 11 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — sandeep.kumar1
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi sandeep.kumar1,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 53 assigned tickets in the Done category and 127.0 hours logged on your assigned tickets. Recent completed items include: L3-1661 — [SRINR-11250] update replaced meter status from installed to scrapped in asset; L3-1149 — [SRINR-10530] Consumer Portal Data Synchronization Gap Causing Login Failure for L2 A; L3-1169 — [SRINR-10560] JHATPAT NSC Meter type and meter rating are blank. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — sandeep.kumar1
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi sandeep.kumar1,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1490 — [SRINR-10963] Request for Deletion of Incorrect Consumer Details from MDM Meter No-GE9465989 (Pending, age 11 days)
-- L3-1587 — SIT| G-292 Support required for Successful testing with CIS team and data correction (In Analysis, age 5 days)
-- L3-1657 — [SRINR-11234] Meter S.No. update on MDMS (Validation Failure Cases) (To do, age 4 days)
+- L3-934 — [SRINR-10257] Discrepancy in 11-Digit Account IDs in WFM for ESC Cases (To do, age 34 days)
+- L3-1042 — [SRINR-10380] Request for Updating Swapped Meter Data in MDM (Resolution In Progress, age 29 days)
+- L3-1190 — [SRINR-10604] Re-Pushing of NSC Applications from WFM to MDM (Fix in Progress, age 22 days)
+- L3-1250 — [SRINR-10670] PuVVNL_NSC APPLICATION_MDM TO JHATPAT FAILED (Fix in Progress, age 20 days)
+- L3-1388 — [SRINR-10868] MDM Payload Success in WFM but meters Not Available in Asset/MDM for 1,316 Cases (Resolution In Progress, age 14 days)
+- L3-1462 — [SRINR-10959] Urgent Request for Development of Non-Communication Dependency (GENUS/DISCOM) Das (To do, age 12 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -602,7 +353,7 @@ Regards,
 
 Hi disha agarwal,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 0 assigned tickets in the Done category and 0.0 hours logged on your assigned tickets. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 0 assigned tickets in the Done category and 4.5 hours logged on your assigned tickets. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -617,9 +368,293 @@ Hi disha agarwal,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1274 — [MDMS2-4985] Relay Status Not Synced with Latest Completed RCDC Job Status (Fix in Progress, age 45 days)
-- L3-1680 — [SRINR-11271] Auto Reconnection Not Working in Pkg1 (Fix in Progress, age 1 days)
-- L3-1681 — [SRINR-11273] Disconnection Issue -  Pkg1 (Fix in Progress, age 1 days)
+- L3-1274 — [MDMS2-4985] Relay Status Not Synced with Latest Completed RCDC Job Status (Fix in Progress, age 46 days)
+- L3-1088 — [SRINR-10460] [L3-1084] [SRINR-10445] Load Violation Report not working for WC Meter (Fix in Progress, age 27 days)
+- L3-1638 — [SRINR-11208] Dec 2026 Feeder Billing data is not being downloaded (New, age 5 days)
+- L3-1687 — [SRINR-11279] DC Command Successful in MDM, but Response Not Sent to Utility (Fix in Progress, age 2 days)
+- L3-1680 — [SRINR-11271] Auto Reconnection Not Working in Pkg1 (Fix in Progress, age 2 days)
+- L3-1700 — [SRINR-11291] Disconnect Command Response Not Sent from MDM to UBS (Fix in Progress, age 1 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — ASHISH BHAGASRA
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi ASHISH BHAGASRA,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 14 assigned tickets in the Done category and 8.2 hours logged on your assigned tickets. Recent completed items include: L3-1706 — SAT blocker : TN32 multiple ping not working : Urgent; L3-1696 — [SRINR-11294]   Data not showing in RC DC dashboard; L3-1328 — UPPCL : RC latency Data analysis. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — ASHISH BHAGASRA
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi ASHISH BHAGASRA,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1723 — [SRB-279] MSEDCL- Modification in existing Utility Mobile App API (New, age 6 days)
+- L3-1721 — [MDMS2-5464] [SRB-281] MSEDCL - API for Common Mobile app - Outage and Forecast (New, age 6 days)
+- L3-1642 — [OI-3120] [SRINR-11209] TOD Consumption Mismatch Due to Rounding of AMR Payload Readings (To do, age 5 days)
+- L3-1719 — AVVNL TN-60 – 8500+ Active Meters Missing from NON-SAT Report (New, age 1 days)
+- L3-1709 — [SRINR-11304] Duplicate records found in Alarm Log Report Feeder Meters report (New, age 1 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — GAURAV BASSARMALANI
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi GAURAV BASSARMALANI,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 3 assigned tickets in the Done category and 15.0 hours logged on your assigned tickets. Recent completed items include: L3-1523 — [SRINR-11040] Feeder Consumption Not showing; L3-982 — [MDMS2-5114] Auto ODR for VEE blocked bills; L3-390 — [SRB-222] UPPCL: BP reads to be shared in 3 days instead of existing 10 days schedule. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — GAURAV BASSARMALANI
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi GAURAV BASSARMALANI,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1678 — [MDMS2-5241] AVVNL | Populate ImportKwh with NetKwh value in Monthly Consumption API for energy (Under QA Validation, age 21 days)
+- L3-1551 — [SRINR-11081] DT Health Management Dashboard - Hierarchy Filter Not Working in Detail View (Ready for QA, age 7 days)
+- L3-1599 — Auto ODR for VEE blocked bills should exclude meters pushed by Samarth App (Under QA Validation, age 6 days)
+- L3-1683 — [SRINR-11283] No Data Found in EAA Module reports (Ready for QA, age 2 days)
+- L3-1692 — [DB-3023] Issue in UBS-MDMS AT&C Data Sync (Ready for QA, age 1 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — ayush.sharma
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi ayush.sharma,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 1 assigned tickets in the Done category and 4.5 hours logged on your assigned tickets. Recent completed items include: L3-10 — TN-59 LOAD TICKET DELETE FRM MDM SEVA. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — ayush.sharma
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi ayush.sharma,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1338 — [SRINR-10793] Hierarchy mapping and consumer identifier column mismatch in Revenue Protection B (Fix in Progress, age 15 days)
+- L3-1420 — [SRINR-10864] Meter Alarms Are Not Reaching  MDM on Time (Fix in Progress, age 14 days)
+- L3-1519 — [SRINR-11036] Event Wise Report Not Working for Feeder Meter (To do, age 9 days)
+- L3-1626 — [SRINR-11199] 1912 change in API - integration testing with CCC-UPPCL (Resolution In Progress, age 5 days)
+- L3-1679 — [SRINR-11266] TN 32,34 || SLA By Meters || Daily Energy (November) (Reopened, age 2 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — Deepak Patidar
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Deepak Patidar,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 167 assigned tickets in the Done category and 116.5 hours logged on your assigned tickets. Recent completed items include: L3-1584 — [SRINR-11130] MCO not share; L3-1665 — [SRINR-11224] Update Consumer Number  and account number in MDM; L3-1627 — [SRINR-11198] Not a valid combination of meter & consumer. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — Deepak Patidar
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi Deepak Patidar,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1432 — [SRINR-10923] REGARDING MI DELITION FROM WFM AND MDM. (Resolution In Progress, age 12 days)
+- L3-1609 — [SRINR-11165] MDM Payload Showing Validation Failure After Successful Meter Swapping in WFM (To do, age 6 days)
+- L3-1657 — [SRINR-11234] Meter S.No. update on MDMS (Validation Failure Cases) (To do, age 5 days)
+- L3-1668 — [SRINR-11232] INSTEAD OF K.NO, APPLICATION NO. FETCHED ON MDM NSC CASES (Resolution In Progress, age 5 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — Rahul Shrivas
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Rahul Shrivas,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 70 assigned tickets in the Done category and 157.2 hours logged on your assigned tickets. Recent completed items include: L3-1674 — [SRINR-11269]  Daily Calculation Not Processed for Prepaid Consumers – TN-58 & TN-60; L3-1573 — [SRINR-11114] TN 34 SPM Hieararchy is not shown in all preaid reports; L3-1309 — [SRINR-10759] Daily Billing Calculation Not Updating for 5,612 Prepaid Consumers in P. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — Rahul Shrivas
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi Rahul Shrivas,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-891 — [SRINR-10130] Smart Meter Prepaid Count Mismatch Between MDM Asset and Jio Portal (Pending, age 41 days)
+- L3-1492 — [SRINR-10998] KESCo -Incorrect Meter Relay Status in SPM module (Fix in Progress, age 9 days)
+- L3-1697 — [SRINR-11290] RAJ All Packages | Average Balance Monitoring Report Not Working for Multiple Mon (Fix in Progress, age 1 days)
+- L3-1691 — [SRINR-11292] SPM Overview Dashboard Displaying Zero / Inconsistent Data for Prepaid Meters, Da (Fix in Progress, age 1 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — Hemant Gupta
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Hemant Gupta,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 11 assigned tickets in the Done category and 11.9 hours logged on your assigned tickets. Recent completed items include: L3-1644 — [SRINR-11214] Summary Report Correction in Scheduled Energy Audit and Reliability Ind; L3-1440 — [SRINR-10921] Load at Zero Potential/low potential Report not working; L3-791 — [SRINR-10088] Feeder Consumption Appears To Be Less Than 1000  and Some Of Them Appea. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — Hemant Gupta
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi Hemant Gupta,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1311 — [SRINR-10756] DT Overload & Current Unbalance (DT) Reports Not Working (Invalid, age 18 days)
+- L3-1509 — [SRINR-11017] Abnormal Billing Consumption (Reopened, age 9 days)
+- L3-1655 — [SRINR-11235] Unable to download HES report"Power events by dates". (To do, age 4 days)
+- L3-1656 — Requirement of  Net Metering Mode Status Report in HES (New, age 4 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — Devaki Dayma
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Devaki Dayma,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 21 assigned tickets in the Done category and 59.8 hours logged on your assigned tickets. Recent completed items include: L3-1085 — KESCO Update Exclusion & Unblocking of Meters from VEE; L3-941 — [SRINR-10266] Billing Data Missing in MDM for 89 SAT Meters; L3-909 — [SRINR-10215] Billing done but not available in billing cycle report TN-34. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — Devaki Dayma
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi Devaki Dayma,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1590 — [MDMS2-5248] Rajasthan EAA HVC Reports - Exclude WC Consumers from All HVC Reports in All Packa (Under QA Validation, age 21 days)
+- L3-1453 — [SRINR-10943] Rectification of Duplicate Feeder Codes in TN-34 Energy Audit Feeder to consumer  (Fix in Progress, age 12 days)
+- L3-1476 — [SRINR-10980] MDM PKG3 – Feeder to Consumer Audit Report for November 2026 Not Downloading (Fix in Progress, age 11 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — Vishal Singh
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Vishal Singh,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 5 assigned tickets in the Done category and 2.9 hours logged on your assigned tickets. Recent completed items include: L3-320 — [SRINR-9429] Consumer number mismatch between MDM and WFM; L3-673 — [SRINR-9934] WFM PAYLOAD MESSAGE SAYS NETWORK HIERARCHY NOT FOUND TN32/33/34; L3-271 — [SRINR-9362] Sync Load Extension Application on UBS. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — Vishal Singh
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi Vishal Singh,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-856 — [SRINR-10133] TN-34 To update Office Hierarchy in MDM (Pending, age 41 days)
+- L3-1633 — [SRINR-11203] Migration Consumer (New, age 5 days)
+- L3-1662 — [OI-3124] [SRINR-11226] Regarding Update of DT Code for CSPDCL PKG-1 (To do, age 5 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -651,41 +686,8 @@ Hi Mohd Nadeem,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-669 — [SRINR-9929] KESCo – RF to GPRS Activity – Request for New SIM Number Option mandatory in only  (To do, age 46 days)
-- L3-1591 — [SRINR-11022] Line CT Ratio Mismatch in WFM and MCO Generation (To do, age 8 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Hemant Gupta
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Hemant Gupta,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 11 assigned tickets in the Done category and 7.9 hours logged on your assigned tickets. Recent completed items include: L3-1644 — [SRINR-11214] Summary Report Correction in Scheduled Energy Audit and Reliability Ind; L3-1440 — [SRINR-10921] Load at Zero Potential/low potential Report not working; L3-791 — [SRINR-10088] Feeder Consumption Appears To Be Less Than 1000  and Some Of Them Appea. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Hemant Gupta
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Hemant Gupta,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1311 — [SRINR-10756] DT Overload & Current Unbalance (DT) Reports Not Working (Invalid, age 17 days)
-- L3-1599 — Auto ODR for VEE blocked bills should exclude meters pushed by Samarth App (Dev In Progress, age 5 days)
+- L3-669 — [SRINR-9929] KESCo – RF to GPRS Activity – Request for New SIM Number Option mandatory in only  (To do, age 47 days)
+- L3-1591 — [SRINR-11022] Line CT Ratio Mismatch in WFM and MCO Generation (To do, age 9 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -717,41 +719,8 @@ Hi AVINASH CHAUBEY,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-536 — [SRINR-9715] Kindly move the meter from installation to inventory in both WFM  and MDM (To do, age 53 days)
-- L3-1036 — [SRINR-10384] Error Msg During L3 Process – Issue with Net Meter Approval (To do, age 28 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Vishal Singh
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Vishal Singh,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 5 assigned tickets in the Done category and 2.4 hours logged on your assigned tickets. Recent completed items include: L3-320 — [SRINR-9429] Consumer number mismatch between MDM and WFM; L3-673 — [SRINR-9934] WFM PAYLOAD MESSAGE SAYS NETWORK HIERARCHY NOT FOUND TN32/33/34; L3-271 — [SRINR-9362] Sync Load Extension Application on UBS. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Vishal Singh
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Vishal Singh,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-856 — [SRINR-10133] TN-34 To update Office Hierarchy in MDM (Pending, age 40 days)
-- L3-1633 — [SRINR-11203] Migration Consumer (New, age 4 days)
+- L3-536 — [SRINR-9715] Kindly move the meter from installation to inventory in both WFM  and MDM (To do, age 54 days)
+- L3-1036 — [SRINR-10384] Error Msg During L3 Process – Issue with Net Meter Approval (To do, age 29 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -783,8 +752,8 @@ Hi Hemant Sharma,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1008 — [SRINR-10352] Blank Rows in Bulk ODR Report in MDM - TN 34 (Fix in Progress, age 29 days)
-- L3-1235 — mdm_staging odr_job_mapping auto sync not working (New, age 19 days)
+- L3-1008 — [SRINR-10352] Blank Rows in Bulk ODR Report in MDM - TN 34 (Fix in Progress, age 30 days)
+- L3-1235 — mdm_staging odr_job_mapping auto sync not working (New, age 20 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -816,7 +785,7 @@ Hi Renu Rawal,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1659 — [SRINR-11244] Update Missing Hierarchy for 60 SAT Meters in SLA Tool for KESCo (To do, age 3 days)
+- L3-1659 — [SRINR-11244] Update Missing Hierarchy for 60 SAT Meters in SLA Tool for KESCo (To do, age 4 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -848,7 +817,7 @@ Hi Avinash Sharma,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1624 — [SRINR-11194] Delete NSC MI From WFM & MDM (Resolution In Progress, age 4 days)
+- L3-1624 — [SRINR-11194] Delete NSC MI From WFM & MDM (Resolution In Progress, age 5 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -880,39 +849,7 @@ Hi Aashish Gaur,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1436 — [MDMS2-5017] [SRINR-10047] Region Column Not present in Billing Cycle Report-DT -MDMS- CSPDCL P (To do, age 42 days)
-
-Please share any dependency, owner, or target date for the tracker.
-
-Regards,
-[Manager]
-
----
-
-## Appreciation draft — Brij Bhushan Giri
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Brij Bhushan Giri,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 6 assigned tickets in the Done category and 8.0 hours logged on your assigned tickets. Recent completed items include: L3-641 — [SRINR-9908] KNO 330153002601  hierarchy  Update  TN-34; L3-1391 — [SRINR-10872] PM Surya Applications Rejected to UBS from MDM without reason -TN 34; L3-1463 — [SRINR-10958] Applications Incorrectly Rejected from MDM to UBS in TN-34. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Action follow-up draft — Brij Bhushan Giri
-
-**To:** [add verified email from directory]
-
-**Subject:** Follow-up on open Jira items
-
-Hi Brij Bhushan Giri,
-
-Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
-
-- L3-1660 — [SRINR-11245] Need to delete  NSC Application From WFM TN-34 (To do, age 3 days)
+- L3-1436 — [MDMS2-5017] [SRINR-10047] Region Column Not present in Billing Cycle Report-DT -MDMS- CSPDCL P (To do, age 43 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -944,7 +881,7 @@ Hi Ajay Gupta,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1475 — [SRINR-10983] METER NOT HIT IN MDM (To do, age 10 days)
+- L3-1475 — [SRINR-10983] METER NOT HIT IN MDM (To do, age 11 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -953,30 +890,62 @@ Regards,
 
 ---
 
-## Appreciation draft — Samiuddin Mansoori
+## Appreciation draft — Uday Garg
 
 **To:** [add verified email from directory]
 
 **Subject:** Thank you for your Jira contributions
 
-Hi Samiuddin Mansoori,
+Hi Uday Garg,
 
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 0.0 hours logged on your assigned tickets. Recent completed items include: L3-497 — Need query  to fetch LMV1 meter consumption data; L3-202 — Change Request: Enhancement in MDM Billing Read File Generation for Smart-to-Smart Me. Please let me know if any attribution or status needs correction.
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 4 assigned tickets in the Done category and 12.5 hours logged on your assigned tickets. Recent completed items include: L3-1162 — [OI-3005] Restore the Installation Daat-PUVVNL; L3-7 — Urgent: MDM Hierarchy & WFM Access Related Issues; L3-689 — [SRINR-9963] Consumer Not Reflecting in MDM because validation failed coming in WFM p. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
 
-## Action follow-up draft — Samiuddin Mansoori
+## Action follow-up draft — Uday Garg
 
 **To:** [add verified email from directory]
 
 **Subject:** Follow-up on open Jira items
 
-Hi Samiuddin Mansoori,
+Hi Uday Garg,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1432 — [SRINR-10923] REGARDING MI DELITION FROM WFM AND MDM. (Pending, age 11 days)
+- L3-869 — [SRINR-10142] Discrepancies in MDM Load Hours Report – Feeder Count, Feeder Nature & Expected D (Fix in Progress, age 41 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — Shweta Khushwaha
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Shweta Khushwaha,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 7.5 hours logged on your assigned tickets. Recent completed items include: L3-634 — [SRINR-9897] KESCO - Mismatch Between MDM 360 View and Events Report for DI-1 Restora; L3-438 — [SRINR-9614] KESCO- Mismatch in Power Events reflected in MDM 360 search page & HES a. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — Shweta Khushwaha
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi Shweta Khushwaha,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1514 — [SRINR-11020] KESCo - Load at Zero/Low Potential report showing 0 count in EnerlytiX Module (Ready for QA, age 9 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1008,7 +977,7 @@ Hi Ajay Kumar,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1144 — [DB-2736] JVVNL || TN 95, TN96, TN97 || Admin Hierarchy is blank in Tickets data (Ready for QA, age 120 days)
+- L3-1144 — [DB-2736] JVVNL || TN 95, TN96, TN97 || Admin Hierarchy is blank in Tickets data (Ready for QA, age 121 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1040,7 +1009,7 @@ Hi Bhavy.Vaishnav,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1437 — [SRINR-10917] Image not showing in WFM (To do, age 12 days)
+- L3-1437 — [SRINR-10917] Image not showing in WFM (To do, age 13 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1072,7 +1041,7 @@ Hi DEVANSHU JAIN,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1198 — [SRINR-10608] Factory File Upload Missing in WFM for 8,668 Meters (To do, age 21 days)
+- L3-1198 — [SRINR-10608] Factory File Upload Missing in WFM for 8,668 Meters (To do, age 22 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1104,7 +1073,39 @@ Hi NOMC-JAMMU,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1392 — [SRINR-10866] GJP30: VEE Report: ZPMC (New, age 13 days)
+- L3-1392 — [SRINR-10866] GJP30: VEE Report: ZPMC (New, age 14 days)
+
+Please share any dependency, owner, or target date for the tracker.
+
+Regards,
+[Manager]
+
+---
+
+## Appreciation draft — Abhijeet Sharma
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Abhijeet Sharma,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 0 assigned tickets in the Done category and 0.0 hours logged on your assigned tickets. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Action follow-up draft — Abhijeet Sharma
+
+**To:** [add verified email from directory]
+
+**Subject:** Follow-up on open Jira items
+
+Hi Abhijeet Sharma,
+
+Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
+
+- L3-1682 — [SRINR-11281] TN-34 - 6,053 Consumers Pending in MDM Despite UBS Success responce (To do, age 2 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1136,7 +1137,7 @@ Hi Mrigank Sharma,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1216 — [SRINR-10615] Update Vigilance Data for TN-32, TN-33, and TN-34 in JDVVNL (To do, age 20 days)
+- L3-1216 — [SRINR-10615] Update Vigilance Data for TN-32, TN-33, and TN-34 in JDVVNL (To do, age 21 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1168,7 +1169,7 @@ Hi Prashant Dhoot,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1471 — [SRINR-10976] JBVNL, G-292, L2 Approved Meters Not Available in MDM Despite Successful Payload  (Fix in Progress, age 10 days)
+- L3-1471 — [SRINR-10976] JBVNL, G-292, L2 Approved Meters Not Available in MDM Despite Successful Payload  (Fix in Progress, age 11 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1200,7 +1201,7 @@ Hi Vishnu Vaishnav,
 
 Please review these assigned items and update the agreed next action and follow-up date. Suggested actions are prompts; confirm them with the relevant teams.
 
-- L3-1499 — TC-3||Instant Profile and Load Survey Report Format same as of MDM UI (Under QA Validation, age 8 days)
+- L3-1499 — TC-3||Instant Profile and Load Survey Report Format same as of MDM UI (Under QA Validation, age 9 days)
 
 Please share any dependency, owner, or target date for the tracker.
 
@@ -1208,6 +1209,19 @@ Regards,
 [Manager]
 
 ---
+
+## Appreciation draft — sandeep.kumar1
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi sandeep.kumar1,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 55 assigned tickets in the Done category and 135.0 hours logged on your assigned tickets. Recent completed items include: L3-1587 — SIT| G-292 Support required for Successful testing with CIS team and data correction; L3-1490 — [SRINR-10963] Request for Deletion of Incorrect Consumer Details from MDM Meter No-GE; L3-1149 — [SRINR-10530] Consumer Portal Data Synchronization Gap Causing Login Failure for L2 A. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
 
 ## Appreciation draft — Santosh Kumar
 
@@ -1296,6 +1310,19 @@ Regards,
 Hi Anamika Singh,
 
 Thank you for your contributions reflected in the current Jira export. The snapshot shows 7 assigned tickets in the Done category and 7.0 hours logged on your assigned tickets. Recent completed items include: L3-588 — [SRINR-9816] Need to Delete Ticket from MDM DB; L3-545 — [SRINR-9764] Feeder data not being received in AVVNL; L3-468 — [SRINR-9644] RC/DC requests not getting cancelled after 3 days and failure response n. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
+## Appreciation draft — Brij Bhushan Giri
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Brij Bhushan Giri,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 7 assigned tickets in the Done category and 9.0 hours logged on your assigned tickets. Recent completed items include: L3-1677 — [SRINR-11268] TN 32,34 || SLA By Meters || Daily Energy (November); L3-641 — [SRINR-9908] KNO 330153002601  hierarchy  Update  TN-34; L3-1391 — [SRINR-10872] PM Surya Applications Rejected to UBS from MDM without reason -TN 34. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -1469,6 +1496,19 @@ Thank you for your contributions reflected in the current Jira export. The snaps
 Regards,
 [Manager]
 
+## Appreciation draft — Niharika Bansal
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Niharika Bansal,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 3 assigned tickets in the Done category and 2.8 hours logged on your assigned tickets. Recent completed items include: L3-1673 — [SRINR-11265] JVVNL TN-97: LS and DP data for the month of October are not available ; L3-1291 — [OI-3032] [SRINR-10699]  Registration Status for Inactive Meters Report Not Downloadi; L3-25 — [SRINR-9138] JVVNL TN - 97 || Meter Installation and Discovery Status and Summary Rep. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
 ## Appreciation draft — Shivraj Singh Rathore
 
 **To:** [add verified email from directory]
@@ -1534,19 +1574,6 @@ Thank you for your contributions reflected in the current Jira export. The snaps
 Regards,
 [Manager]
 
-## Appreciation draft — GAURAV BASSARMALANI
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi GAURAV BASSARMALANI,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 1.5 hours logged on your assigned tickets. Recent completed items include: L3-982 — [MDMS2-5114] Auto ODR for VEE blocked bills; L3-390 — [SRB-222] UPPCL: BP reads to be shared in 3 days instead of existing 10 days schedule. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
 ## Appreciation draft — Maneesh Kamthan
 
 **To:** [add verified email from directory]
@@ -1556,19 +1583,6 @@ Regards,
 Hi Maneesh Kamthan,
 
 Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 0.0 hours logged on your assigned tickets. Recent completed items include: L3-298 — [SRINR-9414] Request to update Meters failed to get updated in HES; L3-323 — [OI-2861] [SRINR-9380] Incorrect Daily Profile Available meters count in Meter Data R. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Appreciation draft — Niharika Bansal
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Niharika Bansal,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 2.5 hours logged on your assigned tickets. Recent completed items include: L3-1291 — [OI-3032] [SRINR-10699]  Registration Status for Inactive Meters Report Not Downloadi; L3-25 — [SRINR-9138] JVVNL TN - 97 || Meter Installation and Discovery Status and Summary Rep. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
@@ -1586,6 +1600,19 @@ Thank you for your contributions reflected in the current Jira export. The snaps
 Regards,
 [Manager]
 
+## Appreciation draft — Samiuddin Mansoori
+
+**To:** [add verified email from directory]
+
+**Subject:** Thank you for your Jira contributions
+
+Hi Samiuddin Mansoori,
+
+Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 0.0 hours logged on your assigned tickets. Recent completed items include: L3-497 — Need query  to fetch LMV1 meter consumption data; L3-202 — Change Request: Enhancement in MDM Billing Read File Generation for Smart-to-Smart Me. Please let me know if any attribution or status needs correction.
+
+Regards,
+[Manager]
+
 ## Appreciation draft — Sandeep Gupta
 
 **To:** [add verified email from directory]
@@ -1595,19 +1622,6 @@ Regards,
 Hi Sandeep Gupta,
 
 Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 1.0 hours logged on your assigned tickets. Recent completed items include: L3-412 — MSEDCL - MDM Could not login; L3-66 — MSEDCL - Feeder Alarm service to be enable. Please let me know if any attribution or status needs correction.
-
-Regards,
-[Manager]
-
-## Appreciation draft — Shweta Khushwaha
-
-**To:** [add verified email from directory]
-
-**Subject:** Thank you for your Jira contributions
-
-Hi Shweta Khushwaha,
-
-Thank you for your contributions reflected in the current Jira export. The snapshot shows 2 assigned tickets in the Done category and 5.5 hours logged on your assigned tickets. Recent completed items include: L3-634 — [SRINR-9897] KESCO - Mismatch Between MDM 360 View and Events Report for DI-1 Restora; L3-438 — [SRINR-9614] KESCO- Mismatch in Power Events reflected in MDM 360 search page & HES a. Please let me know if any attribution or status needs correction.
 
 Regards,
 [Manager]
