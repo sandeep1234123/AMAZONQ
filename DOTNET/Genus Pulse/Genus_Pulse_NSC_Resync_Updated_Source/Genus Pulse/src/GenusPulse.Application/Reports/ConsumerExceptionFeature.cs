@@ -11,7 +11,15 @@ public sealed record ConsumerExceptionReportDto(
     long ConsumerPortalCount,
     long ConsumerMasterCount,
     long DifferenceCount,
-    IReadOnlyList<ConsumerExceptionMissingDto> MissingConsumers);
+    IReadOnlyList<ConsumerExceptionMissingDto> MissingConsumers,
+    IReadOnlyList<ConsumerExceptionMissingMobileDto> MissingMobileConsumers);
+
+public sealed record ConsumerExceptionMissingMobileDto(
+    string ConsumerNumber,
+    string? ConsumerName,
+    string MobileNumber,
+    string? MeterNo,
+    string? InstallType);
 
 public sealed record ConsumerSyncResultDto(
     int RequestedCount,
@@ -23,3 +31,10 @@ public sealed record ConsumerSyncResultDto(
 public sealed record ConsumerSyncFailureDto(
     string ConsumerNumber,
     string Reason);
+
+public sealed record ConsumerMobileSyncResultDto(
+    int RequestedCount,
+    int UpdatedCount,
+    int AlreadyPopulatedCount,
+    int FailedCount,
+    IReadOnlyList<ConsumerSyncFailureDto> Failures);

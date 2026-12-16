@@ -69,8 +69,11 @@
 | GET  | /api/assetpulse/meters | metertracker:read |
 | GET  | /api/assetpulse/hierarchy | metertracker:read |
 | GET  | /api/assetpulse/export-excel | metertracker:export |
+| GET  | /api/reports/consumer-exception | reports:read |
 | GET  | /api/reports/consumer-exception/export/excel | reports:read |
 | GET  | /api/reports/consumer-exception/export/csv | reports:read |
+| POST | /api/reports/consumer-exception/sync | reports:sync |
+| POST | /api/reports/consumer-exception/sync-mobiles | reports:sync |
 | POST | /api/nsc-resync/search | nsc:resync:read |
 | POST | /api/nsc-resync/repush | nsc:resync:execute |
 | GET  | /api/v1/mi/records | metertracker:read |
@@ -219,12 +222,13 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:5051/api/roles        # 
 
 ## Consumer exception report
 
-- The report shows Consumer Portal, Consumer Master, and missing-consumer counts with the missing-consumer list.
+- Report 1 shows Consumer Portal, Consumer Master, missing-consumer, and missing-portal-mobile counts. Report 2 lists portal consumers with a null/blank mobile when a supported meter installation has a nonblank `extension.mobile`.
+- Report 2 re-push updates only portal rows whose mobile remains null/blank, synchronizes the associated root user mobile, and fills blank Consumer Portal name/address fields from `meterinstallation.consumername` and `meterinstallation.instladds` when available. It also fills a blank root-user name and `mobilenumberkyc` when that consumer column exists. Existing nonblank name/address values are preserved; outcomes are recorded as `CONSUMER_MOBILE_SYNC` in `assetpulse.audit_missing_data_CP`.
 - Report comparison now reads normalized consumer-number keys first and fetches full meter metadata only for missing consumers. This avoids transferring and grouping name, meter, and extension fields for every master consumer.
 - The missing-consumer table is paged in the browser (25, 50, or 100 rows per page); selection is retained across pages, and PDF/Excel/CSV exports still include the complete list.
 - Pushes are submitted in batches of 50. The page shows processed, added, already-present, and failed counts after each batch. The API preloads portal IDs and email conflicts, inserts each consumer and matching user row in one transaction, and records each audit outcome as it completes.
 - The normalized-key indexes on `public.meterinstallation`, `public.initialmastersyncRJ`, and `public.initialmastersync` support report reconciliation and selected-consumer lookup. They are in `database/03_indexes.sql` and are created concurrently after the schema and seed scripts; do not wrap that file in a transaction.
-- Download PDF to save the cards and list. Excel downloads include a summary sheet and a missing-consumers sheet; CSV downloads the list.
+- Download PDF to save the cards and both lists. Excel downloads include a summary sheet plus separate missing-consumer and missing-portal-mobile sheets; CSV includes both report types with a `Report` column.
 - `GET /api/reports/consumer-exception/export/excel` and `/export/csv` require `reports:read`.
 - Consumer synchronization outcomes are recorded in `assetpulse.audit_missing_data_CP`.
 - `database/01_schema_and_functions.sql` provisions `assetpulse.audit_missing_data_CP`; `database/03_indexes.sql` adds its index. Review schema differences and take a backup before applying them to an existing database.

@@ -91,6 +91,32 @@ public sealed class ConsumerExceptionController(IConsumerExceptionRepository rep
         }
     }
 
+    [HttpPost("sync-mobiles")]
+    [Authorize(Policy = "reports:sync")]
+    public async Task<IActionResult> SyncMobiles(
+        [FromBody] ConsumerSyncRequest request,
+        CancellationToken cancellationToken)
+    {
+        var actorIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var actorUserId = long.TryParse(actorIdClaim, out var parsedActorId)
+            ? parsedActorId
+            : 1;
+
+        try
+        {
+            var result = await repository.SyncMissingMobilesAsync(
+                request.ConsumerNumbers,
+                actorUserId,
+                cancellationToken);
+
+            return Ok(new { data = result });
+        }
+        catch (PostgresException ex) when (ex.SqlState is "3D000" or "28000")
+        {
+            return DatabaseUnavailable(ex);
+        }
+    }
+
     private ObjectResult DatabaseUnavailable(PostgresException ex) =>
         StatusCode(503, new
         {

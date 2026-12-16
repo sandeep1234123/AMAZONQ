@@ -14,4 +14,9 @@ public interface IConsumerExceptionRepository
         IReadOnlyCollection<string>? consumerNumbers,
         long actorUserId,
         CancellationToken cancellationToken);
+
+    Task<ConsumerMobileSyncResultDto> SyncMissingMobilesAsync(
+        IReadOnlyCollection<string>? consumerNumbers,
+        long actorUserId,
+        CancellationToken cancellationToken);
 }

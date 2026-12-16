@@ -116,6 +116,11 @@ export const consumerExceptionReportApi = {
     api.post('/reports/consumer-exception/sync', {
       consumerNumbers
     }).then(r => r.data.data),
+
+  syncMissingMobiles: consumerNumbers =>
+    api.post('/reports/consumer-exception/sync-mobiles', {
+      consumerNumbers
+    }).then(r => r.data.data),
 }
 
 export const consumerSyncScheduleApi = {

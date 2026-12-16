@@ -44,6 +44,42 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
                 cancellationToken: cancellationToken)))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
+        var portalMissingMobileNumbers = (await consumerConnection.QueryAsync<string>(
+            new CommandDefinition(
+                @"
+                SELECT DISTINCT LOWER(BTRIM(kno::text))
+                FROM public.consumer
+                WHERE kno IS NOT NULL
+                  AND BTRIM(kno::text) <> ''
+                  AND (mobile IS NULL OR BTRIM(mobile::text) = '');",
+                cancellationToken: cancellationToken)))
+            .ToArray();
+
+        var missingMobileRows = portalMissingMobileNumbers.Length == 0
+            ? []
+            : (await assetConnection.QueryAsync<MasterMobileRow>(
+                new CommandDefinition(
+                    @"
+                    SELECT DISTINCT ON (LOWER(BTRIM(mi.consumno::text)))
+                        NULLIF(BTRIM(mi.consumno::text), '') AS ConsumerNumber,
+                        NULLIF(BTRIM(mi.consumername), '') AS ConsumerName,
+                        NULLIF(BTRIM(mi.extension::jsonb ->> 'mobile'), '') AS MobileNumber,
+                        mi.mtrno::text AS MeterNo,
+                        mi.instltype::text AS InstallType
+                    FROM public.meterinstallation mi
+                    WHERE mi.instltype::text = ANY(@InstallTypes)
+                      AND LOWER(BTRIM(mi.consumno::text)) = ANY(@ConsumerNumbers)
+                      AND NULLIF(BTRIM(mi.extension::jsonb ->> 'mobile'), '') IS NOT NULL
+                      AND mi.consumno IS NOT NULL
+                      AND BTRIM(mi.consumno::text) <> ''
+                    ORDER BY LOWER(BTRIM(mi.consumno::text)), mi.mtrno::text NULLS FIRST;",
+                    new
+                    {
+                        InstallTypes = SupportedInstallTypes,
+                        ConsumerNumbers = portalMissingMobileNumbers
+                    },
+                    cancellationToken: cancellationToken))).AsList();
+
         var consumerPortalCount = consumerNumbers.LongCount(
             number => masterConsumerNumbers.Contains(number));
 
@@ -84,11 +120,23 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
             .OrderBy(row => row.ConsumerNumber, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
+        var missingMobiles = missingMobileRows
+            .Where(row => !string.IsNullOrWhiteSpace(CleanMobileNumber(row.MobileNumber)))
+            .Select(row => new ConsumerExceptionMissingMobileDto(
+                row.ConsumerNumber.Trim(),
+                row.ConsumerName,
+                CleanMobileNumber(row.MobileNumber)!,
+                row.MeterNo,
+                row.InstallType))
+            .OrderBy(row => row.ConsumerNumber, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
         return new ConsumerExceptionReportDto(
             consumerPortalCount,
             consumerMasterCount,
             missing.Count,
-            missing);
+            missing,
+            missingMobiles);
     }
 
     public async Task<byte[]> ExportMissingConsumersExcelAsync(
@@ -105,9 +153,11 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         summary.Cell(3, 2).Value = report.ConsumerMasterCount;
         summary.Cell(4, 1).Value = "Mismatch / Missing";
         summary.Cell(4, 2).Value = report.DifferenceCount;
+        summary.Cell(5, 1).Value = "Missing Portal Mobile";
+        summary.Cell(5, 2).Value = report.MissingMobileConsumers.Count;
         summary.Range(1, 1, 1, 2).Merge();
         summary.Range(1, 1, 1, 2).Style.Font.Bold = true;
-        summary.Range(2, 1, 4, 1).Style.Font.Bold = true;
+        summary.Range(2, 1, 5, 1).Style.Font.Bold = true;
         summary.Column(1).Width = 26;
         summary.Column(2).Width = 18;
 
@@ -148,6 +198,34 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         worksheet.Column(4).Width = 20;
         worksheet.Column(5).Width = 18;
 
+        var mobileWorksheet = workbook.Worksheets.Add("Missing Portal Mobile");
+        for (var column = 0; column < headers.Length; column++)
+            mobileWorksheet.Cell(1, column + 1).Value = headers[column];
+
+        var mobileHeaderRange = mobileWorksheet.Range(1, 1, 1, headers.Length);
+        mobileHeaderRange.Style.Font.Bold = true;
+        mobileHeaderRange.Style.Font.FontColor = XLColor.White;
+        mobileHeaderRange.Style.Fill.BackgroundColor = XLColor.FromHtml("#1E293B");
+
+        rowNumber = 2;
+        foreach (var item in report.MissingMobileConsumers)
+        {
+            mobileWorksheet.Cell(rowNumber, 1).Value = item.ConsumerNumber;
+            mobileWorksheet.Cell(rowNumber, 2).Value = item.ConsumerName ?? string.Empty;
+            mobileWorksheet.Cell(rowNumber, 3).Value = item.MeterNo ?? string.Empty;
+            mobileWorksheet.Cell(rowNumber, 4).Value = item.InstallType ?? string.Empty;
+            mobileWorksheet.Cell(rowNumber, 5).Value = item.MobileNumber;
+            rowNumber++;
+        }
+
+        mobileWorksheet.SheetView.FreezeRows(1);
+        mobileWorksheet.RangeUsed()?.SetAutoFilter();
+        mobileWorksheet.Column(1).Width = 22;
+        mobileWorksheet.Column(2).Width = 32;
+        mobileWorksheet.Column(3).Width = 22;
+        mobileWorksheet.Column(4).Width = 20;
+        mobileWorksheet.Column(5).Width = 18;
+
         using var stream = new MemoryStream();
         workbook.SaveAs(stream);
         return stream.ToArray();
@@ -160,6 +238,7 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         var csv = new StringBuilder();
         AppendCsvRow(
             csv,
+            "Report",
             "Consumer Number",
             "Consumer Name",
             "Meter Number",
@@ -170,6 +249,19 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         {
             AppendCsvRow(
                 csv,
+                "Missing Consumer",
+                item.ConsumerNumber,
+                item.ConsumerName,
+                item.MeterNo,
+                item.InstallType,
+                item.MobileNumber);
+        }
+
+        foreach (var item in report.MissingMobileConsumers)
+        {
+            AppendCsvRow(
+                csv,
+                "Missing Portal Mobile",
                 item.ConsumerNumber,
                 item.ConsumerName,
                 item.MeterNo,
@@ -545,6 +637,279 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
             failures);
     }
 
+    public async Task<ConsumerMobileSyncResultDto> SyncMissingMobilesAsync(
+        IReadOnlyCollection<string>? consumerNumbers,
+        long actorUserId,
+        CancellationToken cancellationToken)
+    {
+        var uniqueNumbers = (consumerNumbers ?? [])
+            .Where(number => !string.IsNullOrWhiteSpace(number))
+            .Select(number => number.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        if (uniqueNumbers.Count == 0)
+            return new ConsumerMobileSyncResultDto(0, 0, 0, 0, []);
+
+        await using var assetConnection = connectionFactory.Create("Default");
+        await assetConnection.OpenAsync(cancellationToken);
+
+        var masterMobiles = (await assetConnection.QueryAsync<MasterMobileRow>(
+            new CommandDefinition(
+                @"
+                WITH master_rows AS
+                (
+                    SELECT
+                        LOWER(BTRIM(mi.consumno::text)) AS ""ConsumerKey"",
+                        NULLIF(BTRIM(mi.consumno::text), '') AS ""ConsumerNumber"",
+                        NULLIF(BTRIM(mi.consumername), '') AS ""ConsumerName"",
+                        NULLIF(BTRIM(mi.instladds), '') AS ""Address"",
+                        NULLIF(BTRIM(mi.extension::jsonb ->> 'mobile'), '') AS ""MobileNumber"",
+                        mi.mtrno::text AS ""MeterNo""
+                    FROM public.meterinstallation mi
+                    WHERE mi.instltype::text = ANY(@InstallTypes)
+                      AND LOWER(BTRIM(mi.consumno::text)) = ANY(@ConsumerNumbers)
+                      AND mi.consumno IS NOT NULL
+                      AND BTRIM(mi.consumno::text) <> ''
+                ),
+                eligible AS
+                (
+                    SELECT DISTINCT ON (""ConsumerKey"") *
+                    FROM master_rows
+                    WHERE ""MobileNumber"" IS NOT NULL
+                    ORDER BY ""ConsumerKey"", ""MeterNo"" NULLS FIRST
+                )
+                SELECT
+                    eligible.""ConsumerNumber"",
+                    eligible.""MobileNumber"",
+                    COALESCE(
+                        eligible.""ConsumerName"",
+                        (
+                            SELECT candidate.""ConsumerName""
+                            FROM master_rows candidate
+                            WHERE candidate.""ConsumerKey"" = eligible.""ConsumerKey""
+                              AND candidate.""ConsumerName"" IS NOT NULL
+                            ORDER BY candidate.""MeterNo"" NULLS FIRST
+                            LIMIT 1
+                        )) AS ""ConsumerName"",
+                    COALESCE(
+                        eligible.""Address"",
+                        (
+                            SELECT candidate.""Address""
+                            FROM master_rows candidate
+                            WHERE candidate.""ConsumerKey"" = eligible.""ConsumerKey""
+                              AND candidate.""Address"" IS NOT NULL
+                            ORDER BY candidate.""MeterNo"" NULLS FIRST
+                            LIMIT 1
+                        )) AS ""Address""
+                FROM eligible;",
+                new
+                {
+                    InstallTypes = SupportedInstallTypes,
+                    ConsumerNumbers = uniqueNumbers
+                        .Select(number => number.ToLowerInvariant())
+                        .ToArray()
+                },
+                cancellationToken: cancellationToken))).AsList();
+
+        var mobileByConsumer = masterMobiles
+            .Select(row => new
+            {
+                row.ConsumerNumber,
+                row.ConsumerName,
+                row.Address,
+                SourceMobileNumber = row.MobileNumber?.Trim(),
+                PortalMobileNumber = CleanMobileNumber(row.MobileNumber)
+            })
+            .Where(row => !string.IsNullOrWhiteSpace(row.PortalMobileNumber))
+            .GroupBy(row => row.ConsumerNumber.Trim(), StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(
+                group => group.Key,
+                group => group.First(),
+                StringComparer.OrdinalIgnoreCase);
+
+        await using var consumerConnection = connectionFactory.Create("Consumer");
+        await consumerConnection.OpenAsync(cancellationToken);
+
+        var consumerColumns = (await consumerConnection.QueryAsync<string>(
+            new CommandDefinition(
+                @"
+                SELECT column_name
+                FROM information_schema.columns
+                WHERE table_schema = 'public'
+                  AND table_name = 'consumer';",
+                cancellationToken: cancellationToken)))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        if (!consumerColumns.Contains("mobile"))
+        {
+            throw new InvalidOperationException(
+                "The consumermanagement.public.consumer table does not contain a mobile column.");
+        }
+
+        var consumerAssignments = new List<string> { "\"mobile\" = @Mobile" };
+        if (consumerColumns.Contains("mobilenumberkyc"))
+            consumerAssignments.Add("\"mobilenumberkyc\" = @MobileKyc");
+        if (consumerColumns.Contains("consumername"))
+        {
+            consumerAssignments.Add(
+                "\"consumername\" = CASE WHEN @ConsumerName IS NOT NULL " +
+                "AND (\"consumername\" IS NULL OR BTRIM(\"consumername\"::text) = '') " +
+                "THEN @ConsumerName ELSE \"consumername\" END");
+        }
+        if (consumerColumns.Contains("adds"))
+        {
+            consumerAssignments.Add(
+                "\"adds\" = CASE WHEN @Address IS NOT NULL " +
+                "AND (\"adds\" IS NULL OR BTRIM(\"adds\"::text) = '') " +
+                "THEN @Address ELSE \"adds\" END");
+        }
+
+        var updateConsumerSql = $@"
+            UPDATE public.consumer
+            SET {string.Join(", ", consumerAssignments)}
+            WHERE LOWER(BTRIM(kno::text)) = @ConsumerNumber
+              AND (mobile IS NULL OR BTRIM(mobile::text) = '')
+            RETURNING id;";
+
+        var failures = new List<ConsumerSyncFailureDto>();
+        var updatedCount = 0;
+        var alreadyPopulatedCount = 0;
+
+        foreach (var consumerNumber in uniqueNumbers)
+        {
+            if (!mobileByConsumer.TryGetValue(consumerNumber, out var sourceMobile))
+            {
+                const string reason =
+                    "No available mobile number was found in the supported meter installation master.";
+                failures.Add(new ConsumerSyncFailureDto(consumerNumber, reason));
+                await RecordSyncAuditAsync(
+                    assetConnection,
+                    consumerNumber,
+                    actorUserId,
+                    "FAILED",
+                    reason,
+                    cancellationToken,
+                    "CONSUMER_MOBILE_SYNC");
+                continue;
+            }
+
+            try
+            {
+                await using var transaction =
+                    await consumerConnection.BeginTransactionAsync(cancellationToken);
+                var consumerIds = (await consumerConnection.QueryAsync<long>(
+                    new CommandDefinition(
+                        updateConsumerSql,
+                        new
+                        {
+                            ConsumerNumber = consumerNumber.ToLowerInvariant(),
+                            Mobile = sourceMobile.PortalMobileNumber!,
+                            MobileKyc = sourceMobile.SourceMobileNumber!,
+                            sourceMobile.ConsumerName,
+                            sourceMobile.Address
+                        },
+                        transaction,
+                        cancellationToken: cancellationToken))).AsList();
+
+                if (consumerIds.Count == 0)
+                {
+                    var exists = await consumerConnection.ExecuteScalarAsync<bool>(
+                        new CommandDefinition(
+                            @"
+                            SELECT EXISTS
+                            (
+                                SELECT 1
+                                FROM public.consumer
+                                WHERE LOWER(BTRIM(kno::text)) = @ConsumerNumber
+                            );",
+                            new { ConsumerNumber = consumerNumber.ToLowerInvariant() },
+                            transaction,
+                            cancellationToken: cancellationToken));
+
+                    await transaction.CommitAsync(cancellationToken);
+                    if (!exists)
+                    {
+                        const string reason =
+                            "Consumer is not present in the Consumer Portal.";
+                        failures.Add(new ConsumerSyncFailureDto(consumerNumber, reason));
+                        await RecordSyncAuditAsync(
+                            assetConnection,
+                            consumerNumber,
+                            actorUserId,
+                            "FAILED",
+                            reason,
+                            cancellationToken,
+                            "CONSUMER_MOBILE_SYNC");
+                    }
+                    else
+                    {
+                        alreadyPopulatedCount++;
+                        await RecordSyncAuditAsync(
+                            assetConnection,
+                            consumerNumber,
+                            actorUserId,
+                            "ALREADY_PRESENT",
+                            null,
+                            cancellationToken,
+                            "CONSUMER_MOBILE_SYNC");
+                    }
+                    continue;
+                }
+
+                await consumerConnection.ExecuteAsync(
+                    new CommandDefinition(
+                        @"
+                        UPDATE public.users
+                        SET mobile = @Mobile,
+                            name = CASE WHEN @ConsumerName IS NOT NULL
+                                AND (name IS NULL OR BTRIM(name::text) = '')
+                                THEN @ConsumerName ELSE name END
+                        WHERE parent_id IS NULL
+                          AND consumer_id = ANY(@ConsumerIds);",
+                        new
+                        {
+                            Mobile = sourceMobile.PortalMobileNumber!,
+                            sourceMobile.ConsumerName,
+                            ConsumerIds = consumerIds.ToArray()
+                        },
+                        transaction,
+                        cancellationToken: cancellationToken));
+
+                await transaction.CommitAsync(cancellationToken);
+                updatedCount++;
+                await RecordSyncAuditAsync(
+                    assetConnection,
+                    consumerNumber,
+                    actorUserId,
+                    "UPDATED",
+                    null,
+                    cancellationToken,
+                    "CONSUMER_MOBILE_SYNC");
+            }
+            catch (Exception exception) when (
+                exception is NpgsqlException or InvalidOperationException)
+            {
+                failures.Add(new ConsumerSyncFailureDto(consumerNumber, exception.Message));
+                await RecordSyncAuditAsync(
+                    assetConnection,
+                    consumerNumber,
+                    actorUserId,
+                    "FAILED",
+                    exception.Message,
+                    cancellationToken,
+                    "CONSUMER_MOBILE_SYNC");
+            }
+        }
+
+        return new ConsumerMobileSyncResultDto(
+            uniqueNumbers.Count,
+            updatedCount,
+            alreadyPopulatedCount,
+            failures.Count,
+            failures);
+    }
+
     private static void AppendCsvRow(StringBuilder csv, params string?[] values)
     {
         var escapedValues = values.Select(value =>
@@ -566,7 +931,8 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         long actorUserId,
         string result,
         string? reason,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string actionType = "CONSUMER_SYNC")
     {
         await assetConnection.ExecuteAsync(
             new CommandDefinition(
@@ -574,10 +940,11 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
                 INSERT INTO assetpulse.audit_missing_data_CP
                     (consumer_number, action_type, requested_by, result, reason)
                 VALUES
-                    (@ConsumerNumber, 'CONSUMER_SYNC', @RequestedBy, @Result, @Reason);",
+                    (@ConsumerNumber, @ActionType, @RequestedBy, @Result, @Reason);",
                 new
                 {
                     ConsumerNumber = consumerNumber,
+                    ActionType = actionType,
                     RequestedBy = actorUserId,
                     Result = result,
                     Reason = reason
@@ -624,6 +991,16 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         public string? MeterNo { get; set; }
         public string? InstallType { get; set; }
         public string? Extension { get; set; }
+    }
+
+    private sealed class MasterMobileRow
+    {
+        public string ConsumerNumber { get; set; } = string.Empty;
+        public string? ConsumerName { get; set; }
+        public string? Address { get; set; }
+        public string? MobileNumber { get; set; }
+        public string? MeterNo { get; set; }
+        public string? InstallType { get; set; }
     }
 
     private sealed class ConsumerSourceDetails

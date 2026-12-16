@@ -10,7 +10,8 @@ vi.mock('../api/client', () => ({
     getReport: vi.fn(),
     exportExcel: vi.fn(),
     exportCsv: vi.fn(),
-    syncMissing: vi.fn()
+    syncMissing: vi.fn(),
+    syncMissingMobiles: vi.fn()
   }
 }))
 
@@ -24,6 +25,13 @@ const report = {
   consumerPortalCount: 0,
   consumerMasterCount: 51,
   differenceCount: 51,
+  missingMobileConsumers: [{
+    consumerNumber: 'portal-001',
+    consumerName: 'Portal Consumer',
+    mobileNumber: '9876543210',
+    meterNo: 'meter-portal-001',
+    installType: 'WC Meter'
+  }],
   missingConsumers: Array.from({ length: 51 }, (_, index) => ({
     consumerNumber: `consumer-${String(index + 1).padStart(3, '0')}`,
     consumerName: `Consumer ${index + 1}`,
@@ -38,12 +46,22 @@ describe('consumer exception report list', () => {
   let root
 
   beforeEach(() => {
+    vi.clearAllMocks()
     consumerExceptionReportApi.getReport.mockResolvedValue(report)
     consumerExceptionReportApi.syncMissing.mockImplementation(numbers =>
       Promise.resolve({
         requestedCount: numbers.length,
         addedCount: numbers.length,
         alreadyPresentCount: 0,
+        failedCount: 0,
+        failures: []
+      })
+    )
+    consumerExceptionReportApi.syncMissingMobiles.mockImplementation(numbers =>
+      Promise.resolve({
+        requestedCount: numbers.length,
+        updatedCount: numbers.length,
+        alreadyPopulatedCount: 0,
         failedCount: 0,
         failures: []
       })
@@ -62,21 +80,23 @@ describe('consumer exception report list', () => {
 
   it('paginates the missing list and reports progress while pushing batches', async () => {
     await act(async () => root.render(createElement(ConsumerExceptionReportPage)))
-    expect(host.querySelectorAll('tbody tr')).toHaveLength(50)
+    expect(host.querySelectorAll('#consumer-exception-list tr')).toHaveLength(50)
 
     await act(async () => {
       host.querySelector('thead input[type="checkbox"]').click()
     })
-    expect(host.querySelectorAll('tbody input[type="checkbox"]:checked')).toHaveLength(50)
+    expect(host.querySelectorAll('#consumer-exception-list input[type="checkbox"]:checked'))
+      .toHaveLength(50)
 
     await act(async () => {
       [...host.querySelectorAll('button')]
         .find(button => button.textContent.trim() === 'Next')
         .click()
     })
-    expect(host.querySelectorAll('tbody tr')).toHaveLength(1)
-    expect(host.querySelector('tbody')?.textContent).toContain('consumer-051')
-    expect(host.querySelector('tbody input[type="checkbox"]')?.checked).toBe(true)
+    expect(host.querySelectorAll('#consumer-exception-list tr')).toHaveLength(1)
+    expect(host.querySelector('#consumer-exception-list')?.textContent).toContain('consumer-051')
+    expect(host.querySelector('#consumer-exception-list input[type="checkbox"]')?.checked)
+      .toBe(true)
     expect([...host.querySelectorAll('button')]
       .some(button => button.textContent.includes('Deselect all'))).toBe(true)
 
@@ -92,5 +112,33 @@ describe('consumer exception report list', () => {
       .toEqual([50, 1])
     expect(host.querySelector('[role="status"]')?.textContent).toContain('51 / 51 processed')
     expect(host.querySelector('[role="status"]')?.textContent).toContain('51 added')
+  })
+
+  it('shows Report 2 and repushes the selected master mobile to the portal', async () => {
+    await act(async () => root.render(createElement(ConsumerExceptionReportPage)))
+
+    expect(host.textContent).toContain('Report 2 — Missing Mobile No. on Consumer Portal')
+    expect(host.textContent).toContain('portal-001')
+    const mobileCountCard = [...host.querySelectorAll('.card')]
+      .find(card => card.textContent.includes('Missing Mobile No. at Consumer Portal'))
+    expect(mobileCountCard?.textContent).toContain('1')
+
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    await act(async () => {
+      host.querySelector(
+        'input[aria-label="Select consumer portal-001 for mobile re-push"]'
+      ).click()
+    })
+
+    await act(async () => {
+      [...host.querySelectorAll('button')]
+        .find(button => button.textContent.includes('Re-push Selected (1)'))
+        .click()
+      await new Promise(resolve => setTimeout(resolve, 0))
+    })
+
+    expect(consumerExceptionReportApi.syncMissingMobiles)
+      .toHaveBeenCalledWith(['portal-001'])
+    expect(host.textContent).toContain('Mobile re-push completed: 1 updated')
   })
 })

@@ -31,7 +31,7 @@ VALUES
     ('meterinventory:read', 'meterinventory', 'Read', 'Inspect meter asset and related records'),
     ('meterinventory:execute', 'meterinventory', 'Execute', 'Change selected meter status to Inventory'),
     ('reports:read', 'reports', 'Read', 'View consumer exception reports'),
-    ('reports:sync', 'reports', 'Execute', 'Push missing consumers to Consumer Portal'),
+    ('reports:sync', 'reports', 'Execute', 'Push missing consumers and fill missing portal mobile, name, and address fields'),
     ('reports:schedule', 'reports', 'Schedule', 'Configure automatic consumer sync jobs'),
     ('audit:read', 'audit', 'Read', 'View audit events'),
     ('logs:read', 'logs', 'Read', 'View centralized system logs'),

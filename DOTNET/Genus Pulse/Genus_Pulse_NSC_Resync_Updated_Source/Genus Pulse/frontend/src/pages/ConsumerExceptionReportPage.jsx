@@ -19,12 +19,17 @@ export default function ConsumerExceptionReportPage() {
   const [syncing, setSyncing] = useState(false)
   const [exporting, setExporting] = useState('')
   const [selected, setSelected] = useState([])
+  const [selectedMobiles, setSelectedMobiles] = useState([])
   const [page, setPage] = useState(1)
+  const [mobilePage, setMobilePage] = useState(1)
   const [pageSize, setPageSize] = useState(50)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [syncResult, setSyncResult] = useState(null)
   const [syncProgress, setSyncProgress] = useState(null)
+  const [mobileSyncing, setMobileSyncing] = useState(false)
+  const [mobileSyncResult, setMobileSyncResult] = useState(null)
+  const [mobileSyncProgress, setMobileSyncProgress] = useState(null)
 
   const canSync = hasPermission('reports:sync')
 
@@ -35,7 +40,9 @@ export default function ConsumerExceptionReportPage() {
       const result = await consumerExceptionReportApi.getReport()
       setReport(result)
       setSelected([])
+      setSelectedMobiles([])
       setPage(1)
+      setMobilePage(1)
     } catch (e) {
       setError(
         e.response?.data?.message ||
@@ -53,11 +60,20 @@ export default function ConsumerExceptionReportPage() {
   }, [])
 
   const missing = report?.missingConsumers ?? []
+  const missingMobiles = report?.missingMobileConsumers ?? []
   const pageCount = Math.max(1, Math.ceil(missing.length / pageSize))
   const pageRows = missing.slice((page - 1) * pageSize, page * pageSize)
+  const mobilePageCount = Math.max(1, Math.ceil(missingMobiles.length / pageSize))
+  const mobilePageRows = missingMobiles.slice(
+    (mobilePage - 1) * pageSize,
+    mobilePage * pageSize
+  )
   const allSelected =
     missing.length > 0 &&
     missing.every(row => selected.includes(row.consumerNumber))
+  const allMobilesSelected =
+    missingMobiles.length > 0 &&
+    missingMobiles.every(row => selectedMobiles.includes(row.consumerNumber))
 
   const toggle = consumerNumber => {
     setSelected(old =>
@@ -69,6 +85,20 @@ export default function ConsumerExceptionReportPage() {
 
   const toggleAll = () => {
     setSelected(allSelected ? [] : missing.map(row => row.consumerNumber))
+  }
+
+  const toggleMobile = consumerNumber => {
+    setSelectedMobiles(old =>
+      old.includes(consumerNumber)
+        ? old.filter(number => number !== consumerNumber)
+        : [...old, consumerNumber]
+    )
+  }
+
+  const toggleAllMobiles = () => {
+    setSelectedMobiles(
+      allMobilesSelected ? [] : missingMobiles.map(row => row.consumerNumber)
+    )
   }
 
   const sync = async () => {
@@ -141,6 +171,73 @@ export default function ConsumerExceptionReportPage() {
     }
   }
 
+  const syncMobiles = async () => {
+    if (!selectedMobiles.length || !canSync) return
+
+    const consumerNumbers = [...selectedMobiles]
+    if (!window.confirm(
+      `Update mobile numbers and fill blank name/address fields for ${consumerNumbers.length} Consumer Portal record(s) from Consumer Master?`
+    )) return
+
+    setMobileSyncing(true)
+    setError('')
+    setNotice('')
+    setMobileSyncResult(null)
+    let completed = 0
+    let updated = 0
+    let alreadyPopulated = 0
+    let failed = 0
+    const failures = []
+    setMobileSyncProgress({
+      completed,
+      total: consumerNumbers.length,
+      updated,
+      alreadyPopulated,
+      failed
+    })
+
+    try {
+      const batchSize = 50
+      for (let offset = 0; offset < consumerNumbers.length; offset += batchSize) {
+        const batch = consumerNumbers.slice(offset, offset + batchSize)
+        const result = await consumerExceptionReportApi.syncMissingMobiles(batch)
+        completed = Math.min(offset + batch.length, consumerNumbers.length)
+        updated += result.updatedCount
+        alreadyPopulated += result.alreadyPopulatedCount
+        failed += result.failedCount
+        failures.push(...(result.failures ?? []))
+        setMobileSyncProgress({
+          completed,
+          total: consumerNumbers.length,
+          updated,
+          alreadyPopulated,
+          failed
+        })
+        setMobileSyncResult({
+          requestedCount: consumerNumbers.length,
+          updatedCount: updated,
+          alreadyPopulatedCount: alreadyPopulated,
+          failedCount: failed,
+          failures: [...failures]
+        })
+      }
+
+      setNotice(
+        `Mobile re-push completed: ${updated} updated, ` +
+        `${alreadyPopulated} already populated, ${failed} failed.`
+      )
+      await loadReport()
+    } catch (e) {
+      setError(
+        e.response?.data?.message ||
+        e.response?.data?.title ||
+        `Mobile re-push stopped after processing ${completed} of ${consumerNumbers.length} consumers.`
+      )
+    } finally {
+      setMobileSyncing(false)
+    }
+  }
+
   const exportReport = async format => {
     setExporting(format)
     setError('')
@@ -192,10 +289,12 @@ export default function ConsumerExceptionReportPage() {
               clonedReport.querySelectorAll('.consumer-report-select-column')
                 .forEach(element => element.remove())
 
-              const clonedBody = clonedReport.querySelector('tbody')
-              if (clonedBody) {
+              const populateBody = (bodyId, rows) => {
+                const clonedBody = clonedReport.querySelector(`#${bodyId}`)
+                if (!clonedBody) return
+
                 clonedBody.replaceChildren()
-                missing.forEach(row => {
+                rows.forEach(row => {
                   const tableRow = clonedDocument.createElement('tr')
                   const values = [
                     row.consumerNumber,
@@ -213,6 +312,8 @@ export default function ConsumerExceptionReportPage() {
                   clonedBody.appendChild(tableRow)
                 })
               }
+              populateBody('consumer-exception-list', missing)
+              populateBody('consumer-mobile-exception-list', missingMobiles)
 
               const style = clonedDocument.createElement('style')
               style.textContent = `
@@ -254,6 +355,12 @@ export default function ConsumerExceptionReportPage() {
       value: report.differenceCount,
       detail: 'Consumers not available in Consumer Portal',
       accent: 'amber'
+    },
+    {
+      label: 'Missing Mobile No. at Consumer Portal',
+      value: missingMobiles.length,
+      detail: 'Mobile available in Consumer Master',
+      accent: 'amber'
     }
   ] : []
 
@@ -272,7 +379,7 @@ export default function ConsumerExceptionReportPage() {
         <div className="flex flex-wrap items-center gap-2 no-print">
           <button
             onClick={exportPdf}
-            disabled={loading || !report || Boolean(exporting)}
+            disabled={loading || !report || Boolean(exporting) || syncing || mobileSyncing}
             className="btn-secondary"
           >
             <Download size={14} />
@@ -280,7 +387,7 @@ export default function ConsumerExceptionReportPage() {
           </button>
           <button
             onClick={() => exportReport('excel')}
-            disabled={loading || !report || Boolean(exporting)}
+            disabled={loading || !report || Boolean(exporting) || syncing || mobileSyncing}
             className="btn-secondary"
           >
             <Download size={14} />
@@ -288,7 +395,7 @@ export default function ConsumerExceptionReportPage() {
           </button>
           <button
             onClick={() => exportReport('csv')}
-            disabled={loading || !report || Boolean(exporting)}
+            disabled={loading || !report || Boolean(exporting) || syncing || mobileSyncing}
             className="btn-secondary"
           >
             <Download size={14} />
@@ -296,7 +403,7 @@ export default function ConsumerExceptionReportPage() {
           </button>
           <button
             onClick={loadReport}
-            disabled={loading || syncing}
+            disabled={loading || syncing || mobileSyncing}
             className="btn-secondary"
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
@@ -325,7 +432,7 @@ export default function ConsumerExceptionReportPage() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5 stagger">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-5 stagger">
             {cards.map(card => (
               <div key={card.label} className="card p-5 animate-fade-in-up">
                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
@@ -376,6 +483,43 @@ export default function ConsumerExceptionReportPage() {
             </div>
           )}
 
+          {mobileSyncResult?.failures?.length > 0 && (
+            <div className="no-print mb-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+              <p className="text-sm font-semibold text-amber-800 flex items-center gap-2">
+                <AlertTriangle size={16} />
+                Mobile re-push failures
+              </p>
+              <div className="mt-2 space-y-1">
+                {mobileSyncResult.failures.map(failure => (
+                  <p key={failure.consumerNumber} className="text-xs text-amber-700">
+                    {failure.consumerNumber}: {failure.reason}
+                  </p>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {mobileSyncProgress && (
+            <div className="no-print mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4" role="status" aria-live="polite">
+              <div className="flex items-center justify-between gap-3 text-sm text-blue-800">
+                <span>
+                  {mobileSyncing ? 'Re-pushing mobile numbers' : 'Mobile re-push progress'}: {mobileSyncProgress.completed.toLocaleString()} / {mobileSyncProgress.total.toLocaleString()} processed
+                </span>
+                <span>
+                  {mobileSyncProgress.updated.toLocaleString()} updated · {mobileSyncProgress.alreadyPopulated.toLocaleString()} already populated · {mobileSyncProgress.failed.toLocaleString()} failed
+                </span>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-blue-100">
+                <div
+                  className="h-full rounded-full bg-blue-600 transition-all"
+                  style={{
+                    width: `${mobileSyncProgress.total === 0 ? 100 : (mobileSyncProgress.completed / mobileSyncProgress.total) * 100}%`
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
           <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between gap-3">
               <div>
@@ -390,7 +534,7 @@ export default function ConsumerExceptionReportPage() {
               <div className="flex items-center gap-2 no-print">
                 {missing.length > 0 && (
                   <button
-                    disabled={syncing}
+                    disabled={syncing || mobileSyncing}
                     onClick={() => setSelected(
                       allSelected ? [] : missing.map(row => row.consumerNumber)
                     )}
@@ -401,12 +545,12 @@ export default function ConsumerExceptionReportPage() {
                 )}
                 <button
                   onClick={sync}
-                  disabled={!selected.length || syncing || !canSync}
+                  disabled={!selected.length || syncing || mobileSyncing || !canSync}
                   className="btn-primary"
                   style={{
                     background: 'var(--app-accent)',
                     color: 'var(--app-accent-foreground)',
-                    opacity: !selected.length || syncing || !canSync ? 0.55 : 1
+                    opacity: !selected.length || syncing || mobileSyncing || !canSync ? 0.55 : 1
                   }}
                 >
                   {syncing
@@ -427,7 +571,7 @@ export default function ConsumerExceptionReportPage() {
                       <input
                         type="checkbox"
                         checked={allSelected}
-                        disabled={missing.length === 0 || syncing}
+                        disabled={missing.length === 0 || syncing || mobileSyncing}
                         onChange={toggleAll}
                         aria-label="Select all consumers"
                       />
@@ -442,14 +586,14 @@ export default function ConsumerExceptionReportPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50">
+                <tbody id="consumer-exception-list" className="divide-y divide-gray-50">
                   {pageRows.map(row => (
                     <tr key={row.consumerNumber} className="hover:bg-gray-50/60">
                       <td className="px-4 py-3 consumer-report-select-column">
                         <input
                           type="checkbox"
                           checked={selected.includes(row.consumerNumber)}
-                          disabled={syncing}
+                          disabled={syncing || mobileSyncing}
                           onChange={() => toggle(row.consumerNumber)}
                           aria-label={`Select consumer ${row.consumerNumber}`}
                         />
@@ -493,10 +637,11 @@ export default function ConsumerExceptionReportPage() {
                 <select
                   id="consumer-report-page-size"
                   value={pageSize}
-                  disabled={syncing}
+                  disabled={syncing || mobileSyncing}
                   onChange={event => {
                     setPageSize(Number(event.target.value))
                     setPage(1)
+                    setMobilePage(1)
                   }}
                   className="rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs"
                 >
@@ -506,7 +651,7 @@ export default function ConsumerExceptionReportPage() {
                 </select>
                 <button
                   onClick={() => setPage(current => Math.max(1, current - 1))}
-                  disabled={page <= 1 || syncing}
+                  disabled={page <= 1 || syncing || mobileSyncing}
                   className="btn-secondary px-3 py-1.5 text-xs"
                 >
                   Previous
@@ -516,7 +661,136 @@ export default function ConsumerExceptionReportPage() {
                 </span>
                 <button
                   onClick={() => setPage(current => Math.min(pageCount, current + 1))}
-                  disabled={page >= pageCount || syncing}
+                  disabled={page >= pageCount || syncing || mobileSyncing}
+                  className="btn-secondary px-3 py-1.5 text-xs"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+            <div className="px-5 py-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-bold text-gray-800">
+                  Report 2 — Missing Mobile No. on Consumer Portal
+                </h2>
+                <p className="text-xs text-gray-500 mt-1">
+                  Portal mobile is blank; mobile is available in Consumer Master. Blank name/address fields will also be filled when available.
+                </p>
+              </div>
+              <div className="flex items-center gap-3 no-print">
+                {missingMobiles.length > 0 && (
+                  <button
+                    disabled={syncing || mobileSyncing}
+                    onClick={toggleAllMobiles}
+                    className="text-xs font-semibold text-gray-600 hover:text-gray-900"
+                  >
+                    {allMobilesSelected ? 'Deselect all' : `Select all (${missingMobiles.length})`}
+                  </button>
+                )}
+                <button
+                  onClick={syncMobiles}
+                  disabled={!selectedMobiles.length || syncing || mobileSyncing || !canSync}
+                  className="btn-primary"
+                  style={{
+                    background: 'var(--app-accent)',
+                    color: 'var(--app-accent-foreground)',
+                    opacity: !selectedMobiles.length || syncing || mobileSyncing || !canSync ? 0.55 : 1
+                  }}
+                >
+                  {mobileSyncing
+                    ? <RefreshCw size={14} className="animate-spin" />
+                    : <UploadCloud size={14} />}
+                  {canSync
+                    ? `Re-push Selected (${selectedMobiles.length})`
+                    : 'Push Permission Required'}
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-gray-50 border-b border-gray-100">
+                  <tr>
+                    <th className="px-4 py-3 text-left consumer-report-select-column">
+                      <input
+                        type="checkbox"
+                        checked={allMobilesSelected}
+                        disabled={missingMobiles.length === 0 || syncing || mobileSyncing}
+                        onChange={toggleAllMobiles}
+                        aria-label="Select all consumers missing portal mobile"
+                      />
+                    </th>
+                    {['Consumer No.', 'Consumer Name', 'Meter No.', 'Install Type', 'Master Mobile'].map(header => (
+                      <th
+                        key={header}
+                        className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide"
+                      >
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody id="consumer-mobile-exception-list" className="divide-y divide-gray-50">
+                  {mobilePageRows.map(row => (
+                    <tr key={row.consumerNumber} className="hover:bg-gray-50/60">
+                      <td className="px-4 py-3 consumer-report-select-column">
+                        <input
+                          type="checkbox"
+                          checked={selectedMobiles.includes(row.consumerNumber)}
+                          disabled={syncing || mobileSyncing}
+                          onChange={() => toggleMobile(row.consumerNumber)}
+                          aria-label={`Select consumer ${row.consumerNumber} for mobile re-push`}
+                        />
+                      </td>
+                      <td className="px-4 py-3 font-mono font-semibold text-gray-800">
+                        {row.consumerNumber}
+                      </td>
+                      <td className="px-4 py-3 text-gray-600">
+                        {row.consumerName || '—'}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-gray-600">
+                        {row.meterNo || '—'}
+                      </td>
+                      <td className="px-4 py-3 text-gray-600">
+                        {row.installType || '—'}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-gray-600">
+                        {row.mobileNumber}
+                      </td>
+                    </tr>
+                  ))}
+                  {missingMobiles.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="px-4 py-12 text-center text-gray-400">
+                        <CheckCircle2 size={24} className="mx-auto mb-2 text-emerald-500" />
+                        No missing portal mobile numbers with a master mobile available.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <div className="pagination no-print flex-wrap gap-3">
+              <p className="text-xs text-gray-500">
+                Showing {missingMobiles.length === 0 ? 0 : (mobilePage - 1) * pageSize + 1}–{Math.min(mobilePage * pageSize, missingMobiles.length)} of {missingMobiles.length.toLocaleString()} consumers missing portal mobile
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setMobilePage(current => Math.max(1, current - 1))}
+                  disabled={mobilePage <= 1 || syncing || mobileSyncing}
+                  className="btn-secondary px-3 py-1.5 text-xs"
+                >
+                  Previous
+                </button>
+                <span className="text-xs text-gray-500">
+                  Page {mobilePage} of {mobilePageCount}
+                </span>
+                <button
+                  onClick={() => setMobilePage(current => Math.min(mobilePageCount, current + 1))}
+                  disabled={mobilePage >= mobilePageCount || syncing || mobileSyncing}
                   className="btn-secondary px-3 py-1.5 text-xs"
                 >
                   Next
