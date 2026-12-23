@@ -261,7 +261,16 @@ def build_master(jira_df, asof):
             "Due Date Status": due_status,
         })
 
-    return pd.DataFrame(rows)
+    MASTER_COLS = [
+        "Issue Key", "Summary", "Issue Type", "Status", "Status Group",
+        "Assignee", "Closed By", "Reporter", "Priority", "Project",
+        "Sprint", "Application", "Package", "Root Cause", "Month/Year",
+        "Created", "Resolved", "Due Date", "Updated", "Age (days)",
+        "TAT (days)", "TAT Label", "TAT Critical", "Due Date Status",
+    ]
+    if not rows:
+        return pd.DataFrame(columns=MASTER_COLS)
+    return pd.DataFrame(rows, columns=MASTER_COLS)
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # PART 3 — EXCEL HELPERS
@@ -1468,9 +1477,20 @@ def make_pptx(t, asof, out_dir, monthly):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def newest_csv(folder):
-    files = [f for f in Path(folder).glob("*.csv")
-             if f.is_file() and not f.name.startswith("~$")]
-    return max(files, key=lambda f: f.stat().st_mtime) if files else None
+    """Return Jira Input.csv if present, else the largest (most rows) CSV, else newest."""
+    folder = Path(folder)
+    # Prefer the canonical Jira export file
+    preferred = folder / "Jira Input.csv"
+    if preferred.exists():
+        return preferred
+    files = [f for f in folder.glob("*.csv")
+             if f.is_file() and not f.name.startswith("~$")
+             and f.name.lower() != "worklog_authors.csv"]
+    if not files:
+        # last resort — any csv
+        files = [f for f in folder.glob("*.csv")
+                 if f.is_file() and not f.name.startswith("~$")]
+    return max(files, key=lambda f: f.stat().st_size) if files else None
 
 
 def main():
@@ -1494,6 +1514,19 @@ def main():
     # ── 1. Load CSV ──────────────────────────────────────────────────────────
     say(f"\n[1/7] Loading CSV: {raw.name}")
     jira_df = load_csv(raw)
+    # Guard: if this CSV has no Issue key column it's the wrong file
+    if not any(norm(c) in ("issue key", "issuekey") for c in jira_df.columns):
+        # Try to find Jira Input.csv explicitly
+        fallback = INPUT_DIR / "Jira Input.csv"
+        if fallback.exists() and fallback != raw:
+            say(f"      WARNING: {raw.name} has no Issue key — switching to Jira Input.csv")
+            raw = fallback
+            jira_df = load_csv(raw)
+        else:
+            raise SystemExit(
+                f"ERROR: {raw.name} does not look like a Jira export (no 'Issue key' column).\n"
+                f"Place your Jira CSV export as 'input/Jira Input.csv' and re-run."
+            )
     say(f"      {len(jira_df)} rows, {len(jira_df.columns)} columns")
 
     # ── 2. Snapshot date ─────────────────────────────────────────────────────

@@ -1,7 +1,7 @@
 # Pending-case action report
 
-**Snapshot reference:** 16 Dec 2026  
-**Pending cases:** 166  
+**Snapshot reference:** 21 Dec 2026  
+**Pending cases:** 253  
 **Pending cases with carried-forward notes:** 0
 
 Age is calculated from Created to the snapshot reference. Due dates are separate source fields; age alone does not establish an SLA breach.
@@ -10,41 +10,41 @@ Age is calculated from Created to the snapshot reference. Due dates are separate
 
 | Age band | Tickets |
 |---|---:|
-| 90+ days | 1 |
-| 30–89 days | 18 |
-| Under 30 days | 147 |
+| 90+ days | 11 |
+| 30–89 days | 45 |
+| Under 30 days | 197 |
 | Age unavailable | 0 |
 
 ## Oldest pending items
 
 | Issue Key | Age | Status | Assignee | Priority | Suggested next step |
 |---|---:|---|---|---|---|
-| L3-1144 | 121 | Ready for QA | Ajay Kumar | Medium | Review aging and confirm next milestone |
-| L3-488 | 71 | QA Done | Durga Rathore | Highest | Confirm next action and follow-up date |
-| L3-405 | 58 | QA Done | Durga Rathore | Medium | Confirm next action and follow-up date |
-| L3-406 | 58 | Under QA Validation | Durga Rathore | Highest | Confirm next action and follow-up date |
-| L3-457 | 56 | QA Done | Durga Rathore | Low | Confirm next action and follow-up date |
-| L3-456 | 56 | QA Done | Durga Rathore | Medium | Confirm next action and follow-up date |
-| L3-536 | 54 | To do | AVINASH CHAUBEY | High | Confirm next action and follow-up date |
-| L3-668 | 51 | Resolution In Progress | Nipun Agarwal | Medium | Confirm next action and follow-up date |
-| L3-669 | 47 | To do | Mohd Nadeem | High | Confirm next action and follow-up date |
-| L3-1274 | 46 | Fix in Progress | disha agarwal | High | Confirm next action and follow-up date |
-| L3-1436 | 43 | To do | Aashish Gaur | High | Confirm next action and follow-up date |
-| L3-869 | 41 | Fix in Progress | Uday Garg | Highest | Confirm next action and follow-up date |
-| L3-891 | 41 | Pending | Rahul Shrivas | Highest | Confirm dependency owner and next update |
-| L3-856 | 41 | Pending | Vishal Singh | High | Confirm dependency owner and next update |
-| L3-914 | 34 | QA Done | Durga Rathore | Medium | Confirm next action and follow-up date |
-| L3-934 | 34 | To do | Musawvir Ansari | Highest | Confirm next action and follow-up date |
-| L3-1013 | 30 | In Analysis | rohan.hardeniya | High | Confirm next action and follow-up date |
-| L3-1001 | 30 | QA Done | Durga Rathore | Medium | Confirm next action and follow-up date |
-| L3-1008 | 30 | Fix in Progress | Hemant Sharma | High | Confirm next action and follow-up date |
-| L3-1042 | 29 | Resolution In Progress | Musawvir Ansari | High | Confirm next action and follow-up date |
-| L3-1036 | 29 | To do | AVINASH CHAUBEY | High | Confirm next action and follow-up date |
-| L3-1088 | 27 | Fix in Progress | disha agarwal | Highest | Confirm next action and follow-up date |
-| L3-1120 | 26 | Ready for QA | Durga Rathore | High | Confirm next action and follow-up date |
-| L3-1128 | 25 | Under QA Validation | Utpal Kumar | High | Confirm next action and follow-up date |
-| L3-1167 | 23 | Resolution In Progress | Ankit Vaishnav | Highest | Confirm next action and follow-up date |
+| L3-1889 | 146 | Deferred | dinesh.singh | Medium | Review aging and confirm next milestone |
+| L3-1927 | 138 | New | (Unassigned) | High | Review aging and confirm next milestone |
+| L3-1888 | 138 | Fix in Progress | Navratan Jangid | Highest | Review aging and confirm next milestone |
+| L3-1144 | 126 | QA in Progress | Ajay Kumar | Medium | Review aging and confirm next milestone |
+| L3-1877 | 118 | Fix in Progress | Khushi Sharma | High | Review aging and confirm next milestone |
+| L3-1867 | 118 | Under QA Validation | GAURAV BASSARMALANI | High | Review aging and confirm next milestone |
+| L3-1899 | 114 | New | Renu Rawal | Medium | Review aging and confirm next milestone |
+| L3-1871 | 101 | New | Anil Kumar Verma | Highest | Review aging and confirm next milestone |
+| L3-1897 | 94 | New | Ajay Kumar | Highest | Review aging and confirm next milestone |
+| L3-1884 | 94 | Reopened | Aditya Sharma | High | Review aging and confirm next milestone |
+| L3-1879 | 94 | Fix in Progress | abhishek.sharma1 | High | Review aging and confirm next milestone |
+| L3-1905 | 87 | Reopened | Kuldeep Bagoria | High | Confirm next action and follow-up date |
+| L3-1928 | 86 | New | Navratan Jangid | Highest | Confirm next action and follow-up date |
+| L3-1896 | 81 | New | Navratan Jangid | High | Confirm next action and follow-up date |
+| L3-1875 | 81 | Fix in Progress | Renu Rawal | High | Confirm next action and follow-up date |
+| L3-1864 | 77 | Under QA Validation | GAURAV BASSARMALANI | High | Confirm next action and follow-up date |
+| L3-488 | 76 | QA Done | Durga Rathore | Highest | Confirm next action and follow-up date |
+| L3-1914 | 69 | New | ABHINAV MATHUR | Highest | Confirm next action and follow-up date |
+| L3-1892 | 67 | Reopened | Madhup Singhal | Highest | Confirm next action and follow-up date |
+| L3-1919 | 67 | Fix in Progress | Mukul Sharma | High | Confirm next action and follow-up date |
+| L3-1921 | 65 | Fix in Progress | Mukul Sharma | Medium | Confirm next action and follow-up date |
+| L3-1906 | 63 | New | Durgesh Sharma | High | Confirm next action and follow-up date |
+| L3-1904 | 63 | Fix in Progress | Navratan Jangid | Highest | Confirm next action and follow-up date |
+| L3-406 | 63 | QA Done | Durga Rathore | Highest | Confirm next action and follow-up date |
+| L3-405 | 63 | QA Done | Durga Rathore | Medium | Confirm next action and follow-up date |
 
 ## Action fields
 
-166 current pending cases have no carried-forward note. Type notes in the Pending Actions sheet of the tracker; they are kept on every refresh. Suggested actions are prompts only.
+253 current pending cases have no carried-forward note. Type notes in the Pending Actions sheet of the tracker; they are kept on every refresh. Suggested actions are prompts only.

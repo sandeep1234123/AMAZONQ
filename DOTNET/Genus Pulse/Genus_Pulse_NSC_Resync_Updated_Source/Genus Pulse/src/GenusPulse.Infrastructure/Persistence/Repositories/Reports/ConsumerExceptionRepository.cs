@@ -11,6 +11,8 @@ namespace GenusPulse.Infrastructure.Persistence.Repositories.Reports;
 public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connectionFactory)
     : IConsumerExceptionRepository
 {
+    private const int ReportQueryTimeoutSeconds = 120;
+
     private static readonly string[] SupportedInstallTypes =
         ["WC Meter", "LTCT Meter", "HTCT Meter"];
 
@@ -21,7 +23,7 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         await assetConnection.OpenAsync(cancellationToken);
         await consumerConnection.OpenAsync(cancellationToken);
 
-        var masterConsumerNumbers = (await assetConnection.QueryAsync<string>(
+        var masterConsumerNumbersTask = assetConnection.QueryAsync<string>(
             new CommandDefinition(
                 @"
                 SELECT DISTINCT LOWER(BTRIM(consumno::text))
@@ -30,29 +32,34 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
                   AND consumno IS NOT NULL
                   AND BTRIM(consumno::text) <> '';",
                 new { InstallTypes = SupportedInstallTypes },
-                cancellationToken: cancellationToken)))
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var consumerMasterCount = masterConsumerNumbers.LongCount();
+                commandTimeout: ReportQueryTimeoutSeconds,
+                cancellationToken: cancellationToken));
 
-        var consumerNumbers = (await consumerConnection.QueryAsync<string>(
+        var portalConsumersTask = consumerConnection.QueryAsync<PortalConsumerRow>(
             new CommandDefinition(
                 @"
-                SELECT DISTINCT LOWER(BTRIM(kno::text))
-                FROM public.consumer
-                WHERE kno IS NOT NULL
-                  AND BTRIM(kno::text) <> '';",
-                cancellationToken: cancellationToken)))
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        var portalMissingMobileNumbers = (await consumerConnection.QueryAsync<string>(
-            new CommandDefinition(
-                @"
-                SELECT DISTINCT LOWER(BTRIM(kno::text))
+                SELECT LOWER(BTRIM(kno::text)) AS ConsumerNumber,
+                       BOOL_OR(mobile IS NULL OR BTRIM(mobile::text) = '') AS IsMissingMobile
                 FROM public.consumer
                 WHERE kno IS NOT NULL
                   AND BTRIM(kno::text) <> ''
-                  AND (mobile IS NULL OR BTRIM(mobile::text) = '');",
-                cancellationToken: cancellationToken)))
+                GROUP BY LOWER(BTRIM(kno::text));",
+                commandTimeout: ReportQueryTimeoutSeconds,
+                cancellationToken: cancellationToken));
+
+        await Task.WhenAll(masterConsumerNumbersTask, portalConsumersTask);
+
+        var masterConsumerNumbers = (await masterConsumerNumbersTask)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var consumerMasterCount = masterConsumerNumbers.LongCount();
+
+        var portalConsumers = (await portalConsumersTask).AsList();
+        var consumerNumbers = portalConsumers
+            .Select(row => row.ConsumerNumber)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var portalMissingMobileNumbers = portalConsumers
+            .Where(row => row.IsMissingMobile)
+            .Select(row => row.ConsumerNumber)
             .ToArray();
 
         var missingMobileRows = portalMissingMobileNumbers.Length == 0
@@ -78,6 +85,7 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
                         InstallTypes = SupportedInstallTypes,
                         ConsumerNumbers = portalMissingMobileNumbers
                     },
+                    commandTimeout: ReportQueryTimeoutSeconds,
                     cancellationToken: cancellationToken))).AsList();
 
         var consumerPortalCount = consumerNumbers.LongCount(
@@ -108,6 +116,7 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
                         InstallTypes = SupportedInstallTypes,
                         ConsumerNumbers = missingNumbers
                     },
+                    commandTimeout: ReportQueryTimeoutSeconds,
                     cancellationToken: cancellationToken))).AsList();
 
         var missing = missingRows
@@ -876,6 +885,44 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
                         transaction,
                         cancellationToken: cancellationToken));
 
+                await consumerConnection.ExecuteAsync(
+                    new CommandDefinition(
+                        @"
+                        INSERT INTO public.users
+                        (
+                            parent_id,
+                            consumer_id,
+                            email,
+                            mobile,
+                            created_date,
+                            created_by,
+                            name,
+                            gender,
+                            source
+                        )
+                        SELECT
+                            NULL,
+                            c.id,
+                            c.email,
+                            c.mobile,
+                            NOW(),
+                            c.createdby,
+                            c.consumername,
+                            c.gender,
+                            c.source
+                        FROM public.consumer c
+                        WHERE c.id = ANY(@ConsumerIds)
+                          AND NOT EXISTS
+                          (
+                              SELECT 1
+                              FROM public.users u
+                              WHERE u.consumer_id = c.id
+                                AND u.parent_id IS NULL
+                          );",
+                        new { ConsumerIds = consumerIds.ToArray() },
+                        transaction,
+                        cancellationToken: cancellationToken));
+
                 await transaction.CommitAsync(cancellationToken);
                 updatedCount++;
                 await RecordSyncAuditAsync(
@@ -991,6 +1038,12 @@ public sealed class ConsumerExceptionRepository(DatabaseConnectionFactory connec
         public string? MeterNo { get; set; }
         public string? InstallType { get; set; }
         public string? Extension { get; set; }
+    }
+
+    private sealed class PortalConsumerRow
+    {
+        public string ConsumerNumber { get; set; } = string.Empty;
+        public bool IsMissingMobile { get; set; }
     }
 
     private sealed class MasterMobileRow

@@ -41,6 +41,15 @@ const report = {
   }))
 }
 
+const setInputValue = (input, value) => {
+  const setter = Object.getOwnPropertyDescriptor(
+    window.HTMLInputElement.prototype,
+    'value'
+  ).set
+  setter.call(input, value)
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
 describe('consumer exception report list', () => {
   let host
   let root
@@ -80,6 +89,8 @@ describe('consumer exception report list', () => {
 
   it('paginates the missing list and reports progress while pushing batches', async () => {
     await act(async () => root.render(createElement(ConsumerExceptionReportPage)))
+    const batchSizeInput = host.querySelector('#consumer-report-batch-size')
+    expect(batchSizeInput.value).toBe('1000')
     expect(host.querySelectorAll('#consumer-exception-list tr')).toHaveLength(50)
     expect(host.querySelectorAll('#consumer-exception-list input[type="checkbox"]:checked'))
       .toHaveLength(0)
@@ -93,6 +104,9 @@ describe('consumer exception report list', () => {
       .toHaveLength(50)
     expect([...host.querySelectorAll('button')]
       .some(button => button.textContent.includes('Push Selected (51)'))).toBe(true)
+
+    await act(async () => setInputValue(batchSizeInput, '50'))
+    expect(batchSizeInput.value).toBe('50')
 
     await act(async () => {
       [...host.querySelectorAll('button')]
@@ -121,13 +135,28 @@ describe('consumer exception report list', () => {
   })
 
   it('shows Report 2 and repushes the selected master mobile to the portal', async () => {
+    const report2 = {
+      ...report,
+      missingMobileConsumers: Array.from({ length: 3 }, (_, index) => ({
+        consumerNumber: `portal-${String(index + 1).padStart(3, '0')}`,
+        consumerName: `Portal Consumer ${index + 1}`,
+        mobileNumber: `987654321${index}`,
+        meterNo: `meter-portal-${index + 1}`,
+        installType: 'WC Meter'
+      }))
+    }
+    consumerExceptionReportApi.getReport.mockResolvedValue(report2)
     await act(async () => root.render(createElement(ConsumerExceptionReportPage)))
 
     expect(host.textContent).toContain('Report 2 — Missing Mobile No. on Consumer Portal')
     expect(host.textContent).toContain('portal-001')
     const mobileCountCard = [...host.querySelectorAll('.card')]
       .find(card => card.textContent.includes('Missing Mobile No. at Consumer Portal'))
-    expect(mobileCountCard?.textContent).toContain('1')
+    expect(mobileCountCard?.textContent).toContain('3')
+    const batchSizeInput = host.querySelector('#consumer-mobile-report-batch-size')
+    expect(batchSizeInput.value).toBe('1000')
+    await act(async () => setInputValue(batchSizeInput, '2'))
+    expect(batchSizeInput.value).toBe('2')
     const mobileRowCheckbox = host.querySelector(
       'input[aria-label="Select consumer portal-001 for mobile re-push"]'
     )
@@ -137,7 +166,7 @@ describe('consumer exception report list', () => {
       mobileRowCheckbox.click()
     })
     expect([...host.querySelectorAll('button')]
-      .some(button => button.textContent.includes('Re-push Selected (0)'))).toBe(true)
+      .some(button => button.textContent.includes('Re-push Selected (2)'))).toBe(true)
 
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     await act(async () => {
@@ -146,13 +175,15 @@ describe('consumer exception report list', () => {
 
     await act(async () => {
       [...host.querySelectorAll('button')]
-        .find(button => button.textContent.includes('Re-push Selected (1)'))
+        .find(button => button.textContent.includes('Re-push Selected (3)'))
         .click()
       await new Promise(resolve => setTimeout(resolve, 0))
     })
 
     expect(consumerExceptionReportApi.syncMissingMobiles)
-      .toHaveBeenCalledWith(['portal-001'])
-    expect(host.textContent).toContain('Mobile re-push completed: 1 updated')
+      .toHaveBeenNthCalledWith(1, ['portal-001', 'portal-002'])
+    expect(consumerExceptionReportApi.syncMissingMobiles)
+      .toHaveBeenNthCalledWith(2, ['portal-003'])
+    expect(host.textContent).toContain('Mobile re-push completed: 3 updated')
   })
 })

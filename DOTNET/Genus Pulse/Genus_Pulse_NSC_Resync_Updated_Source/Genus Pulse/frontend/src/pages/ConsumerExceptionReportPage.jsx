@@ -52,6 +52,9 @@ const getSelectedNumbers = (selection, rows) =>
       .map(row => row.consumerNumber)
     : [...selection.ids]
 
+const isValidBatchSize = value =>
+  Number.isSafeInteger(Number(value)) && Number(value) > 0
+
 export default function ConsumerExceptionReportPage() {
   const { hasPermission } = useAuthStore()
   const [report, setReport] = useState(null)
@@ -63,6 +66,8 @@ export default function ConsumerExceptionReportPage() {
   const [page, setPage] = useState(1)
   const [mobilePage, setMobilePage] = useState(1)
   const [pageSize, setPageSize] = useState(50)
+  const [report1BatchSize, setReport1BatchSize] = useState('1000')
+  const [report2BatchSize, setReport2BatchSize] = useState('1000')
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [syncResult, setSyncResult] = useState(null)
@@ -138,7 +143,7 @@ export default function ConsumerExceptionReportPage() {
   }
 
   const sync = async () => {
-    if (!selectedCount || !canSync) return
+    if (!selectedCount || !canSync || !isValidBatchSize(report1BatchSize)) return
 
     const consumerNumbers = getSelectedNumbers(selected, missing)
     if (!window.confirm(
@@ -154,6 +159,7 @@ export default function ConsumerExceptionReportPage() {
     let alreadyPresent = 0
     let failed = 0
     const failures = []
+    const batchSize = Number(report1BatchSize)
     setSyncProgress({
       completed,
       total: consumerNumbers.length,
@@ -164,7 +170,6 @@ export default function ConsumerExceptionReportPage() {
     })
 
     try {
-      const batchSize = 50
       for (let offset = 0; offset < consumerNumbers.length; offset += batchSize) {
         const batch = consumerNumbers.slice(offset, offset + batchSize)
         const result = await consumerExceptionReportApi.syncMissing(batch)
@@ -208,7 +213,7 @@ export default function ConsumerExceptionReportPage() {
   }
 
   const syncMobiles = async () => {
-    if (!selectedMobileCount || !canSync) return
+    if (!selectedMobileCount || !canSync || !isValidBatchSize(report2BatchSize)) return
 
     const consumerNumbers = getSelectedNumbers(selectedMobiles, missingMobiles)
     if (!window.confirm(
@@ -224,6 +229,7 @@ export default function ConsumerExceptionReportPage() {
     let alreadyPopulated = 0
     let failed = 0
     const failures = []
+    const batchSize = Number(report2BatchSize)
     setMobileSyncProgress({
       completed,
       total: consumerNumbers.length,
@@ -233,7 +239,6 @@ export default function ConsumerExceptionReportPage() {
     })
 
     try {
-      const batchSize = 50
       for (let offset = 0; offset < consumerNumbers.length; offset += batchSize) {
         const batch = consumerNumbers.slice(offset, offset + batchSize)
         const result = await consumerExceptionReportApi.syncMissingMobiles(batch)
@@ -568,6 +573,27 @@ export default function ConsumerExceptionReportPage() {
               </div>
 
               <div className="flex items-center gap-2 no-print">
+                <div>
+                  <label htmlFor="consumer-report-batch-size" className="flex items-center gap-2 text-xs text-gray-500">
+                    Batch size
+                    <input
+                      id="consumer-report-batch-size"
+                      type="number"
+                      min="1"
+                      step="1"
+                      value={report1BatchSize}
+                      disabled={syncing || mobileSyncing}
+                      aria-invalid={!isValidBatchSize(report1BatchSize)}
+                      onChange={event => setReport1BatchSize(event.target.value)}
+                      className="w-20 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs"
+                    />
+                  </label>
+                  {!isValidBatchSize(report1BatchSize) && (
+                    <span className="text-xs text-red-600" role="alert">
+                      Enter a positive whole number.
+                    </span>
+                  )}
+                </div>
                 {missing.length > 0 && (
                   <button
                     disabled={syncing || mobileSyncing}
@@ -579,12 +605,12 @@ export default function ConsumerExceptionReportPage() {
                 )}
                 <button
                   onClick={sync}
-                  disabled={!selectedCount || syncing || mobileSyncing || !canSync}
+                  disabled={!selectedCount || !isValidBatchSize(report1BatchSize) || syncing || mobileSyncing || !canSync}
                   className="btn-primary"
                   style={{
                     background: 'var(--app-accent)',
                     color: 'var(--app-accent-foreground)',
-                    opacity: !selectedCount || syncing || mobileSyncing || !canSync ? 0.55 : 1
+                    opacity: !selectedCount || !isValidBatchSize(report1BatchSize) || syncing || mobileSyncing || !canSync ? 0.55 : 1
                   }}
                 >
                   {syncing
@@ -715,6 +741,27 @@ export default function ConsumerExceptionReportPage() {
                 </p>
               </div>
               <div className="flex items-center gap-3 no-print">
+                <div>
+                  <label htmlFor="consumer-mobile-report-batch-size" className="flex items-center gap-2 text-xs text-gray-500">
+                    Batch size
+                    <input
+                      id="consumer-mobile-report-batch-size"
+                      type="number"
+                      min="1"
+                      step="1"
+                      value={report2BatchSize}
+                      disabled={syncing || mobileSyncing}
+                      aria-invalid={!isValidBatchSize(report2BatchSize)}
+                      onChange={event => setReport2BatchSize(event.target.value)}
+                      className="w-20 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs"
+                    />
+                  </label>
+                  {!isValidBatchSize(report2BatchSize) && (
+                    <span className="text-xs text-red-600" role="alert">
+                      Enter a positive whole number.
+                    </span>
+                  )}
+                </div>
                 {missingMobiles.length > 0 && (
                   <button
                     disabled={syncing || mobileSyncing}
@@ -726,12 +773,12 @@ export default function ConsumerExceptionReportPage() {
                 )}
                 <button
                   onClick={syncMobiles}
-                  disabled={!selectedMobileCount || syncing || mobileSyncing || !canSync}
+                  disabled={!selectedMobileCount || !isValidBatchSize(report2BatchSize) || syncing || mobileSyncing || !canSync}
                   className="btn-primary"
                   style={{
                     background: 'var(--app-accent)',
                     color: 'var(--app-accent-foreground)',
-                    opacity: !selectedMobileCount || syncing || mobileSyncing || !canSync ? 0.55 : 1
+                    opacity: !selectedMobileCount || !isValidBatchSize(report2BatchSize) || syncing || mobileSyncing || !canSync ? 0.55 : 1
                   }}
                 >
                   {mobileSyncing
